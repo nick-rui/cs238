@@ -49,6 +49,8 @@ The added quadratic, ordering-dose, and switch-action studies use committed
 and `results/policy_action_analysis/` (`624ff34`). Their READMEs give protocols,
 caveats, and reproduction commands. The new appendix tables cover both policy
 variants, all doses and comparator gains, gradient measurements, and switch lags.
+The recurrent comparison uses `results/recurrent_policy/` (`adb38ae`); the same
+exporter creates its compact body table and full appendix tables from saved CSVs.
 
 `table_number_sources.md` lists original numerical table cells and their exact lines in
 the preparatory digest `/home/ubuntu/final_report_digest.md`, with the source

@@ -119,6 +119,10 @@ We detect no feedback effect for Adam or AdamW. Tuned cosine beats their policie
 
 SGD's lead is largest under the strongest class bias (Figure~\ref{fig:severity}). The ordering-dose sweep reserves $q$ batch slots for the current class while holding the example multiset fixed. Its response is not monotonic. At quota 56, the adaptive-family policies trail extreme-tuned cosine. Gradient variance rises sharply with bias while within-block alignment rises and across-switch alignment falls (Appendix~\ref{app:dose}). This intervention changes ordering, not variance alone.
 
+\subsection{Does the policy need memory?}
+A recurrent policy improves on the warm feedforward policy for SGD on extreme orderings, but hurts RMSprop there (Table~\ref{tab:recurrent}). The intervals include zero for every regular-suite comparison and for extreme Adam and AdamW. They do not establish equivalence. Both policies start at the same tuned settings, but the recurrent policy has more parameters. This comparison does not isolate memory from capacity (Appendix~\ref{app:recurrent}).
+\input{recurrent_summary.tex}
+
 \subsection{What the policy does at a switch}
 Regular-trained frozen policies show a gradient-to-memory cosine dip at the first post-switch decision, then a rebound. Relative to matched shuffled changes, SGD policies raise momentum on average rather than reset it (Table~\ref{tab:switch_summary}). LR changes are small or unclear. WD and second-memory jump intervals include zero. These associations do not isolate the cosine observation's effect (Appendix~\ref{app:switches}).
 \input{switch_summary.tex}
@@ -158,7 +162,7 @@ Tuned cosine matches or beats the policies on the broader generated suite. Table
 Regular-trained Adam and AdamW policies lose to constants on the extreme suite (Appendix~\ref{app:secondary}). Without retuning on CIFAR-10, every policy loses to constants on both seeds and every ordering. Adaptive-family policies often reach the LR floor. Training a policy on MNIST does not establish transfer to another dataset. Appendix~\ref{app:secondary} gives the CIFAR-10 results, held-out-type folds, Fashion-MNIST results, and ablations.
 
 \section{Discussion and limitations}
-The SGD controls support a causal role for feedback about shift timing in its regular-suite gain. Neither the severity comparison nor the dose sweep isolates gradient variance as the cause. The switch analysis shows an association with increased momentum, not evidence that resetting memory explains the gain. Adaptive-family results depend on initialization, and we detect no feedback effect for the original policies.
+The SGD controls support a causal role for feedback about shift timing in its regular-suite gain. Neither the severity comparison nor the dose sweep isolates gradient variance as the cause. The switch analysis shows an association with increased momentum, not evidence that resetting memory explains the gain. Recurrent policies help SGD on extreme orderings but do not help every optimizer family. Adaptive-family results depend on initialization, and we detect no feedback effect for the original policies.
 
 The generated suite changes the comparison with schedules. Policies, retuned constants, and retuned cosine all face new ordering types there. Policies still beat constants and random schedules, but cosine matches or beats them. Testing only a few hand-designed shifts overstated the policy advantage over schedules. A larger weight on severe orderings favors learned control in this comparison.
 

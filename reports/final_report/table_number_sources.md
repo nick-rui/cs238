@@ -293,3 +293,25 @@ Tables print the source's mean and interval endpoints, without refitting interva
 The body switch table uses `paired_switch_jump.first_memory_pp` unchanged and
 transforms each endpoint of `paired_switch_jump.log2_lr_ratio` with `100*(2**x-1)`.
 The new body headline, about 90% gap closure, rounds `learned_mean_gap_closed=0.9005684649681942`.
+
+
+### Recurrent-policy comparison
+
+Source commit `adb38ae`, `results/recurrent_policy/comparisons.csv`.
+Body table `tab:recurrent` selects `scope=biased`, `comparison=warm_gru-warm_ff`.
+Every displayed mean and CI endpoint is 100 times the accuracy fraction below.
+Appendix `recurrent_tables.tex` covers every scope and comparison in that CSV,
+plus every mean and SD in `summary.csv`. Wins and seed counts are unchanged.
+Settings, parameter counts, seeds, and drift caveats use `design.json`, `README.md`,
+and `drift.csv`. No experiment or bootstrap is rerun by the exporter.
+
+| Suite | Family | Mean difference | CI low | CI high | Wins |
+|---|---|---|---|---|---|
+| regular | SGD | -0.0005995560354656648 | -0.006238714795973569 | 0.005270837063590679 | 3 |
+| regular | Adam | -0.0014542221360736018 | -0.004134089233146752 | 0.0010285699102613587 | 2 |
+| regular | AdamW | -0.0026651124159494887 | -0.0061863572117355145 | 0.0005133447233173682 | 1 |
+| regular | RMSprop | 0.0002917782465617247 | -0.0006448570208417044 | 0.0010854482468631538 | 4 |
+| extreme | SGD | 0.01609657227993013 | 0.0007250976788678483 | 0.0326464064570942 | 4 |
+| extreme | Adam | -0.001957569739648268 | -0.011374891498791324 | 0.0075374026718948465 | 2 |
+| extreme | AdamW | 0.0024195710250309644 | -0.014330092450337738 | 0.021052152487848474 | 2 |
+| extreme | RMSprop | -0.010373571036117423 | -0.019523525674162153 | -0.003208567430664388 | 0 |
