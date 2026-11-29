@@ -3,12 +3,17 @@ CPU batched independent classifiers; no gradient through optimizer steps.
 Run study.py to train, tune and evaluate this experiment.
 """
 
-import argparse, csv, hashlib, json, math, os, time
+import argparse, csv, hashlib, json, os, time
 from pathlib import Path
 import numpy as np
 import torch
 from torch import nn
 from torchvision.datasets import CIFAR10, MNIST, FashionMNIST
+
+if __package__:
+    from .sgd_controller import policy, policy_action, update_lr, warm_settings
+else:
+    from sgd_controller import policy, policy_action, update_lr, warm_settings
 
 ROOT = Path(__file__).resolve().parents[2]
 DATASET = os.environ.get("CS238_DATASET", "mnist")
@@ -56,30 +61,6 @@ INTERVAL = 5
 H = 40
 UPDATES = 500
 CHECKS = [0, 25, 50, 100, 200, 300, 400, 500]
-
-
-def policy(kind, seed, warm=None):
-    with torch.random.fork_rng():
-        torch.manual_seed(seed)
-        inputs = 6 if kind == "no_feedback" else 9
-        outputs = {"lr_only": 1, "fixed_memory": 2}.get(kind, 3)
-        p = nn.Sequential(nn.Linear(inputs, 16), nn.Tanh(), nn.Linear(16, outputs))
-        nn.init.zeros_(p[-1].weight)
-        nn.init.zeros_(p[-1].bias)
-        if warm is not None:
-            _, mom, wd = warm_settings(warm)
-            # Relative lr keeps bias zero; clipped inverse tanh handles boundaries.
-            targets = [2 * mom / 0.95 - 1, (math.log10(wd) + 6) / 2 - 1]
-            with torch.no_grad():
-                for i, target in enumerate(targets, 1):
-                    p[-1].bias[i] = math.atanh(max(-math.tanh(3), min(math.tanh(3), target)))
-    return p
-
-
-def warm_settings(config):
-    return (max(0.001, min(0.3, config["lr"])),
-            max(0.0, min(0.95, config["momentum"])),
-            max(1e-6, min(0.01, config["weight_decay"])))
 
 
 def batches(seed, order):
@@ -253,12 +234,9 @@ def rollout(
         elif schedules is None:
             if warm is not None or kind == "lr_only":
                 obs = torch.nan_to_num(obs, nan=0.0, posinf=20.0, neginf=-20.0)
-            mu = pol(obs.detach())
-            dist = torch.distributions.Normal(mu, torch.full_like(mu, 0.5))
-            raw = dist.sample() if training else mu.detach()
-            logs.append(dist.log_prob(raw).sum(1))
-            a = raw.detach().tanh()
-            lr = (lr * 2 ** a[:, 0]).clamp(0.001, 0.3)
+            a, logp = policy_action(pol, obs, training)
+            logs.append(logp)
+            lr = update_lr(lr, a[:, 0])
             if kind not in ["lr_only", "fixed_memory"]:
                 mom = 0.95 * (a[:, 1] + 1) / 2
             if kind != "lr_only":

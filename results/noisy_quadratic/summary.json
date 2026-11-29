@@ -1,0 +1,31 @@
+{
+  "device": "cpu",
+  "dimension": 128,
+  "steps": 40,
+  "initial_second_moment": 0.1111111111111111,
+  "noise_std": 1,
+  "initial_controller_lr": 0.1,
+  "lr_bounds": [
+    0.001,
+    0.3
+  ],
+  "batch_size": 64,
+  "updates_per_seed": 2000,
+  "policy_seeds": [
+    338,
+    339,
+    340,
+    341,
+    342
+  ],
+  "eval_seed": 238000,
+  "eval_episodes": 4096,
+  "optimal_final_expected_loss": 0.010204081632653059,
+  "optimal_final_loss_mc": 0.010209622952061181,
+  "best_constant_lr": 0.03407075366098383,
+  "constant_final_expected_loss": 0.011594227222530208,
+  "constant_final_loss_mc": 0.011606443566392954,
+  "learned_mean_final_loss": 0.010342305942572239,
+  "learned_mean_gap_closed": 0.9005684649681942,
+  "learned_mean_log_lr_rmse": 0.1183036597232578
+}

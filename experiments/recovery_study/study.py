@@ -6,6 +6,7 @@ import numpy as np
 import torch
 from torch import nn
 import engine as e
+from sgd_controller import reinforce_step
 
 OUT = e.OUT
 OUT.mkdir(parents=True, exist_ok=True)
@@ -229,13 +230,7 @@ def train(kind, seed, updates=500):
         # Two runs of each regime per update; leave-one-out baseline within regime.
         ss = [5000000 + seed * 10000 + update * 8 + i for i in range(8)]
         rr, _, logp, rewards, _ = e.rollout(pol, kind, ss, TRAIN * 2, training=True)
-        returns = rewards.flip(1).cumsum(1).flip(1)
-        adv = returns - returns[torch.tensor([4, 5, 6, 7, 0, 1, 2, 3])]
-        opt.zero_grad()
-        (-(logp * adv.detach()).mean()).backward()
-        assert all(torch.isfinite(q.grad).all() for q in pol.parameters())
-        nn.utils.clip_grad_norm_(pol.parameters(), 1)
-        opt.step()
+        reinforce_step(pol, opt, logp, rewards, torch.tensor([4, 5, 6, 7, 0, 1, 2, 3]))
         for r in rr:
             training.append(
                 dict(
