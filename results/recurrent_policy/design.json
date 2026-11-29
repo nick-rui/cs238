@@ -1,0 +1,102 @@
+{
+  "smoke": false,
+  "suites": [
+    "regular",
+    "extreme"
+  ],
+  "families": [
+    "SGD",
+    "Adam",
+    "AdamW",
+    "RMSprop"
+  ],
+  "policy_seeds": [
+    338,
+    339,
+    340,
+    341,
+    342
+  ],
+  "architecture": "GRUPolicy: nn.GRUCell(inputs, 16) -> nn.Linear(16, outputs); hidden state reset to zeros at start of each 40-step episode",
+  "parameter_counts": {
+    "SGD": 1347,
+    "Adam": 1412,
+    "AdamW": 1412,
+    "RMSprop": 1412
+  },
+  "feedforward_parameter_counts": {
+    "SGD": 211,
+    "Adam": 244,
+    "AdamW": 244,
+    "RMSprop": 244
+  },
+  "initialization": "Zero output-head weights; output-head biases set via exact same warm_settings inverse-tanh path as warm_start / extreme_warm_start",
+  "warm_configs": {
+    "regular": {
+      "SGD": {
+        "family": "SGD",
+        "lr": 0.3,
+        "momentum": 0.75,
+        "weight_decay": 0.0
+      },
+      "Adam": {
+        "family": "Adam",
+        "lr": 0.01,
+        "weight_decay": 0.0,
+        "beta1": 0.5,
+        "beta2": 0.99
+      },
+      "AdamW": {
+        "family": "AdamW",
+        "lr": 0.01,
+        "weight_decay": 0.0,
+        "beta1": 0.5,
+        "beta2": 0.99
+      },
+      "RMSprop": {
+        "family": "RMSprop",
+        "lr": 0.001,
+        "weight_decay": 0.0,
+        "momentum": 0.5,
+        "alpha": 0.999
+      }
+    },
+    "extreme": {
+      "SGD": {
+        "family": "SGD",
+        "lr": 0.1,
+        "momentum": 0.0,
+        "weight_decay": 0.0
+      },
+      "Adam": {
+        "family": "Adam",
+        "lr": 0.001,
+        "weight_decay": 0.0,
+        "beta1": 0.5,
+        "beta2": 0.99
+      },
+      "AdamW": {
+        "family": "AdamW",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "beta1": 0.5,
+        "beta2": 0.99
+      },
+      "RMSprop": {
+        "family": "RMSprop",
+        "lr": 0.0001,
+        "weight_decay": 0.0,
+        "momentum": 0.0,
+        "alpha": 0.9999
+      }
+    }
+  },
+  "training": "500 updates x 8 episodes (full 40-step BPTT through GRUCell), Adam lr 0.003, grad clip 1, paired i/i+4 baseline; identical episode seeds and ordering schedules to warm_start (regular) and extreme_warm_start (extreme)",
+  "selection": "Minimum mean b.score on suite development episodes at updates 0,25,50,100,...,500; no test feedback",
+  "comparators": {
+    "fixed": "Regular-tuned (regular suite) or extreme-retuned (extreme suite) fixed config, re-evaluated fresh here",
+    "warm_ff": "Existing feedforward warm-start policies (results/warm_start for regular, results/extreme_warm_start for extreme), re-evaluated fresh here",
+    "warm_gru": "New recurrent (GRU) warm-start policies trained here"
+  },
+  "evaluation": "All comparators re-evaluated fresh on this CPU, 1 torch thread, batches of 4 test seeds; failed episodes kept"
+}

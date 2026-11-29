@@ -1,0 +1,18 @@
+{
+  "suite": "extreme",
+  "family": "SGD",
+  "policy_seed": 342,
+  "architecture": "GRUCell(inputs,16)+Linear(16,outputs)",
+  "parameters": 1347,
+  "updates": 500,
+  "episodes": 4000,
+  "threads": 1,
+  "seconds": 1204.3075944229995,
+  "failed": 0,
+  "warm_config": {
+    "family": "SGD",
+    "lr": 0.1,
+    "momentum": 0.0,
+    "weight_decay": 0.0
+  }
+}

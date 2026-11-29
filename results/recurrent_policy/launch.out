@@ -1,0 +1,177 @@
+COMPLETED train_regular_Adam_340 07:51:54
+COMPLETED train_regular_Adam_342 07:51:57
+COMPLETED train_regular_Adam_339 07:52:02
+COMPLETED train_regular_Adam_338 07:52:13
+COMPLETED train_regular_Adam_341 07:52:21
+COMPLETED train_regular_AdamW_340 07:52:48
+COMPLETED train_regular_AdamW_338 07:52:55
+COMPLETED train_regular_AdamW_339 07:53:16
+COMPLETED train_regular_SGD_338 08:14:25
+COMPLETED train_regular_RMSprop_339 08:21:37
+COMPLETED train_regular_RMSprop_338 08:21:40
+COMPLETED train_regular_RMSprop_340 08:21:44
+COMPLETED train_regular_RMSprop_341 08:22:08
+COMPLETED train_regular_RMSprop_342 08:22:15
+COMPLETED train_regular_AdamW_342 08:23:39
+COMPLETED train_regular_AdamW_341 08:23:49
+COMPLETED train_regular_SGD_339 08:35:31
+COMPLETED train_regular_SGD_340 08:42:17
+COMPLETED train_regular_SGD_341 08:42:23
+COMPLETED train_regular_SGD_342 08:42:26
+COMPLETED train_extreme_Adam_339 08:52:10
+COMPLETED train_extreme_Adam_338 08:52:17
+COMPLETED train_extreme_Adam_340 08:53:44
+COMPLETED train_extreme_Adam_341 08:53:50
+COMPLETED train_extreme_Adam_342 09:05:49
+COMPLETED train_extreme_AdamW_338 09:13:35
+COMPLETED train_extreme_AdamW_340 09:13:42
+COMPLETED train_extreme_AdamW_339 09:13:48
+COMPLETED train_extreme_RMSprop_338 09:22:43
+COMPLETED train_extreme_RMSprop_339 09:22:46
+COMPLETED train_extreme_AdamW_341 09:23:06
+COMPLETED train_extreme_AdamW_342 09:23:19
+COMPLETED train_extreme_SGD_338 09:34:17
+COMPLETED train_extreme_RMSprop_340 09:34:23
+COMPLETED evaluate_regular_Adam_fixed_-1 09:36:05
+COMPLETED evaluate_regular_Adam_warm_ff_338 09:36:14
+COMPLETED evaluate_regular_Adam_warm_ff_339 09:37:56
+COMPLETED evaluate_regular_Adam_warm_ff_340 09:38:05
+COMPLETED evaluate_regular_Adam_warm_ff_341 09:39:45
+COMPLETED evaluate_regular_Adam_warm_ff_342 09:39:56
+COMPLETED evaluate_regular_AdamW_fixed_-1 09:41:31
+COMPLETED evaluate_regular_AdamW_warm_ff_338 09:41:50
+COMPLETED train_extreme_RMSprop_341 09:41:52
+COMPLETED train_extreme_RMSprop_342 09:41:58
+COMPLETED train_extreme_SGD_339 09:42:50
+COMPLETED train_extreme_SGD_340 09:42:56
+COMPLETED train_extreme_SGD_341 09:43:16
+COMPLETED evaluate_regular_AdamW_warm_ff_339 09:43:21
+COMPLETED train_extreme_SGD_342 09:43:27
+COMPLETED evaluate_regular_AdamW_warm_ff_340 09:43:42
+COMPLETED evaluate_regular_AdamW_warm_ff_341 09:43:43
+COMPLETED evaluate_regular_AdamW_warm_ff_342 09:43:51
+COMPLETED evaluate_regular_RMSprop_fixed_-1 09:44:28
+COMPLETED evaluate_regular_SGD_fixed_-1 09:44:33
+COMPLETED evaluate_regular_RMSprop_warm_ff_338 09:44:38
+COMPLETED evaluate_regular_RMSprop_warm_ff_339 09:44:58
+COMPLETED evaluate_regular_RMSprop_warm_ff_340 09:45:03
+COMPLETED evaluate_regular_RMSprop_warm_ff_341 09:45:08
+COMPLETED evaluate_regular_SGD_warm_ff_338 09:45:11
+COMPLETED evaluate_regular_RMSprop_warm_ff_342 09:45:24
+COMPLETED evaluate_regular_SGD_warm_ff_339 09:45:49
+COMPLETED evaluate_regular_SGD_warm_ff_340 09:45:54
+COMPLETED evaluate_regular_SGD_warm_ff_341 09:45:59
+COMPLETED evaluate_regular_SGD_warm_ff_342 09:46:19
+COMPLETED evaluate_extreme_Adam_fixed_-1 09:46:25
+COMPLETED evaluate_extreme_Adam_warm_ff_338 09:46:36
+COMPLETED evaluate_extreme_Adam_warm_ff_339 09:46:37
+COMPLETED evaluate_extreme_Adam_warm_ff_340 09:46:52
+COMPLETED evaluate_extreme_Adam_warm_ff_341 09:47:16
+COMPLETED evaluate_extreme_AdamW_fixed_-1 09:47:21
+COMPLETED evaluate_extreme_Adam_warm_ff_342 09:47:22
+COMPLETED evaluate_extreme_AdamW_warm_ff_338 09:47:48
+COMPLETED evaluate_extreme_AdamW_warm_ff_339 09:47:54
+COMPLETED evaluate_extreme_AdamW_warm_ff_341 09:48:06
+COMPLETED evaluate_extreme_AdamW_warm_ff_340 09:48:06
+COMPLETED evaluate_extreme_AdamW_warm_ff_342 09:48:21
+COMPLETED evaluate_extreme_RMSprop_fixed_-1 09:48:34
+COMPLETED evaluate_extreme_RMSprop_warm_ff_338 09:48:44
+COMPLETED evaluate_extreme_RMSprop_warm_ff_339 09:48:44
+COMPLETED evaluate_extreme_SGD_fixed_-1 09:48:44
+COMPLETED evaluate_extreme_RMSprop_warm_ff_340 09:49:09
+COMPLETED evaluate_extreme_RMSprop_warm_ff_341 09:49:16
+COMPLETED evaluate_extreme_SGD_warm_ff_338 09:49:24
+COMPLETED evaluate_extreme_RMSprop_warm_ff_342 09:49:27
+COMPLETED evaluate_extreme_SGD_warm_ff_339 09:49:37
+COMPLETED evaluate_extreme_SGD_warm_ff_341 09:49:45
+COMPLETED evaluate_extreme_SGD_warm_ff_342 09:49:46
+COMPLETED evaluate_extreme_SGD_warm_ff_340 09:49:46
+COMPLETED evaluate_regular_Adam_warm_gru_341 09:51:41
+COMPLETED evaluate_regular_Adam_warm_gru_339 09:51:42
+COMPLETED evaluate_regular_Adam_warm_gru_342 09:51:42
+COMPLETED evaluate_regular_Adam_warm_gru_340 09:51:42
+COMPLETED evaluate_regular_Adam_warm_gru_338 09:51:43
+COMPLETED evaluate_regular_AdamW_warm_gru_339 09:51:44
+COMPLETED evaluate_regular_AdamW_warm_gru_340 09:51:45
+COMPLETED evaluate_regular_AdamW_warm_gru_338 09:51:46
+COMPLETED evaluate_regular_SGD_warm_gru_338 09:53:16
+COMPLETED evaluate_regular_RMSprop_warm_gru_338 09:53:33
+COMPLETED evaluate_regular_RMSprop_warm_gru_340 09:53:33
+COMPLETED evaluate_regular_RMSprop_warm_gru_339 09:53:34
+COMPLETED evaluate_regular_RMSprop_warm_gru_341 09:53:34
+COMPLETED evaluate_regular_RMSprop_warm_gru_342 09:53:35
+COMPLETED evaluate_regular_AdamW_warm_gru_341 09:53:40
+COMPLETED evaluate_regular_AdamW_warm_gru_342 09:53:40
+COMPLETED evaluate_regular_SGD_warm_gru_339 09:54:47
+COMPLETED evaluate_regular_SGD_warm_gru_341 09:55:02
+COMPLETED evaluate_regular_SGD_warm_gru_340 09:55:04
+COMPLETED evaluate_regular_SGD_warm_gru_342 09:55:05
+COMPLETED evaluate_extreme_Adam_warm_gru_338 09:55:07
+COMPLETED evaluate_extreme_Adam_warm_gru_339 09:55:09
+COMPLETED evaluate_extreme_Adam_warm_gru_340 09:55:11
+COMPLETED evaluate_extreme_Adam_warm_gru_341 09:55:13
+COMPLETED evaluate_extreme_Adam_warm_gru_342 09:56:20
+COMPLETED evaluate_extreme_AdamW_warm_gru_339 09:56:37
+COMPLETED evaluate_extreme_AdamW_warm_gru_338 09:56:38
+COMPLETED evaluate_extreme_AdamW_warm_gru_340 09:56:39
+COMPLETED evaluate_extreme_RMSprop_warm_gru_338 09:56:41
+COMPLETED evaluate_extreme_AdamW_warm_gru_341 09:56:42
+COMPLETED evaluate_extreme_RMSprop_warm_gru_339 09:56:42
+COMPLETED evaluate_extreme_AdamW_warm_gru_342 09:56:43
+COMPLETED evaluate_extreme_RMSprop_warm_gru_340 09:57:47
+COMPLETED evaluate_extreme_SGD_warm_gru_338 09:57:51
+COMPLETED evaluate_extreme_SGD_warm_gru_339 09:57:52
+COMPLETED evaluate_extreme_SGD_warm_gru_340 09:57:53
+COMPLETED evaluate_extreme_SGD_warm_gru_341 09:57:53
+COMPLETED evaluate_extreme_SGD_warm_gru_342 09:57:54
+COMPLETED evaluate_extreme_RMSprop_warm_gru_341 09:58:04
+COMPLETED evaluate_extreme_RMSprop_warm_gru_342 09:58:04
+{"suite": "regular", "family": "SGD", "scope": "biased", "comparison": "warm_gru-fixed", "mean_difference": 0.02439, "sd": 0.00746, "ci95_lo": 0.0172, "ci95_hi": 0.03127, "wins": 5}
+{"suite": "regular", "family": "SGD", "scope": "biased", "comparison": "warm_gru-warm_ff", "mean_difference": -0.0006, "sd": 0.00736, "ci95_lo": -0.00624, "ci95_hi": 0.00527, "wins": 3}
+{"suite": "regular", "family": "SGD", "scope": "mixed", "comparison": "warm_gru-fixed", "mean_difference": 0.00396, "sd": 0.00413, "ci95_lo": -0.00071, "ci95_hi": 0.00877, "wins": 4}
+{"suite": "regular", "family": "SGD", "scope": "mixed", "comparison": "warm_gru-warm_ff", "mean_difference": -0.00408, "sd": 0.00633, "ci95_lo": -0.00916, "ci95_hi": 0.0008, "wins": 1}
+{"suite": "regular", "family": "SGD", "scope": "all", "comparison": "warm_gru-fixed", "mean_difference": 0.02234, "sd": 0.00684, "ci95_lo": 0.01579, "ci95_hi": 0.02866, "wins": 5}
+{"suite": "regular", "family": "SGD", "scope": "all", "comparison": "warm_gru-warm_ff", "mean_difference": -0.00095, "sd": 0.00651, "ci95_lo": -0.00599, "ci95_hi": 0.00422, "wins": 3}
+{"suite": "regular", "family": "Adam", "scope": "biased", "comparison": "warm_gru-fixed", "mean_difference": 0.01037, "sd": 0.00388, "ci95_lo": 0.00696, "ci95_hi": 0.01372, "wins": 5}
+{"suite": "regular", "family": "Adam", "scope": "biased", "comparison": "warm_gru-warm_ff", "mean_difference": -0.00145, "sd": 0.00329, "ci95_lo": -0.00413, "ci95_hi": 0.00103, "wins": 2}
+{"suite": "regular", "family": "Adam", "scope": "mixed", "comparison": "warm_gru-fixed", "mean_difference": 0.0071, "sd": 0.00401, "ci95_lo": 0.0028, "ci95_hi": 0.01154, "wins": 5}
+{"suite": "regular", "family": "Adam", "scope": "mixed", "comparison": "warm_gru-warm_ff", "mean_difference": -0.00268, "sd": 0.00391, "ci95_lo": -0.00569, "ci95_hi": 0.00045, "wins": 1}
+{"suite": "regular", "family": "Adam", "scope": "all", "comparison": "warm_gru-fixed", "mean_difference": 0.01005, "sd": 0.00387, "ci95_lo": 0.00664, "ci95_hi": 0.01343, "wins": 5}
+{"suite": "regular", "family": "Adam", "scope": "all", "comparison": "warm_gru-warm_ff", "mean_difference": -0.00158, "sd": 0.00333, "ci95_lo": -0.00428, "ci95_hi": 0.00093, "wins": 2}
+{"suite": "regular", "family": "AdamW", "scope": "biased", "comparison": "warm_gru-fixed", "mean_difference": 0.00886, "sd": 0.00366, "ci95_lo": 0.00569, "ci95_hi": 0.01209, "wins": 5}
+{"suite": "regular", "family": "AdamW", "scope": "biased", "comparison": "warm_gru-warm_ff", "mean_difference": -0.00267, "sd": 0.00428, "ci95_lo": -0.00619, "ci95_hi": 0.00051, "wins": 1}
+{"suite": "regular", "family": "AdamW", "scope": "mixed", "comparison": "warm_gru-fixed", "mean_difference": 0.00578, "sd": 0.00392, "ci95_lo": 0.00164, "ci95_hi": 0.01016, "wins": 5}
+{"suite": "regular", "family": "AdamW", "scope": "mixed", "comparison": "warm_gru-warm_ff", "mean_difference": -0.00358, "sd": 0.00448, "ci95_lo": -0.00719, "ci95_hi": 9e-05, "wins": 1}
+{"suite": "regular", "family": "AdamW", "scope": "all", "comparison": "warm_gru-fixed", "mean_difference": 0.00855, "sd": 0.00365, "ci95_lo": 0.00539, "ci95_hi": 0.01175, "wins": 5}
+{"suite": "regular", "family": "AdamW", "scope": "all", "comparison": "warm_gru-warm_ff", "mean_difference": -0.00276, "sd": 0.00429, "ci95_lo": -0.00627, "ci95_hi": 0.00042, "wins": 1}
+{"suite": "regular", "family": "RMSprop", "scope": "biased", "comparison": "warm_gru-fixed", "mean_difference": 0.00291, "sd": 0.00083, "ci95_lo": 0.00194, "ci95_hi": 0.00396, "wins": 5}
+{"suite": "regular", "family": "RMSprop", "scope": "biased", "comparison": "warm_gru-warm_ff", "mean_difference": 0.00029, "sd": 0.00096, "ci95_lo": -0.00064, "ci95_hi": 0.00109, "wins": 4}
+{"suite": "regular", "family": "RMSprop", "scope": "mixed", "comparison": "warm_gru-fixed", "mean_difference": 0.00243, "sd": 0.00056, "ci95_lo": 0.00134, "ci95_hi": 0.00368, "wins": 5}
+{"suite": "regular", "family": "RMSprop", "scope": "mixed", "comparison": "warm_gru-warm_ff", "mean_difference": -0.00088, "sd": 0.00118, "ci95_lo": -0.00224, "ci95_hi": 0.00032, "wins": 2}
+{"suite": "regular", "family": "RMSprop", "scope": "all", "comparison": "warm_gru-fixed", "mean_difference": 0.00286, "sd": 0.00079, "ci95_lo": 0.00197, "ci95_hi": 0.00384, "wins": 5}
+{"suite": "regular", "family": "RMSprop", "scope": "all", "comparison": "warm_gru-warm_ff", "mean_difference": 0.00018, "sd": 0.00096, "ci95_lo": -0.00073, "ci95_hi": 0.00094, "wins": 3}
+{"suite": "extreme", "family": "SGD", "scope": "biased", "comparison": "warm_gru-fixed", "mean_difference": 0.10107, "sd": 0.01223, "ci95_lo": 0.08834, "ci95_hi": 0.11243, "wins": 5}
+{"suite": "extreme", "family": "SGD", "scope": "biased", "comparison": "warm_gru-warm_ff", "mean_difference": 0.0161, "sd": 0.01925, "ci95_lo": 0.00073, "ci95_hi": 0.03265, "wins": 4}
+{"suite": "extreme", "family": "SGD", "scope": "mixed", "comparison": "warm_gru-fixed", "mean_difference": 0.02252, "sd": 0.00321, "ci95_lo": 0.01953, "ci95_hi": 0.02513, "wins": 5}
+{"suite": "extreme", "family": "SGD", "scope": "mixed", "comparison": "warm_gru-warm_ff", "mean_difference": -0.00169, "sd": 0.00209, "ci95_lo": -0.00349, "ci95_hi": -5e-05, "wins": 1}
+{"suite": "extreme", "family": "SGD", "scope": "all", "comparison": "warm_gru-fixed", "mean_difference": 0.09125, "sd": 0.01091, "ci95_lo": 0.08003, "ci95_hi": 0.10123, "wins": 5}
+{"suite": "extreme", "family": "SGD", "scope": "all", "comparison": "warm_gru-warm_ff", "mean_difference": 0.01387, "sd": 0.01689, "ci95_lo": 0.00041, "ci95_hi": 0.02836, "wins": 4}
+{"suite": "extreme", "family": "Adam", "scope": "biased", "comparison": "warm_gru-fixed", "mean_difference": 0.08366, "sd": 0.01251, "ci95_lo": 0.0739, "ci95_hi": 0.09587, "wins": 5}
+{"suite": "extreme", "family": "Adam", "scope": "biased", "comparison": "warm_gru-warm_ff", "mean_difference": -0.00196, "sd": 0.01117, "ci95_lo": -0.01137, "ci95_hi": 0.00754, "wins": 2}
+{"suite": "extreme", "family": "Adam", "scope": "mixed", "comparison": "warm_gru-fixed", "mean_difference": 0.02528, "sd": 0.00546, "ci95_lo": 0.02107, "ci95_hi": 0.02979, "wins": 5}
+{"suite": "extreme", "family": "Adam", "scope": "mixed", "comparison": "warm_gru-warm_ff", "mean_difference": 0.00208, "sd": 0.00661, "ci95_lo": -0.00226, "ci95_hi": 0.00771, "wins": 2}
+{"suite": "extreme", "family": "Adam", "scope": "all", "comparison": "warm_gru-fixed", "mean_difference": 0.07636, "sd": 0.01059, "ci95_lo": 0.06798, "ci95_hi": 0.0867, "wins": 5}
+{"suite": "extreme", "family": "Adam", "scope": "all", "comparison": "warm_gru-warm_ff", "mean_difference": -0.00145, "sd": 0.00949, "ci95_lo": -0.00948, "ci95_hi": 0.00656, "wins": 2}
+{"suite": "extreme", "family": "AdamW", "scope": "biased", "comparison": "warm_gru-fixed", "mean_difference": 0.09236, "sd": 0.02078, "ci95_lo": 0.07489, "ci95_hi": 0.10881, "wins": 5}
+{"suite": "extreme", "family": "AdamW", "scope": "biased", "comparison": "warm_gru-warm_ff", "mean_difference": 0.00242, "sd": 0.02235, "ci95_lo": -0.01433, "ci95_hi": 0.02105, "wins": 2}
+{"suite": "extreme", "family": "AdamW", "scope": "mixed", "comparison": "warm_gru-fixed", "mean_difference": 0.02198, "sd": 0.00524, "ci95_lo": 0.01801, "ci95_hi": 0.02632, "wins": 5}
+{"suite": "extreme", "family": "AdamW", "scope": "mixed", "comparison": "warm_gru-warm_ff", "mean_difference": -0.00198, "sd": 0.00625, "ci95_lo": -0.00667, "ci95_hi": 0.00289, "wins": 2}
+{"suite": "extreme", "family": "AdamW", "scope": "all", "comparison": "warm_gru-fixed", "mean_difference": 0.08357, "sd": 0.01821, "ci95_lo": 0.06822, "ci95_hi": 0.09803, "wins": 5}
+{"suite": "extreme", "family": "AdamW", "scope": "all", "comparison": "warm_gru-warm_ff", "mean_difference": 0.00187, "sd": 0.01926, "ci95_lo": -0.0126, "ci95_hi": 0.01791, "wins": 2}
+{"suite": "extreme", "family": "RMSprop", "scope": "biased", "comparison": "warm_gru-fixed", "mean_difference": 0.00386, "sd": 0.00888, "ci95_lo": -0.00355, "ci95_hi": 0.013, "wins": 3}
+{"suite": "extreme", "family": "RMSprop", "scope": "biased", "comparison": "warm_gru-warm_ff", "mean_difference": -0.01037, "sd": 0.00963, "ci95_lo": -0.01952, "ci95_hi": -0.00321, "wins": 0}
+{"suite": "extreme", "family": "RMSprop", "scope": "mixed", "comparison": "warm_gru-fixed", "mean_difference": 0.00763, "sd": 0.01009, "ci95_lo": 0.00033, "ci95_hi": 0.01593, "wins": 5}
+{"suite": "extreme", "family": "RMSprop", "scope": "mixed", "comparison": "warm_gru-warm_ff", "mean_difference": -0.00684, "sd": 0.01108, "ci95_lo": -0.01672, "ci95_hi": -0.00022, "wins": 2}
+{"suite": "extreme", "family": "RMSprop", "scope": "all", "comparison": "warm_gru-fixed", "mean_difference": 0.00433, "sd": 0.00884, "ci95_lo": -0.00263, "ci95_hi": 0.01321, "wins": 3}
+{"suite": "extreme", "family": "RMSprop", "scope": "all", "comparison": "warm_gru-warm_ff", "mean_difference": -0.00993, "sd": 0.0096, "ci95_lo": -0.01891, "ci95_hi": -0.00303, "wins": 0}
+EXPERIMENT COMPLETE

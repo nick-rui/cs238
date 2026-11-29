@@ -1,0 +1,18 @@
+{
+  "suite": "regular",
+  "family": "SGD",
+  "policy_seed": 338,
+  "architecture": "GRUCell(inputs,16)+Linear(16,outputs)",
+  "parameters": 1347,
+  "updates": 500,
+  "episodes": 4000,
+  "threads": 1,
+  "seconds": 1265.314555507,
+  "failed": 15,
+  "warm_config": {
+    "family": "SGD",
+    "lr": 0.3,
+    "momentum": 0.75,
+    "weight_decay": 0.0
+  }
+}

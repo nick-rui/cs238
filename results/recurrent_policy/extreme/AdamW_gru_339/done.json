@@ -1,0 +1,19 @@
+{
+  "suite": "extreme",
+  "family": "AdamW",
+  "policy_seed": 339,
+  "architecture": "GRUCell(inputs,16)+Linear(16,outputs)",
+  "parameters": 1412,
+  "updates": 500,
+  "episodes": 4000,
+  "threads": 1,
+  "seconds": 1881.5912256679994,
+  "failed": 0,
+  "warm_config": {
+    "family": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "beta1": 0.5,
+    "beta2": 0.99
+  }
+}

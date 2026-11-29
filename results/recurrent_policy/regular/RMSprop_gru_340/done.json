@@ -1,0 +1,19 @@
+{
+  "suite": "regular",
+  "family": "RMSprop",
+  "policy_seed": 340,
+  "architecture": "GRUCell(inputs,16)+Linear(16,outputs)",
+  "parameters": 1412,
+  "updates": 500,
+  "episodes": 4000,
+  "threads": 1,
+  "seconds": 1759.3941022379995,
+  "failed": 1,
+  "warm_config": {
+    "family": "RMSprop",
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "momentum": 0.5,
+    "alpha": 0.999
+  }
+}
