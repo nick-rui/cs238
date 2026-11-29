@@ -24,7 +24,8 @@ and `poppler-utils` for PDF checks. The build uses biblatex's `ieee` style and
 biber, not BibTeX. Tested with TeX Live 2022/dev/Debian, latexmk 4.76, biber 2.17.
 The PDF is intentionally tracked; auxiliary build files are not deliverables.
 
-`figures/severity.tex` is the editable Figure 1 teaser, using committed
+`figures/method.tex` is the editable TikZ method loop in Figure 1. It contains
+no empirical results. `figures/severity.tex` is Figure 2, using committed
 SGD severity-quintile means and bootstrap endpoints; exact provenance is in
 `table_number_sources.md`. `figures/gains.tex` is the earlier grouped bar chart
 source, retained but not used in the current paper.

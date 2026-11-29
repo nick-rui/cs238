@@ -1,13 +1,16 @@
 # Table and figure number audit
 
-## Narrative revision: severity teaser and relocated tables
+## Current figures and tables
 
-The teaser is now Figure 1 (`fig:severity`); momentum is in the appendix.
+The method diagram is Figure 1 (`fig:method`). It contains no empirical
+results; its action cadence and optimizer families come from the method
+description. The unchanged severity plot is Figure 2 (`fig:severity`);
+momentum is Figure 3 in the appendix.
 Table labels, rather than historical roman table numbers below, identify the
 unchanged tables: `tab:causal` and `tab:extreme` remain in the body;
 `tab:main` and `tab:ci` are in Additional results. No table cells changed.
 
-Every new Figure 1 datum is copied at full precision from committed
+Every Figure 2 datum is copied at full precision from committed
 `results/extreme_generated/severity_bins.csv`, rows with `family=SGD` and
 `comparison=warm_extreme-cosine_regular`, bins 1–5. Columns `mean_difference`,
 `ci_low`, and `ci_high` supply the points and 95% CI endpoints; error-bar
@@ -21,9 +24,10 @@ lengths are endpoint minus mean. The bin IDs come from `bin`.
 | 4 | 10.502670066058636 | 6.690205437727273 | 14.680347589179867 |
 | 5 | 22.608420135080813 | 17.982656183727087 | 27.493967839162796 |
 
-The new abstract/introduction reuse existing paper values: -2.8/+22.6 pp
-(severity paragraph), 2.7–6.2 pp and 200 orderings (old abstract), and
-0.68 [0.13,1.21] pp (old `tab:causal`). Figure 1's five policy seeds and
+The abstract retains two headline results from the previous paper: +22.6 pp
+(severity paragraph) and 2.7 to 6.2 pp (old abstract). The introduction now
+refers to figures and tables rather than repeating numerical results.
+Figure 2's five policy seeds and
 five episode seeds per ordering are the existing generated-suite protocol.
 The relocated tables and all other numerical results retain their sources below.
 

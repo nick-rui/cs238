@@ -1,0 +1,52 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+font=\sffamily\small,
+box/.style={rounded corners=5pt,draw=black!18,line width=0.5pt},
+flow/.style={-{Stealth[length=2mm]},draw=black!45,line width=0.65pt},
+loop/.style={-{Stealth[length=2mm]},draw=blue!55!black,line width=0.9pt}
+]
+\path[use as bounding box] (-0.05,-1.5) rectangle (13.75,2.5);
+\draw[black!25,line width=0.5pt] (0,1.9) -- (0,2.05) -- (6.45,2.05) -- (6.45,1.9);
+\node[text=black!55,font=\sffamily\footnotesize] at (3.225,2.28) {partially observed state};
+
+\draw[box,fill=gray!3] (0,-0.35) rectangle (2.6,1.35);
+\node[font=\sffamily\scriptsize] at (1.3,1.02) {class-biased ordering};
+\foreach \x/\c in {0.16/blue!22,0.35/blue!22,0.54/blue!22,0.73/blue!22,0.96/orange!25,1.15/orange!25,1.34/orange!25,1.53/orange!25,1.76/violet!22,1.95/violet!22,2.14/violet!22,2.33/violet!22}
+  \fill[\c,rounded corners=1pt] (\x,0.36) rectangle +(0.15,0.3);
+\node[text=black!55,font=\sffamily\footnotesize] at (1.3,-0.04) {minibatches};
+
+\draw[box,fill=blue!3] (3.25,-0.35) rectangle (6.45,1.35);
+\node at (4.85,1.02) {classifier + optimizer};
+\node[font=\normalsize] at (4.85,0.56) {$\theta$};
+\node[font=\sffamily\footnotesize,align=center] at (4.85,0.02) {SGD / Adam\\AdamW / RMSprop};
+\draw[flow] (2.6,0.5) -- (3.25,0.5);
+
+\draw[box,fill=gray!3] (6.95,-0.35) rectangle (10.1,1.35);
+\node[font=\sffamily\footnotesize,anchor=west] at (7.65,1.02) {loss};
+\node[font=\sffamily\footnotesize,anchor=west] at (7.65,0.57) {gradient norm};
+\node[font=\sffamily\footnotesize,anchor=west,align=left] at (7.65,0.02) {gradient and\\memory cosine};
+\draw[black!50,line width=0.6pt] (7.12,1.14) -- (7.23,0.98) -- (7.34,1.04) -- (7.48,0.89);
+\draw[black!50,line width=0.6pt] (7.12,0.49) -- (7.24,0.68) -- (7.35,0.56) -- (7.48,0.63);
+\draw[black!50,line width=0.6pt,-{Stealth[length=1mm]}] (7.15,-0.1) -- (7.45,0.16);
+\draw[black!50,line width=0.6pt,-{Stealth[length=1mm]}] (7.15,-0.1) -- (7.47,-0.04);
+\draw[flow] (6.45,0.5) -- (6.95,0.5);
+\node[text=black!55,font=\sffamily\footnotesize] at (8.525,1.64) {observations};
+
+\draw[box,draw=blue!40!black,fill=blue!7] (10.8,-0.35) rectangle (13.6,1.35);
+\node[text=blue!55!black] at (12.2,1.64) {policy};
+\node[font=\normalsize,text=blue!55!black] at (12.2,1.02) {$\pi_\phi$};
+\foreach \ya in {0.16,0.6}
+  \foreach \yb in {0.05,0.38,0.71}
+    \draw[blue!25,line width=0.4pt] (11.6,\ya) -- (12.2,\yb);
+\foreach \ya in {0.05,0.38,0.71}
+  \foreach \yb in {0.16,0.6}
+    \draw[blue!25,line width=0.4pt] (12.2,\ya) -- (12.8,\yb);
+\foreach \x/\y in {11.6/0.16,11.6/0.6,12.2/0.05,12.2/0.38,12.2/0.71,12.8/0.16,12.8/0.6}
+  \filldraw[fill=white,draw=blue!50!black,line width=0.5pt] (\x,\y) circle (0.065);
+\node[text=blue!55!black,font=\sffamily\scriptsize] at (12.2,-0.21) {REINFORCE training};
+\draw[flow] (10.1,0.5) -- (10.8,0.5);
+\draw[loop] (12.2,-0.35) -- (12.2,-1.23) -- (4.85,-1.23) -- (4.85,-0.35);
+\node[fill=white,text=blue!55!black,inner sep=3pt] at (8.25,-1.23)
+  {$\eta,\ \mu/\beta/\alpha,\ \lambda$\quad every 5 steps};
+\end{tikzpicture}%
+}
