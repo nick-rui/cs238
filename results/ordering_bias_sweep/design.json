@@ -1,0 +1,64 @@
+{
+  "quotas": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    44,
+    56,
+    64
+  ],
+  "seeds": [
+    1994000,
+    1994001,
+    1994002,
+    1994003,
+    1994004,
+    1994005,
+    1994006,
+    1994007,
+    1994008,
+    1994009,
+    1994010,
+    1994011,
+    1994012,
+    1994013,
+    1994014,
+    1994015,
+    1994016,
+    1994017,
+    1994018,
+    1994019
+  ],
+  "policy_seeds": [
+    338,
+    339,
+    340,
+    341,
+    342
+  ],
+  "families": [
+    "SGD",
+    "Adam",
+    "AdamW",
+    "RMSprop"
+  ],
+  "methods": [
+    "warm_extreme",
+    "policy_retrained",
+    "cosine_regular",
+    "cosine_extreme",
+    "fixed_regular",
+    "fixed_extreme"
+  ],
+  "references": [
+    "initial",
+    "shuffled_step100"
+  ],
+  "accelerator": "cpu",
+  "torch_threads_per_worker": 1,
+  "torch_version": "2.5.1+cpu",
+  "numpy_version": "2.1.1",
+  "smoke": false
+}
