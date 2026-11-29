@@ -1,0 +1,21 @@
+\begin{tikzpicture}
+\begin{axis}[
+width=\linewidth,height=3.5cm,scale only axis=false,
+xmin=0,xmax=39,ymin=0,ymax=0.105,
+ytick={0,0.05,0.1},yticklabel style={/pgf/number format/fixed},
+xlabel={Update $t$},ylabel={Learning rate},
+axis lines=left,ymajorgrids=true,grid style={gray!15},
+tick label style={font=\scriptsize},label style={font=\small},
+legend style={font=\scriptsize,draw=none,at={(0.98,0.98)},anchor=north east,cells={anchor=west}},
+]
+\addplot[name path=low,draw=none,forget plot] table[x=t,y=low,col sep=comma]{figures/quadratic.csv};
+\addplot[name path=high,draw=none,forget plot] table[x=t,y=high,col sep=comma]{figures/quadratic.csv};
+\addplot[blue!12,forget plot] fill between[of=low and high];
+\addplot[blue!65!black,thick] table[x=t,y=learned,col sep=comma]{figures/quadratic.csv};
+\addlegendentry{Learned}
+\addplot[black!65,dashed,thick] table[x=t,y=optimal,col sep=comma]{figures/quadratic.csv};
+\addlegendentry{Open loop}
+\addplot[orange!80!black,dashdotted,thick] table[x=t,y=constant,col sep=comma]{figures/quadratic.csv};
+\addlegendentry{Constant}
+\end{axis}
+\end{tikzpicture}

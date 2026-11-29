@@ -1,0 +1,31 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{lr}
+\caption{Noisy-quadratic terminal loss per coordinate. The open-loop references are exact expectations; policy loss averages held-out noise paths.}\label{tab:quadratic_reference}\\
+\toprule
+Method & Terminal loss\\
+\midrule\endfirsthead
+\toprule
+Method & Terminal loss\\
+\midrule\endhead
+\bottomrule\endfoot
+Best constant & 0.01159423\\
+Best predetermined schedule & 0.01020408\\
+Mean feedback policy & 0.01034231\\
+Mean LR replay & 0.01039104\\
+\end{longtable}\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{lrrrrr}
+\caption{Quadratic seed results. SE is Monte Carlo standard error over noise paths, not uncertainty across policy seeds. Gap closed uses the exact constant and open-loop reference losses.}\label{tab:quadratic_seeds}\\
+\toprule
+Seed & Feedback loss & MC SE & Mean LR replay & Gap closed (\%) & Log-LR RMSE\\
+\midrule\endfirsthead
+\toprule
+Seed & Feedback loss & MC SE & Mean LR replay & Gap closed (\%) & Log-LR RMSE\\
+\midrule\endhead
+\bottomrule\endfoot
+338 & 0.01015878 & 0.00001955 & 0.01021974 & 103.26 & 0.0424\\
+339 & 0.01015156 & 0.00001977 & 0.01022035 & 103.78 & 0.0442\\
+340 & 0.01029698 & 0.00001894 & 0.01029596 & 93.32 & 0.1026\\
+341 & 0.01029674 & 0.00001873 & 0.01035415 & 93.33 & 0.1279\\
+342 & 0.01080747 & 0.00001671 & 0.01086502 & 56.60 & 0.2745\\
+\end{longtable}\endgroup

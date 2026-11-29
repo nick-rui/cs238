@@ -1,0 +1,144 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{lrrrr}
+\caption{Eligible switch windows and positive-to-negative memory-cosine flips. Counts pool policy seeds, episode seeds, and boundaries, not independent observations.}\label{tab:switch_counts}\\
+\toprule
+Family & Boundaries & Paired windows & Inactive exclusions & Flips\\
+\midrule\endfirsthead
+\toprule
+Family & Boundaries & Paired windows & Inactive exclusions & Flips\\
+\midrule\endhead
+\bottomrule\endfoot
+SGD & 34 & 3397 & 3 & 1069\\
+Adam & 34 & 3295 & 105 & 1602\\
+AdamW & 34 & 3400 & 0 & 1741\\
+RMSprop & 34 & 3400 & 0 & 1593\\
+\end{longtable}\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1pt}
+\begin{longtable}{lrrrrrr}
+\caption{SGD observations and settings at every lag, with pointwise 95\% CIs. LR and second memory use log ratios to constants; first memory uses percentage-point differences, and WD uses absolute log coefficients. Definitions appear in the text.}\label{tab:switch_lags_SGD}\\
+\toprule
+Lag / condition & LR & First memory & Second memory & WD & Memory cosine & Previous cosine\\
+\midrule\endfirsthead
+\toprule
+Lag / condition & LR & First memory & Second memory & WD & Memory cosine & Previous cosine\\
+\midrule\endhead
+\bottomrule\endfoot
+-2 / biased & \shortstack[r]{$-0.030$\\$[-0.053,-0.008]$} & \shortstack[r]{$-29.077$\\$[-35.370,-23.646]$} & n/a & \shortstack[r]{$-4.565$\\$[-5.170,-4.073]$} & \shortstack[r]{$0.236$\\$[0.193,0.276]$} & \shortstack[r]{$0.343$\\$[0.311,0.373]$}\\
+-1 / biased & \shortstack[r]{$-0.019$\\$[-0.038,-0.003]$} & \shortstack[r]{$-27.911$\\$[-34.225,-22.784]$} & n/a & \shortstack[r]{$-4.564$\\$[-5.162,-4.088]$} & \shortstack[r]{$0.193$\\$[0.134,0.255]$} & \shortstack[r]{$0.324$\\$[0.285,0.359]$}\\
+0 / biased & \shortstack[r]{$-0.017$\\$[-0.039,-0.002]$} & \shortstack[r]{$-19.690$\\$[-27.404,-12.396]$} & n/a & \shortstack[r]{$-4.531$\\$[-5.084,-4.105]$} & \shortstack[r]{$-0.090$\\$[-0.133,-0.047]$} & \shortstack[r]{$-0.099$\\$[-0.115,-0.083]$}\\
+1 / biased & \shortstack[r]{$-0.015$\\$[-0.030,-0.002]$} & \shortstack[r]{$-26.099$\\$[-32.014,-21.034]$} & n/a & \shortstack[r]{$-4.543$\\$[-5.121,-4.109]$} & \shortstack[r]{$0.356$\\$[0.289,0.424]$} & \shortstack[r]{$0.492$\\$[0.458,0.527]$}\\
+2 / biased & \shortstack[r]{$-0.009$\\$[-0.022,-0.000]$} & \shortstack[r]{$-29.524$\\$[-35.741,-24.191]$} & n/a & \shortstack[r]{$-4.566$\\$[-5.175,-4.085]$} & \shortstack[r]{$0.274$\\$[0.229,0.333]$} & \shortstack[r]{$0.362$\\$[0.329,0.397]$}\\
+-2 / shuffle & \shortstack[r]{$-0.613$\\$[-1.221,-0.069]$} & \shortstack[r]{$-9.064$\\$[-18.106,-1.464]$} & n/a & \shortstack[r]{$-4.442$\\$[-5.085,-3.931]$} & \shortstack[r]{$-0.106$\\$[-0.149,-0.065]$} & \shortstack[r]{$0.026$\\$[-0.033,0.081]$}\\
+-1 / shuffle & \shortstack[r]{$-0.639$\\$[-1.276,-0.071]$} & \shortstack[r]{$-8.832$\\$[-18.007,-0.927]$} & n/a & \shortstack[r]{$-4.442$\\$[-5.084,-3.926]$} & \shortstack[r]{$-0.123$\\$[-0.171,-0.077]$} & \shortstack[r]{$0.015$\\$[-0.044,0.066]$}\\
+0 / shuffle & \shortstack[r]{$-0.671$\\$[-1.341,-0.074]$} & \shortstack[r]{$-8.837$\\$[-18.045,-0.844]$} & n/a & \shortstack[r]{$-4.441$\\$[-5.086,-3.924]$} & \shortstack[r]{$-0.129$\\$[-0.168,-0.090]$} & \shortstack[r]{$0.007$\\$[-0.046,0.055]$}\\
+1 / shuffle & \shortstack[r]{$-0.706$\\$[-1.408,-0.079]$} & \shortstack[r]{$-8.873$\\$[-18.048,-0.863]$} & n/a & \shortstack[r]{$-4.440$\\$[-5.090,-3.920]$} & \shortstack[r]{$-0.126$\\$[-0.166,-0.088]$} & \shortstack[r]{$0.013$\\$[-0.038,0.059]$}\\
+2 / shuffle & \shortstack[r]{$-0.741$\\$[-1.477,-0.084]$} & \shortstack[r]{$-9.088$\\$[-18.215,-0.956]$} & n/a & \shortstack[r]{$-4.441$\\$[-5.093,-3.920]$} & \shortstack[r]{$-0.115$\\$[-0.153,-0.078]$} & \shortstack[r]{$0.034$\\$[-0.021,0.084]$}\\
+\end{longtable}\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1pt}
+\begin{longtable}{lrrrrrr}
+\caption{Adam observations and settings at every lag, with pointwise 95\% CIs. LR and second memory use log ratios to constants; first memory uses percentage-point differences, and WD uses absolute log coefficients. Definitions appear in the text.}\label{tab:switch_lags_Adam}\\
+\toprule
+Lag / condition & LR & First memory & Second memory & WD & Memory cosine & Previous cosine\\
+\midrule\endfirsthead
+\toprule
+Lag / condition & LR & First memory & Second memory & WD & Memory cosine & Previous cosine\\
+\midrule\endhead
+\bottomrule\endfoot
+-2 / biased & \shortstack[r]{$0.014$\\$[-0.802,0.881]$} & \shortstack[r]{$35.465$\\$[30.252,39.810]$} & \shortstack[r]{$-0.799$\\$[-1.075,-0.549]$} & \shortstack[r]{$-4.641$\\$[-4.940,-4.317]$} & \shortstack[r]{$0.462$\\$[0.384,0.538]$} & \shortstack[r]{$0.709$\\$[0.653,0.754]$}\\
+-1 / biased & \shortstack[r]{$-0.003$\\$[-0.859,0.903]$} & \shortstack[r]{$35.920$\\$[30.574,40.110]$} & \shortstack[r]{$-0.813$\\$[-1.046,-0.588]$} & \shortstack[r]{$-4.578$\\$[-4.856,-4.291]$} & \shortstack[r]{$0.416$\\$[0.359,0.471]$} & \shortstack[r]{$0.651$\\$[0.586,0.699]$}\\
+0 / biased & \shortstack[r]{$-0.007$\\$[-0.929,0.976]$} & \shortstack[r]{$36.775$\\$[32.330,40.267]$} & \shortstack[r]{$-0.843$\\$[-1.070,-0.628]$} & \shortstack[r]{$-4.520$\\$[-4.747,-4.305]$} & \shortstack[r]{$-0.033$\\$[-0.077,0.005]$} & \shortstack[r]{$0.049$\\$[0.011,0.080]$}\\
+1 / biased & \shortstack[r]{$0.067$\\$[-0.792,0.968]$} & \shortstack[r]{$34.070$\\$[28.665,39.068]$} & \shortstack[r]{$-0.770$\\$[-1.068,-0.454]$} & \shortstack[r]{$-4.727$\\$[-5.143,-4.347]$} & \shortstack[r]{$0.580$\\$[0.404,0.744]$} & \shortstack[r]{$0.895$\\$[0.850,0.939]$}\\
+2 / biased & \shortstack[r]{$0.030$\\$[-0.802,0.908]$} & \shortstack[r]{$35.183$\\$[29.847,39.768]$} & \shortstack[r]{$-0.775$\\$[-1.076,-0.501]$} & \shortstack[r]{$-4.683$\\$[-5.021,-4.317]$} & \shortstack[r]{$0.542$\\$[0.440,0.641]$} & \shortstack[r]{$0.824$\\$[0.741,0.892]$}\\
+-2 / shuffle & \shortstack[r]{$-0.835$\\$[-1.001,-0.643]$} & \shortstack[r]{$35.322$\\$[31.048,39.686]$} & \shortstack[r]{$-0.583$\\$[-1.020,-0.158]$} & \shortstack[r]{$-5.069$\\$[-5.520,-4.623]$} & \shortstack[r]{$-0.050$\\$[-0.072,-0.023]$} & \shortstack[r]{$0.166$\\$[0.135,0.196]$}\\
+-1 / shuffle & \shortstack[r]{$-0.858$\\$[-1.022,-0.661]$} & \shortstack[r]{$35.333$\\$[30.958,39.727]$} & \shortstack[r]{$-0.578$\\$[-1.017,-0.150]$} & \shortstack[r]{$-5.077$\\$[-5.531,-4.626]$} & \shortstack[r]{$-0.066$\\$[-0.091,-0.043]$} & \shortstack[r]{$0.153$\\$[0.119,0.189]$}\\
+0 / shuffle & \shortstack[r]{$-0.893$\\$[-1.056,-0.691]$} & \shortstack[r]{$35.326$\\$[30.873,39.744]$} & \shortstack[r]{$-0.572$\\$[-1.016,-0.141]$} & \shortstack[r]{$-5.083$\\$[-5.543,-4.626]$} & \shortstack[r]{$-0.052$\\$[-0.077,-0.024]$} & \shortstack[r]{$0.160$\\$[0.120,0.199]$}\\
+1 / shuffle & \shortstack[r]{$-0.932$\\$[-1.093,-0.721]$} & \shortstack[r]{$35.298$\\$[30.781,39.751]$} & \shortstack[r]{$-0.570$\\$[-1.015,-0.136]$} & \shortstack[r]{$-5.087$\\$[-5.550,-4.629]$} & \shortstack[r]{$-0.058$\\$[-0.085,-0.033]$} & \shortstack[r]{$0.154$\\$[0.122,0.190]$}\\
+2 / shuffle & \shortstack[r]{$-0.974$\\$[-1.137,-0.758]$} & \shortstack[r]{$35.290$\\$[30.720,39.762]$} & \shortstack[r]{$-0.568$\\$[-1.012,-0.133]$} & \shortstack[r]{$-5.090$\\$[-5.557,-4.630]$} & \shortstack[r]{$-0.059$\\$[-0.092,-0.028]$} & \shortstack[r]{$0.148$\\$[0.118,0.179]$}\\
+\end{longtable}\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1pt}
+\begin{longtable}{lrrrrrr}
+\caption{AdamW observations and settings at every lag, with pointwise 95\% CIs. LR and second memory use log ratios to constants; first memory uses percentage-point differences, and WD uses absolute log coefficients. Definitions appear in the text.}\label{tab:switch_lags_AdamW}\\
+\toprule
+Lag / condition & LR & First memory & Second memory & WD & Memory cosine & Previous cosine\\
+\midrule\endfirsthead
+\toprule
+Lag / condition & LR & First memory & Second memory & WD & Memory cosine & Previous cosine\\
+\midrule\endhead
+\bottomrule\endfoot
+-2 / biased & \shortstack[r]{$-0.385$\\$[-1.176,0.410]$} & \shortstack[r]{$34.019$\\$[26.311,39.450]$} & \shortstack[r]{$-0.760$\\$[-0.977,-0.560]$} & \shortstack[r]{$-4.594$\\$[-4.938,-4.253]$} & \shortstack[r]{$0.497$\\$[0.410,0.571]$} & \shortstack[r]{$0.719$\\$[0.639,0.773]$}\\
+-1 / biased & \shortstack[r]{$-0.433$\\$[-1.259,0.397]$} & \shortstack[r]{$34.422$\\$[26.776,39.744]$} & \shortstack[r]{$-0.769$\\$[-0.971,-0.589]$} & \shortstack[r]{$-4.554$\\$[-4.875,-4.235]$} & \shortstack[r]{$0.446$\\$[0.373,0.506]$} & \shortstack[r]{$0.671$\\$[0.583,0.732]$}\\
+0 / biased & \shortstack[r]{$-0.371$\\$[-1.204,0.468]$} & \shortstack[r]{$35.426$\\$[29.032,39.711]$} & \shortstack[r]{$-0.809$\\$[-0.967,-0.645]$} & \shortstack[r]{$-4.497$\\$[-4.747,-4.294]$} & \shortstack[r]{$-0.022$\\$[-0.039,-0.003]$} & \shortstack[r]{$0.056$\\$[0.040,0.071]$}\\
+1 / biased & \shortstack[r]{$-0.327$\\$[-1.149,0.501]$} & \shortstack[r]{$32.636$\\$[24.397,38.949]$} & \shortstack[r]{$-0.752$\\$[-1.008,-0.499]$} & \shortstack[r]{$-4.661$\\$[-5.050,-4.272]$} & \shortstack[r]{$0.639$\\$[0.499,0.778]$} & \shortstack[r]{$0.912$\\$[0.865,0.948]$}\\
+2 / biased & \shortstack[r]{$-0.419$\\$[-1.247,0.427]$} & \shortstack[r]{$33.688$\\$[25.540,39.611]$} & \shortstack[r]{$-0.736$\\$[-0.971,-0.518]$} & \shortstack[r]{$-4.620$\\$[-5.003,-4.238]$} & \shortstack[r]{$0.574$\\$[0.475,0.668]$} & \shortstack[r]{$0.835$\\$[0.728,0.911]$}\\
+-2 / shuffle & \shortstack[r]{$-0.821$\\$[-1.154,-0.448]$} & \shortstack[r]{$34.409$\\$[27.547,39.927]$} & \shortstack[r]{$-0.662$\\$[-1.064,-0.302]$} & \shortstack[r]{$-4.816$\\$[-5.228,-4.405]$} & \shortstack[r]{$-0.055$\\$[-0.086,-0.024]$} & \shortstack[r]{$0.158$\\$[0.114,0.195]$}\\
+-1 / shuffle & \shortstack[r]{$-0.841$\\$[-1.177,-0.459]$} & \shortstack[r]{$34.392$\\$[27.455,39.974]$} & \shortstack[r]{$-0.658$\\$[-1.064,-0.295]$} & \shortstack[r]{$-4.821$\\$[-5.239,-4.407]$} & \shortstack[r]{$-0.065$\\$[-0.096,-0.039]$} & \shortstack[r]{$0.150$\\$[0.109,0.189]$}\\
+0 / shuffle & \shortstack[r]{$-0.873$\\$[-1.210,-0.481]$} & \shortstack[r]{$34.389$\\$[27.458,39.991]$} & \shortstack[r]{$-0.654$\\$[-1.064,-0.287]$} & \shortstack[r]{$-4.825$\\$[-5.247,-4.406]$} & \shortstack[r]{$-0.057$\\$[-0.089,-0.026]$} & \shortstack[r]{$0.156$\\$[0.108,0.202]$}\\
+1 / shuffle & \shortstack[r]{$-0.909$\\$[-1.251,-0.506]$} & \shortstack[r]{$34.355$\\$[27.421,40.019]$} & \shortstack[r]{$-0.653$\\$[-1.065,-0.283]$} & \shortstack[r]{$-4.828$\\$[-5.252,-4.405]$} & \shortstack[r]{$-0.058$\\$[-0.086,-0.034]$} & \shortstack[r]{$0.151$\\$[0.113,0.188]$}\\
+2 / shuffle & \shortstack[r]{$-0.949$\\$[-1.294,-0.535]$} & \shortstack[r]{$34.381$\\$[27.505,40.033]$} & \shortstack[r]{$-0.652$\\$[-1.064,-0.279]$} & \shortstack[r]{$-4.829$\\$[-5.256,-4.405]$} & \shortstack[r]{$-0.065$\\$[-0.100,-0.031]$} & \shortstack[r]{$0.143$\\$[0.102,0.179]$}\\
+\end{longtable}\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1pt}
+\begin{longtable}{lrrrrrr}
+\caption{RMSprop observations and settings at every lag, with pointwise 95\% CIs. LR and second memory use log ratios to constants; first memory uses percentage-point differences, and WD uses absolute log coefficients. Definitions appear in the text.}\label{tab:switch_lags_RMSprop}\\
+\toprule
+Lag / condition & LR & First memory & Second memory & WD & Memory cosine & Previous cosine\\
+\midrule\endfirsthead
+\toprule
+Lag / condition & LR & First memory & Second memory & WD & Memory cosine & Previous cosine\\
+\midrule\endhead
+\bottomrule\endfoot
+-2 / biased & \shortstack[r]{$0.477$\\$[-0.031,0.917]$} & \shortstack[r]{$2.504$\\$[-3.843,10.899]$} & \shortstack[r]{$1.132$\\$[0.921,1.364]$} & \shortstack[r]{$-4.362$\\$[-4.839,-3.963]$} & \shortstack[r]{$0.136$\\$[0.110,0.162]$} & \shortstack[r]{$0.537$\\$[0.501,0.576]$}\\
+-1 / biased & \shortstack[r]{$0.428$\\$[-0.116,0.897]$} & \shortstack[r]{$2.616$\\$[-3.590,10.823]$} & \shortstack[r]{$1.128$\\$[0.910,1.363]$} & \shortstack[r]{$-4.344$\\$[-4.832,-3.915]$} & \shortstack[r]{$0.110$\\$[0.085,0.135]$} & \shortstack[r]{$0.527$\\$[0.502,0.557]$}\\
+0 / biased & \shortstack[r]{$0.487$\\$[0.011,0.886]$} & \shortstack[r]{$4.538$\\$[-0.787,12.579]$} & \shortstack[r]{$1.041$\\$[0.801,1.278]$} & \shortstack[r]{$-4.343$\\$[-4.734,-4.031]$} & \shortstack[r]{$0.015$\\$[0.007,0.024]$} & \shortstack[r]{$0.051$\\$[0.032,0.071]$}\\
+1 / biased & \shortstack[r]{$0.558$\\$[0.059,0.972]$} & \shortstack[r]{$7.334$\\$[2.661,13.292]$} & \shortstack[r]{$1.024$\\$[0.730,1.292]$} & \shortstack[r]{$-4.351$\\$[-4.823,-3.898]$} & \shortstack[r]{$0.239$\\$[0.221,0.259]$} & \shortstack[r]{$0.835$\\$[0.804,0.860]$}\\
+2 / biased & \shortstack[r]{$0.423$\\$[-0.129,0.904]$} & \shortstack[r]{$2.044$\\$[-5.093,10.989]$} & \shortstack[r]{$1.152$\\$[0.944,1.391]$} & \shortstack[r]{$-4.450$\\$[-4.954,-4.069]$} & \shortstack[r]{$0.169$\\$[0.136,0.202]$} & \shortstack[r]{$0.683$\\$[0.646,0.729]$}\\
+-2 / shuffle & \shortstack[r]{$0.895$\\$[0.538,1.335]$} & \shortstack[r]{$9.974$\\$[1.175,18.795]$} & \shortstack[r]{$0.949$\\$[0.485,1.347]$} & \shortstack[r]{$-4.870$\\$[-5.448,-4.312]$} & \shortstack[r]{$-0.029$\\$[-0.041,-0.021]$} & \shortstack[r]{$0.012$\\$[-0.042,0.064]$}\\
+-1 / shuffle & \shortstack[r]{$0.874$\\$[0.507,1.331]$} & \shortstack[r]{$9.849$\\$[0.948,18.735]$} & \shortstack[r]{$0.951$\\$[0.480,1.348]$} & \shortstack[r]{$-4.879$\\$[-5.467,-4.313]$} & \shortstack[r]{$-0.028$\\$[-0.040,-0.017]$} & \shortstack[r]{$0.015$\\$[-0.043,0.071]$}\\
+0 / shuffle & \shortstack[r]{$0.850$\\$[0.469,1.324]$} & \shortstack[r]{$9.829$\\$[0.846,18.773]$} & \shortstack[r]{$0.949$\\$[0.473,1.351]$} & \shortstack[r]{$-4.887$\\$[-5.479,-4.317]$} & \shortstack[r]{$-0.027$\\$[-0.039,-0.016]$} & \shortstack[r]{$0.009$\\$[-0.047,0.065]$}\\
+1 / shuffle & \shortstack[r]{$0.823$\\$[0.430,1.314]$} & \shortstack[r]{$9.805$\\$[0.742,18.850]$} & \shortstack[r]{$0.949$\\$[0.470,1.353]$} & \shortstack[r]{$-4.892$\\$[-5.491,-4.320]$} & \shortstack[r]{$-0.025$\\$[-0.037,-0.015]$} & \shortstack[r]{$0.015$\\$[-0.037,0.065]$}\\
+2 / shuffle & \shortstack[r]{$0.793$\\$[0.391,1.299]$} & \shortstack[r]{$9.761$\\$[0.660,18.843]$} & \shortstack[r]{$0.949$\\$[0.465,1.354]$} & \shortstack[r]{$-4.897$\\$[-5.499,-4.323]$} & \shortstack[r]{$-0.028$\\$[-0.039,-0.018]$} & \shortstack[r]{$0.016$\\$[-0.032,0.062]$}\\
+\end{longtable}\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1pt}
+\begin{longtable}{lrrrrrr}
+\caption{Biased-episode switch jumps, with pointwise 95\% CIs. LR and second-memory changes are log ratios; first-memory changes are percentage points. Cosine changes are in absolute units.}\label{tab:biased_switch_jump}\\
+\toprule
+Family & LR & First memory & Second memory & WD & Memory cosine & Previous cosine\\
+\midrule\endfirsthead
+\toprule
+Family & LR & First memory & Second memory & WD & Memory cosine & Previous cosine\\
+\midrule\endhead
+\bottomrule\endfoot
+SGD & \shortstack[r]{$0.003$\\$[-0.003,0.009]$} & \shortstack[r]{$8.221$\\$[4.800,11.787]$} & n/a & \shortstack[r]{$0.033$\\$[-0.065,0.102]$} & \shortstack[r]{$-0.283$\\$[-0.383,-0.183]$} & \shortstack[r]{$-0.423$\\$[-0.468,-0.375]$}\\
+Adam & \shortstack[r]{$-0.003$\\$[-0.099,0.095]$} & \shortstack[r]{$0.854$\\$[0.078,1.854]$} & \shortstack[r]{$-0.029$\\$[-0.090,0.007]$} & \shortstack[r]{$0.058$\\$[-0.042,0.195]$} & \shortstack[r]{$-0.449$\\$[-0.499,-0.385]$} & \shortstack[r]{$-0.602$\\$[-0.662,-0.518]$}\\
+AdamW & \shortstack[r]{$0.062$\\$[-0.073,0.206]$} & \shortstack[r]{$1.004$\\$[-0.166,2.378]$} & \shortstack[r]{$-0.040$\\$[-0.099,0.007]$} & \shortstack[r]{$0.057$\\$[-0.076,0.198]$} & \shortstack[r]{$-0.467$\\$[-0.532,-0.393]$} & \shortstack[r]{$-0.615$\\$[-0.686,-0.520]$}\\
+RMSprop & \shortstack[r]{$0.059$\\$[-0.049,0.146]$} & \shortstack[r]{$1.922$\\$[0.033,3.661]$} & \shortstack[r]{$-0.087$\\$[-0.180,0.007]$} & \shortstack[r]{$0.001$\\$[-0.179,0.149]$} & \shortstack[r]{$-0.094$\\$[-0.125,-0.063]$} & \shortstack[r]{$-0.476$\\$[-0.500,-0.453]$}\\
+\end{longtable}\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1pt}
+\begin{longtable}{lrrrrrr}
+\caption{Switch jumps minus matched shuffled jumps, with pointwise 95\% CIs. LR and second-memory changes are log ratios; first-memory changes are percentage points. Cosine changes are in absolute units.}\label{tab:paired_switch_jump}\\
+\toprule
+Family & LR & First memory & Second memory & WD & Memory cosine & Previous cosine\\
+\midrule\endfirsthead
+\toprule
+Family & LR & First memory & Second memory & WD & Memory cosine & Previous cosine\\
+\midrule\endhead
+\bottomrule\endfoot
+SGD & \shortstack[r]{$0.035$\\$[0.007,0.065]$} & \shortstack[r]{$8.226$\\$[4.868,11.825]$} & n/a & \shortstack[r]{$0.032$\\$[-0.064,0.102]$} & \shortstack[r]{$-0.277$\\$[-0.383,-0.176]$} & \shortstack[r]{$-0.415$\\$[-0.470,-0.361]$}\\
+Adam & \shortstack[r]{$0.031$\\$[-0.080,0.133]$} & \shortstack[r]{$0.861$\\$[0.066,1.840]$} & \shortstack[r]{$-0.035$\\$[-0.097,0.004]$} & \shortstack[r]{$0.063$\\$[-0.041,0.205]$} & \shortstack[r]{$-0.464$\\$[-0.523,-0.390]$} & \shortstack[r]{$-0.608$\\$[-0.676,-0.518]$}\\
+AdamW & \shortstack[r]{$0.094$\\$[-0.048,0.250]$} & \shortstack[r]{$1.007$\\$[-0.187,2.364]$} & \shortstack[r]{$-0.044$\\$[-0.105,0.006]$} & \shortstack[r]{$0.061$\\$[-0.076,0.209]$} & \shortstack[r]{$-0.476$\\$[-0.541,-0.403]$} & \shortstack[r]{$-0.621$\\$[-0.702,-0.523]$}\\
+RMSprop & \shortstack[r]{$0.082$\\$[-0.033,0.182]$} & \shortstack[r]{$1.941$\\$[0.114,3.681]$} & \shortstack[r]{$-0.085$\\$[-0.174,0.005]$} & \shortstack[r]{$0.009$\\$[-0.166,0.157]$} & \shortstack[r]{$-0.095$\\$[-0.125,-0.064]$} & \shortstack[r]{$-0.469$\\$[-0.509,-0.430]$}\\
+\end{longtable}\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1pt}
+\begin{longtable}{lrrrrrr}
+\caption{Paired switch jumps on positive-to-negative alignment flips, with pointwise 95\% CIs. LR and second-memory changes are log ratios; first-memory changes are percentage points. Cosine changes are in absolute units.}\label{tab:paired_jump_on_positive_to_negative_memory_cosine}\\
+\toprule
+Family & LR & First memory & Second memory & WD & Memory cosine & Previous cosine\\
+\midrule\endfirsthead
+\toprule
+Family & LR & First memory & Second memory & WD & Memory cosine & Previous cosine\\
+\midrule\endhead
+\bottomrule\endfoot
+SGD & \shortstack[r]{$0.017$\\$[-0.005,0.049]$} & \shortstack[r]{$12.389$\\$[4.432,19.459]$} & n/a & \shortstack[r]{$0.048$\\$[-0.076,0.155]$} & \shortstack[r]{$-1.069$\\$[-1.199,-0.950]$} & \shortstack[r]{$-1.205$\\$[-1.306,-1.089]$}\\
+Adam & \shortstack[r]{$-0.006$\\$[-0.190,0.178]$} & \shortstack[r]{$2.122$\\$[0.469,4.500]$} & \shortstack[r]{$-0.074$\\$[-0.222,0.059]$} & \shortstack[r]{$0.199$\\$[-0.026,0.468]$} & \shortstack[r]{$-1.001$\\$[-1.048,-0.956]$} & \shortstack[r]{$-1.138$\\$[-1.232,-1.055]$}\\
+AdamW & \shortstack[r]{$0.103$\\$[-0.153,0.381]$} & \shortstack[r]{$2.418$\\$[-0.023,5.954]$} & \shortstack[r]{$-0.072$\\$[-0.222,0.076]$} & \shortstack[r]{$0.162$\\$[-0.111,0.455]$} & \shortstack[r]{$-1.020$\\$[-1.066,-0.972]$} & \shortstack[r]{$-1.152$\\$[-1.241,-1.069]$}\\
+RMSprop & \shortstack[r]{$0.073$\\$[-0.140,0.233]$} & \shortstack[r]{$1.122$\\$[-1.742,3.327]$} & \shortstack[r]{$-0.104$\\$[-0.224,0.004]$} & \shortstack[r]{$-0.027$\\$[-0.375,0.234]$} & \shortstack[r]{$-0.300$\\$[-0.352,-0.244]$} & \shortstack[r]{$-1.003$\\$[-1.070,-0.939]$}\\
+\end{longtable}\endgroup

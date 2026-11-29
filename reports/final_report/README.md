@@ -25,9 +25,11 @@ biber, not BibTeX. Tested with TeX Live 2022/dev/Debian, latexmk 4.76, biber 2.1
 The PDF is intentionally tracked; auxiliary build files are not deliverables.
 
 `figures/method.tex` is the editable TikZ method loop in Figure 1. It contains
-no empirical results. `figures/severity.tex` is Figure 2, using committed
-SGD severity-quintile means and bootstrap endpoints; exact provenance is in
-`table_number_sources.md`. `figures/gains.tex` is the earlier grouped bar chart
+no empirical results. Figure 2 pairs `figures/severity.tex` with `figures/dose.tex`.
+Figure 3 uses `figures/quadratic.tex`. Exact sources and every new plotted value
+are in `table_number_sources.md`. Regenerate the new plot CSVs and appendix
+tables from saved records with `python3 reports/final_report/prepare_new_results.py`
+from the repository root. This does not run experiments. `figures/gains.tex` is the earlier grouped bar chart
 source, retained but not used in the current paper.
 `figures/momentum_block.pdf` is copied without modification from
 `../project_update/momentum_block.pdf`; its original source is
@@ -35,16 +37,23 @@ source, retained but not used in the current paper.
 
 ## Numerical provenance
 
-The paper synthesizes saved experiment records from PRs #1–#11, all of which are
+The original comparisons synthesize saved experiment records from PRs #1–#11, all of which are
 now merged into `main`; each result directory below is in the working tree. No
 classifier or policy was retrained while preparing the report. PR links are
 `https://github.com/nick-rui/cs238/pull/<number>`. The pinned commits record the
 exact pre-merge sources; the merged result files under the listed paths are
 identical to them.
 
-`table_number_sources.md` lists every numerical table cell and its exact line in
+The added quadratic, ordering-dose, and switch-action studies use committed
+`results/noisy_quadratic/` (`7a8637a`), `results/ordering_bias_sweep/` (`3757f68`),
+and `results/policy_action_analysis/` (`624ff34`). Their READMEs give protocols,
+caveats, and reproduction commands. The new appendix tables cover both policy
+variants, all doses and comparator gains, gradient measurements, and switch lags.
+
+`table_number_sources.md` lists original numerical table cells and their exact lines in
 the preparatory digest `/home/ubuntu/final_report_digest.md`, with the source
-branch, pinned commit, and repository path. It also audits all chart bars. The
+branch, pinned commit, and repository path. It also records the new tables' source
+fields and every new plotted value. The
 digest itself is a session artifact, not required for building the paper; quoted
 source lines and immutable commits are retained in the audit for portability.
 
