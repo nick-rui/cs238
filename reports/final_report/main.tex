@@ -15,23 +15,40 @@ Stanford University}
 \begin{document}
 \maketitle
 \begin{abstract}
-Neural-network training is a sequential decision problem under uncertainty. We frame optimizer control as a partially observable Markov decision process (POMDP): hyperparameters are actions, while cheap loss and gradient signals summarize a high-dimensional state comprising parameters, local loss geometry, and the data stream. This deliberately small-scale study asks whether a shallow REINFORCE controller that adjusts learning rate, memory coefficients, and weight decay every five updates helps four optimizer families on balanced MNIST example multisets rearranged into class-biased orderings. Frozen controllers improve biased-order accuracy for SGD but degrade Adam and AdamW. For SGD the gain depends on feedback: replacing observations with those of a differently ordered episode removes it, and the policy beats prospectively fitted and tuned cosine schedules. Warm-starting controllers from tuned settings and training them on extreme orderings yields policies that beat retuned constant hyperparameters for all four families, by 2.7--6.2 points across 200 procedurally generated extreme orderings, and beat random schedules by about 8--10 points. However, a cosine learning-rate schedule tuned on the same data matches the SGD policy and beats the adaptive-family policies on this broader suite, reversing an apparent policy advantage on seven hand-designed orderings. A disjoint held-out test split leaves all conclusions unchanged; on CIFAR-10 without retuning, controllers underperform fixed settings. Learned feedback control is thus a viable but not dominant alternative to well-tuned schedules.
+Training a neural network can be viewed as sequential decision-making under uncertainty, with optimizer hyperparameters chosen from partial observations of a changing loss landscape. We study this view as a proof of concept, not a proposal for frontier-scale training: per-task meta-training, long-horizon credit assignment, and systems overhead make the present approach impractical there. Can a useful navigation policy nevertheless be learned? We train a small REINFORCE controller to adjust learning rate, memory coefficients, and weight decay, using highly biased data orderings to stress unreliable gradients and stale optimizer memory. On MNIST, an SGD policy beats tuned constant settings and a tuned cosine schedule; scrambling feedback removes its gain. Its advantage over regular-tuned cosine grows from $-2.8$ to $+22.6$ percentage points between the mildest and most severe ordering quintiles. Warm-started policies trained on extreme orderings beat retuned constants for all four optimizer families by 2.7--6.2 points across 200 pre-registered generated orderings. But tuned cosine matches or beats these policies on that broader, milder suite, and naive transfer to CIFAR-10 fails. A loss-landscape navigation policy is learnable and most useful under strongly biased gradients, but is not a dominant replacement for tuned schedules.
 \end{abstract}
 
 \section{Introduction}
-Training a neural network is a sequence of decisions whose consequences depend on an uncertain, evolving trajectory. Parameters, local loss geometry, optimizer memory, and the data stream jointly determine each update's effect, and an inexpensive controller observes this high-dimensional state only through limited feedback. Treating optimizer hyperparameters as actions thus gives a natural partially observable Markov decision process (POMDP). Solving it in full is impractical; we ask instead whether course tools for decision-making under uncertainty---POMDPs and REINFORCE---can help in a deliberately small setting, with class-biased data orderings as a controlled source of non-stationarity. Such streams can make accumulated momentum and moment estimates inappropriate after a shift, whereas fixed settings and predetermined schedules cannot condition on the realized trajectory.
+Training a neural network is sequential decision-making under uncertainty. Parameters, local loss geometry, optimizer memory, and the remaining data stream determine the consequences of an update; cheap loss and gradient signals reveal only part of that state. Choosing learning rate (LR), memory coefficients, and weight decay (WD) is therefore naturally cast as a partially observable Markov decision process (POMDP). This paper is explicitly a proof of concept. Per-task meta-training cost, credit assignment over long training horizons, and systems and scale overheads make these controllers impractical for frontier-model training. Our question is narrower: can a useful policy for navigating a high-dimensional loss landscape be parameterized and learned at all?
 
-Short episodes rearrange the same balanced multiset of examples, separating temporal bias from total class exposure. A shallow controller adjusts learning rate (LR), weight decay (WD), and memory coefficients of an ordinary SGD, Adam, AdamW, or RMSprop update, without observing class identities, future batches, or stream boundaries. Our contributions are: (i) a paired evaluation across four optimizer families on regular and extreme biased streams; (ii) causal controls separating search budget, fitted and tuned schedules, a hand-written reactive rule, and scrambled feedback; and (iii) distribution-specific and warm-started retraining evaluated on 200 procedurally generated orderings, a disjoint held-out test split, held-out ordering types, Fashion-MNIST, and CIFAR-10. Feedback demonstrably helps SGD, extreme-trained controllers robustly beat tuned constant settings, and a tuned cosine schedule remains the strongest simple comparator for the adaptive families.
+Highly biased, non-random data orderings make this question concrete. Within a class-skewed block, each minibatch gradient is a heavily biased estimate of the full-data gradient. After a shift, accumulated momentum and moment estimates can point in an outdated direction. We rearrange the same balanced multiset of examples into different streams, isolating temporal bias from total class exposure. This is a test of learning under structured gradient bias, not a claim that random gradient noise alone favors control.
+
+A tiny policy trained with the REINFORCE policy-gradient estimator observes loss and gradient summaries and adjusts the hyperparameters of SGD, Adam, AdamW, or RMSprop. Our contribution is not the idea of learning an optimizer or step-size controller~\cite{andrychowicz2016,limalik2017,daniel2016}, nor a replacement for hypergradient adaptation~\cite{baydin2018} or population-based training~\cite{jaderberg2017}. It is an evaluation that separates feedback, initialization, and ordering severity, with tuned schedules as a serious alternative. Three claims organize the evidence:
+\begin{enumerate}
+\item \textbf{Feedback can help SGD.} On regular biased streams, the policy exceeds tuned cosine by $0.68$ percentage points (pp), with a 95\% confidence interval (CI) of $[0.13,1.21]$. Scrambled feedback removes the gain, and the policy beats its own open-loop mean schedule. On generated orderings, the warm policy's advantage over regular-tuned cosine rises from $-2.8$ to $+22.6\pp$ across severity quintiles (Figure~\ref{fig:severity}).
+\item \textbf{Extreme-trained warm policies beat constants across families.} Initializing at tuned settings and training on extreme streams improves on retuned constants for all four families, on both seven hand-designed orderings and 200 pre-registered generated orderings; gains on the latter are 2.7--6.2\pp.
+\item \textbf{The advantage stops at stronger schedules and naive transfer.} Tuned cosine matches or beats the policies on the broader, milder generated suite. Frozen regular-trained Adam/AdamW policies fail on extreme streams, and unchanged controllers lose to fixed settings on CIFAR-10.
+\end{enumerate}
+The takeaway is conditional: learned navigation is possible and helps most when gradients are strongly biased, but does not dominate well-tuned schedules.
+
+\begin{figure}[t]
+\centering
+\input{figures/severity.tex}
+\caption{SGD's policy advantage grows with ordering severity. Warm extreme-trained policy minus regular-tuned cosine in final MNIST accuracy, grouped by increasing mean per-batch class-frequency KL divergence from uniform. Points are paired means over generated orderings in each quintile, five episode seeds per ordering, and five policy seeds; bars are hierarchical-bootstrap 95\% CIs. This is an association with severity, not a causal intervention on severity; the comparator is regular-tuned, not extreme-retuned cosine.}
+\label{fig:severity}
+\end{figure}
 
 \section{Related Work}
 Learned optimizers meta-train update rules~\cite{andrychowicz2016} or cast optimization as policy learning~\cite{limalik2017}; we instead control a few hyperparameters of existing optimizers, which keeps families comparable. Daniel et al.~\cite{daniel2016} learn step-size controllers, a close precedent; hypergradient descent~\cite{baydin2018} adapts LR through derivatives, whereas our REINFORCE estimator~\cite{williams1992} uses episodic rewards. Population-based training~\cite{jaderberg2017} explores hyperparameters jointly with training, while our controller is trained once and frozen. Random-search results~\cite{bergstra2012} motivate strong, compute-matched baselines. Biased streams relate to catastrophic forgetting~\cite{kirkpatrick2017}, but our tasks keep a balanced overall bag and test a single classifier. We retain the distinctions between Adam~\cite{kingma2015}, AdamW~\cite{loshchilov2019}, and RMSprop~\cite{tieleman2012}, tracking actual coefficient histories for bias correction.
 
 \section{Problem Formulation and Approach}
-An episode trains classifier parameters for 200 updates. The latent state contains the parameters, optimizer memory, and the remaining ordered stream; the controller makes $H=40$ decisions, each applied for five updates, from an observation $o_t$ of elapsed time, current hyperparameters, control loss relative to its initial value, recent improvement, log gradient norm, and gradient cosine with optimizer memory and with the previous gradient. Loss feedback comes from a training-side control probe; labels, future batches, block boundaries, and development or test metrics are never observed. Actions set $(\eta,\mu,\lambda)$ for SGD, $(\eta,\beta_1,\beta_2,\lambda)$ for Adam/AdamW, and $(\eta,\mu,\alpha,\lambda)$ for RMSprop (LR, memory, WD). With control loss $L_t$ before action $t$, the reward is
+A feedback policy can condition on the realized trajectory, unlike a fixed schedule selected before training. We use model-free REINFORCE because we assume no differentiable model of training dynamics and treat the episodic reward as a black-box, non-differentiated signal; the small action space makes direct policy search feasible here. A tiny network and low decision cadence limit controller overhead, without resolving the cost of meta-training.
+
+An episode trains classifier parameters for 200 updates. The latent state contains the parameters, optimizer memory, and the remaining ordered stream; the controller makes $H=40$ decisions, each applied for five updates, from an observation $o_t$ of elapsed time, current hyperparameters, control loss relative to its initial value, recent improvement, log gradient norm, and gradient cosine with optimizer memory and with the previous gradient. Loss feedback comes from a \emph{control probe}, a separate training-side sample used to measure loss; labels, future batches, block boundaries, and development or test metrics are never observed. Actions set $(\eta,\mu,\lambda)$ for SGD, $(\eta,\beta_1,\beta_2,\lambda)$ for Adam/AdamW, and $(\eta,\mu,\alpha,\lambda)$ for RMSprop (LR, memory, WD). With control loss $L_t$ before action $t$, the reward is
 \begin{equation}
  r_t=\log L_t-\log L_{t+1}-\tfrac{1}{40}\log L_{t+1},
 \end{equation}
-favoring sustained low loss; no reward encourages a particular momentum response. The policy is an MLP with one 16-unit tanh layer outputting Gaussian action means (SD 0.5 in training, deterministic means at evaluation), mapped to bounded multiplicative LR changes and bounded memory and WD settings (Appendix~\ref{app:method}). We train with REINFORCE for 500 outer updates of eight episodes, two from each of four regimes (shuffled, single-class burst, two-class burst, two different bursts), using the return of the same-regime partner episode as a baseline. Warm-started variants initialize the controller's state and output biases at a tuned fixed configuration, leaving objective and budget unchanged.
+favoring sustained low loss; no reward encourages a particular momentum response. The policy is an MLP with one 16-unit tanh layer outputting Gaussian action means (SD 0.5 in training, deterministic means at evaluation), mapped to bounded multiplicative LR changes and bounded memory and WD settings (Appendix~\ref{app:method}). We train with REINFORCE for 500 outer updates of eight episodes, two from each of four stream-generating regimes (shuffled, single-class burst, two-class burst, two different bursts), using the return of the same-regime partner episode as a baseline. A \emph{warm start} initializes the controller's state and output biases at a tuned fixed configuration, leaving objective and budget unchanged.
 
 \section{Experimental Setup}
 The classifier is a $784\rightarrow64\rightarrow10$ ReLU MLP on MNIST~\cite{lecun1998}, batch size 64. A seed-238 permutation of the 60,000 training images gives 50,000 training, 2,000 control, and 2,000 development images; the remaining 6,000 are unused and later serve as a disjoint \emph{clean test} set, which an audit confirmed nothing touches. Final accuracy uses the 10,000 official test images. Every stream has 1,280 draws per class; paired methods share the example multiset and classifier initialization, and digits are permuted per episode. Biased streams reserve examples for class blocks and shuffle the remaining bag elsewhere. The \emph{regular} suite has shuffled order plus nine burst conditions; the \emph{extreme} suite adds seven stronger orderings, from a 20-batch single-digit block to fully sorted and alternating-half streams (Appendix~\ref{app:setup}).
@@ -41,7 +58,88 @@ Checkpoints and fixed configurations are selected only on development episodes, 
 To test whether extreme-ordering conclusions generalize beyond seven hand-designed streams, we sample 200 \emph{generated orderings} from a prespecified distribution over classes per block (1, 2, 3, 5), number of blocks (1--10), repeating, changing, or alternating classes, block length, gaps, and recovery length (none with probability 0.2), with five new episode seeds each. Distribution, seeds, severity measure (mean per-batch KL divergence from uniform class frequencies), and analysis were committed before evaluation. The family is milder than the seven originals (median severity 0.42 vs.\ 0.69). Conditions are averaged equally; SDs are across policy-training seeds; 95\% CIs are paired hierarchical bootstraps (10,000 resamples) over policy seeds and episode seeds, and also over orderings for the generated suite.
 
 \section{Results}
-\subsection{Regular and frozen extreme evaluation}
+\subsection{Claim 1: feedback can improve SGD}\label{sec:causal}
+For SGD, a learned feedback policy beats tuned constants and schedules, and disrupting its feedback removes the gain. The regular policy improves on fixed settings by $1.25\pp$ $[0.77,1.75]$; wider compute-matched searches choose unchanged constants. Appendix~\ref{app:secondary} gives the full frozen-policy and clean-test comparisons.
+\begin{table}[t]
+\centering\footnotesize
+\caption{Regular biased accuracy, frozen policy minus control (pp), five seeds; 95\% CIs and seeds winning. Controls use no test data.}
+\label{tab:causal}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Control&SGD&Adam&AdamW&RMSprop\\
+\midrule
+Dev-mean schedule&$+0.90$ (5/5)&$+0.17$&$+0.26$&$+0.08$\\
+&{\scriptsize$[0.39,1.55]$}&{\scriptsize$[-0.18,0.67]$}&{\scriptsize$[-0.13,0.71]$}&{\scriptsize$[-0.01,0.17]$}\\
+Scrambled feedback&$+1.06$ (5/5)&$+0.18$&$+0.31$&$+0.10$ (5/5)\\
+&{\scriptsize$[0.39,2.14]$}&{\scriptsize$[-0.19,0.72]$}&{\scriptsize$[-0.13,0.81]$}&{\scriptsize$[0.04,0.17]$}\\
+Tuned cosine&$+0.68$ (5/5)&$-2.91$ (0/5)&$-2.87$ (0/5)&$-0.71$ (0/5)\\
+&{\scriptsize$[0.13,1.21]$}&{\scriptsize$[-3.52,-2.34]$}&{\scriptsize$[-3.57,-2.18]$}&{\scriptsize$[-0.86,-0.57]$}\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:causal} separates feedback from schedule; Figure~\ref{fig:momentum} shows the reactive momentum pattern these controls evaluate. For SGD, the policy beats its own development-fitted open-loop schedule and a tuned cosine schedule, and scrambled feedback removes its gain: cross-scrambled SGD falls to about open-loop level. Feedback from a different episode with the \emph{same} ordering retains the gain ($+0.04\pp$), so the useful signal tracks when the ordering shifts rather than episode-specific detail. For Adam and AdamW no feedback effect is detectable, and tuned cosine beats the policies by about 2.9\pp\ (and fixed by 1.7\pp). On the extreme suite, SGD's policy also beats both schedules ($+3.6$ and $+4.0\pp$, 5/5). The prespecified reactive rule never fires after development tuning for SGD, Adam, and AdamW; a simple hand-designed reaction to gradient--memory misalignment does not help.
+
+
+Severity moderates these effects. Figure~\ref{fig:severity} shows that for SGD, the warm policy minus regular-tuned cosine rises from $-2.8\pp$ in the mildest severity quintile to $+22.6\pp$ in the most severe (slope $+34$\pp\ per nat, $r=0.68$). For the adaptive families cosine leads by 3--5\pp\ in the four mildest quintiles; the gap narrows in the most severe, where intervals include zero for Adam and RMSprop. Exploratory analysis suggests cosine's advantage concentrates in orderings whose final block has no shuffled recovery, where its near-zero final LR limits damage.
+
+
+\subsection{Claim 2: extreme-trained warm policies beat constants}
+Warm-started policies trained on extreme streams beat extreme-retuned constant hyperparameters for all four families, both on the seven original types and on the generated suite. This is a comparison against constants, not a claim of superiority to tuned schedules.
+\begin{table}[t]
+\centering
+\caption{Mean biased accuracy (\%) on the seven hand-designed extreme orderings (20 episode seeds) and on 200 generated orderings (5 episode seeds each). Policies: five seeds trained on the extreme mixture; ``warm'' starts from the extreme-retuned fixed settings. Random schedule: five seeds. Best per column in bold.}
+\label{tab:extreme}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrcrrrr}
+\toprule
+&\multicolumn{4}{c}{Seven original orderings}&&\multicolumn{4}{c}{200 generated orderings}\\
+\cmidrule(lr){2-5}\cmidrule(lr){7-10}
+Method&SGD&Adam&AdamW&RMSprop&&SGD&Adam&AdamW&RMSprop\\
+\midrule
+Fixed, regular-tuned&47.55&63.36&63.36&67.00&&68.70&82.21&82.21&85.64\\
+Fixed, extreme-retuned&61.32&65.91&65.91&70.22&&76.99&80.10&80.10&82.83\\
+Cosine, regular-tuned&47.66&65.82&65.82&68.41&&76.53&\textbf{89.01}&\textbf{89.01}&\textbf{89.60}\\
+Cosine, extreme-retuned&62.27&72.70&72.69&70.27&&\textbf{83.53}&86.89&86.93&87.45\\
+Random schedule&54.84&55.34&57.26&49.74&&75.32&75.11&77.37&70.17\\
+Cold extreme policy&67.48&69.22&69.13&\textbf{72.98}&&81.04&82.42&82.39&85.34\\
+Warm extreme policy&\textbf{69.81}&\textbf{74.47}&\textbf{74.90}&71.65&&83.16&85.76&85.77&85.52\\
+\bottomrule
+\end{tabular}
+\end{table}
+Training on the extreme mixture beats extreme-retuned fixed settings on the seven orderings: cold policies by $+6.17$ $[4.48,7.76]$, $+3.31$ $[1.15,5.72]$, $+3.22$ $[0.46,6.12]$, and $+2.75$ $[1.80,3.90]\pp$, and warm-started policies by $+8.50$, $+8.56$, $+8.99$, and $+1.42\pp$ (5/5 seeds each). Warm starts beat cold training for SGD, Adam, and AdamW. Against a cosine schedule retuned on the same extreme development data, warm policies lead by $+7.54$, $+1.77$, $+2.21$, and $+1.37\pp$ under a seed-and-episode bootstrap; cold Adam and AdamW policies trail it. Every schedule and policy beats random schedules and random fixed configurations by wide margins (cosine by 7--21\pp).
+
+Table~\ref{tab:extreme}'s right half tests whether the gains over constants generalize. Across the 200 generated orderings, warm policies beat extreme-retuned fixed settings for all four families, by $+6.17$ $[4.69,7.72]$, $+5.65$ $[4.52,6.84]$, $+5.66$ $[4.56,6.88]$, and $+2.69$ $[0.94,4.50]\pp$, winning on 88--99\% of orderings; they beat warm-started random schedules by 7.8--10.3\pp. Warm beats cold by 2.1--3.4\pp\ for SGD, Adam, and AdamW.
+
+\subsection{Claim 3: tuned schedules and transfer bound the gains}
+A well-tuned cosine schedule matches or beats the policies on the broader generated suite, and naive transfer fails. The policy advantage over tuned schedules on the seven hand-designed orderings does not replicate. Warm policies trail extreme-retuned cosine by $-0.37$ $[-1.28,0.49]$, $-1.14$ $[-2.09,-0.19]$, $-1.17$ $[-2.13,-0.28]$, and $-1.93$ $[-4.10,0.04]\pp$, and for Adam, AdamW, and RMSprop regular-tuned cosine is best overall. With orderings resampled, none of the seven-ordering policy-over-cosine intervals excludes zero. Selections fitted to the seven types also transfer poorly: extreme retuning lowers fixed and cosine accuracy for the adaptive families on the generated suite by about 2--3\pp.
+
+Frozen regular-trained Adam and AdamW lose $17.31$ and $14.32\pp$ to fixed settings on the extreme suite (Appendix~\ref{app:secondary}). On CIFAR-10, without retuning the protocol, policies lose to fixed settings for every family on both seeds and all ten orderings; adaptive controllers frequently reach the LR floor. These failures bound the interpretation: learning a useful controller on MNIST does not establish transfer to a new dataset. Held-out-type folds, Fashion-MNIST, ablations, and the full CIFAR-10 results remain in Appendix~\ref{app:secondary}.
+
+\section{Discussion and Limitations}
+The SGD controls support a specific causal claim: useful feedback about shift timing contributes to its regular-suite gain. The severity analysis is complementary but observational; more severe orderings differ in several structural features. For the adaptive families, the original controllers' deficit stems largely from initialization, and no feedback effect is detectable.
+
+The generated suite changes the conclusion about schedules. Policies, retuned constants, and retuned cosine all face new ordering types there. Policies still beat constants and random schedules, but cosine matches or beats them. Evaluation on a handful of hand-designed shifts overstated the policy advantage; weighting a suite toward severe orderings would favor learned control more.
+
+Our scope is narrow: five training seeds for main comparisons and two for ablations, held-out types, and other datasets; one small MLP; 200-update episodes; MNIST-scale tasks; and one prespecified distribution of orderings. Baselines are grid-selected, and several schedule searches selected the top of the LR grid. Saved SGD fixed rows use PyTorch's SGD; replaying the same settings in the batched engine is 0.42\pp\ lower on regular and 2.38\pp\ lower on extreme orderings, so SGD comparisons against fixed are, if anything, conservative.
+
+\paragraph{Assumptions and next tests.}
+The control probe must be available and representative. A small policy does not remove meta-training cost or synchronization overhead at scale. Cosine may win on milder streams because decaying LR protects a nearly converged model from late biased blocks; the no-recovery analysis supports this explanation only exploratorily. Future tests should use larger models and longer horizons, amortize policy learning across tasks, broaden ordering distributions, and train schedule-aware policies to correct tuned decay rather than rediscover it.
+
+\section{Conclusion}
+A useful loss-landscape navigation policy can be learned: feedback helps SGD, especially under severe ordering bias, and extreme-trained warm policies beat constants across families. But tuned cosine matches or beats them on the broader generated suite, and naive CIFAR-10 transfer fails. This proof of concept supports conditional value for learned control, not a scalable or dominant replacement for tuned schedules.
+
+\section*{Contributions}
+
+\section*{AI Usage Statement}
+
+\clearpage
+\printbibliography
+
+\clearpage
+\appendix
+\section{Additional results}\label{app:secondary}
+\subsection{Regular and frozen extreme results}
 \begin{table}[t]
 \centering
 \caption{Final MNIST accuracy (\%). Policy values are mean $\pm$ sample SD across five training seeds (338--342), each evaluated on 20 paired episode seeds per condition. Regular biased and frozen extreme biased average nine and seven orderings, respectively; shuffled is the regular-suite reference. Fixed settings and frozen policies are selected on the regular training mixture.}
@@ -80,28 +178,6 @@ RMSprop&$0.20\ [0.10,0.31]$&$0.56\ [-0.32,1.24]$&$0.27\ [0.16,0.39]$\\
 The bootstrap (Table~\ref{tab:ci}) supports the direction of SGD's biased gains and Adam/AdamW's losses; RMSprop's extreme interval crosses zero. Re-scoring every saved policy and baseline on the clean split changes no sign, seed-win count on headline aggregates, or interval's relation to zero; headline differences move by at most 0.33\pp. Wider compute-matched fixed searches select exactly the original configurations, so grid coverage does not explain these comparisons.
 
 
-\subsection{Does feedback cause the gains?}\label{sec:causal}
-\begin{table}[t]
-\centering\footnotesize
-\caption{Regular biased accuracy, frozen policy minus control (pp), five seeds; 95\% CIs and seeds winning. Controls use no test data.}
-\label{tab:causal}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrrrr}
-\toprule
-Control&SGD&Adam&AdamW&RMSprop\\
-\midrule
-Dev-mean schedule&$+0.90$ (5/5)&$+0.17$&$+0.26$&$+0.08$\\
-&{\scriptsize$[0.39,1.55]$}&{\scriptsize$[-0.18,0.67]$}&{\scriptsize$[-0.13,0.71]$}&{\scriptsize$[-0.01,0.17]$}\\
-Scrambled feedback&$+1.06$ (5/5)&$+0.18$&$+0.31$&$+0.10$ (5/5)\\
-&{\scriptsize$[0.39,2.14]$}&{\scriptsize$[-0.19,0.72]$}&{\scriptsize$[-0.13,0.81]$}&{\scriptsize$[0.04,0.17]$}\\
-Tuned cosine&$+0.68$ (5/5)&$-2.91$ (0/5)&$-2.87$ (0/5)&$-0.71$ (0/5)\\
-&{\scriptsize$[0.13,1.21]$}&{\scriptsize$[-3.52,-2.34]$}&{\scriptsize$[-3.57,-2.18]$}&{\scriptsize$[-0.86,-0.57]$}\\
-\bottomrule
-\end{tabular}
-\end{table}
-Table~\ref{tab:causal} separates feedback from schedule; Figure~\ref{fig:momentum} shows the reactive momentum pattern these controls evaluate. For SGD, the policy beats its own development-fitted open-loop schedule and a tuned cosine schedule, and scrambled feedback removes its gain: cross-scrambled SGD falls to about open-loop level. Feedback from a different episode with the \emph{same} ordering retains the gain ($+0.04\pp$), so the useful signal tracks when the ordering shifts rather than episode-specific detail. For Adam and AdamW no feedback effect is detectable, and tuned cosine beats the policies by about 2.9\pp\ (and fixed by 1.7\pp). On the extreme suite, SGD's policy also beats both schedules ($+3.6$ and $+4.0\pp$, 5/5). The prespecified reactive rule never fires after development tuning for SGD, Adam, and AdamW; a simple hand-designed reaction to gradient--memory misalignment does not help.
-
-
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.85\linewidth]{figures/momentum_block.pdf}
@@ -114,56 +190,12 @@ Initializing policies at the tuned fixed settings yields regular biased gains ov
 
 With unlearned settings held at the policy's starting values (two seeds, regular all-order accuracy), SGD LR-only control matches full control ($89.52$ vs.\ $89.44\%$; $+0.08\pp$ $[-0.32,0.41]$), while holding memory but learning WD is worse ($-0.61\pp$ $[-0.95,-0.28]$). For Adam, LR-only and fixed-memory variants trail full control by $1.06$ and $0.88\pp$ (both CIs exclude zero). Removing the three gradient features leaves SGD competitive (89.50\%) but lowers Adam to 89.70\% (from 90.87\%); loss statistics remain available, so this is not a full feedback removal.
 
-\subsection{Training on extreme orderings}
-\begin{table}[t]
-\centering
-\caption{Mean biased accuracy (\%) on the seven hand-designed extreme orderings (20 episode seeds) and on 200 generated orderings (5 episode seeds each). Policies: five seeds trained on the extreme mixture; ``warm'' starts from the extreme-retuned fixed settings. Random schedule: five seeds. Best per column in bold.}
-\label{tab:extreme}
-\small\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lrrrrcrrrr}
-\toprule
-&\multicolumn{4}{c}{Seven original orderings}&&\multicolumn{4}{c}{200 generated orderings}\\
-\cmidrule(lr){2-5}\cmidrule(lr){7-10}
-Method&SGD&Adam&AdamW&RMSprop&&SGD&Adam&AdamW&RMSprop\\
-\midrule
-Fixed, regular-tuned&47.55&63.36&63.36&67.00&&68.70&82.21&82.21&85.64\\
-Fixed, extreme-retuned&61.32&65.91&65.91&70.22&&76.99&80.10&80.10&82.83\\
-Cosine, regular-tuned&47.66&65.82&65.82&68.41&&76.53&\textbf{89.01}&\textbf{89.01}&\textbf{89.60}\\
-Cosine, extreme-retuned&62.27&72.70&72.69&70.27&&\textbf{83.53}&86.89&86.93&87.45\\
-Random schedule&54.84&55.34&57.26&49.74&&75.32&75.11&77.37&70.17\\
-Cold extreme policy&67.48&69.22&69.13&\textbf{72.98}&&81.04&82.42&82.39&85.34\\
-Warm extreme policy&\textbf{69.81}&\textbf{74.47}&\textbf{74.90}&71.65&&83.16&85.76&85.77&85.52\\
-\bottomrule
-\end{tabular}
-\end{table}
-Training on the extreme mixture beats extreme-retuned fixed settings on the seven orderings: cold policies by $+6.17$ $[4.48,7.76]$, $+3.31$ $[1.15,5.72]$, $+3.22$ $[0.46,6.12]$, and $+2.75$ $[1.80,3.90]\pp$, and warm-started policies by $+8.50$, $+8.56$, $+8.99$, and $+1.42\pp$ (5/5 seeds each). Warm starts beat cold training for SGD, Adam, and AdamW. Against a cosine schedule retuned on the same extreme development data, warm policies lead by $+7.54$, $+1.77$, $+2.21$, and $+1.37\pp$ under a seed-and-episode bootstrap; cold Adam and AdamW policies trail it. Every schedule and policy beats random schedules and random fixed configurations by wide margins (cosine by 7--21\pp).
-
-Table~\ref{tab:extreme}'s right half tests whether these conclusions generalize. Across the 200 generated orderings, warm policies beat extreme-retuned fixed settings for all four families, by $+6.17$ $[4.69,7.72]$, $+5.65$ $[4.52,6.84]$, $+5.66$ $[4.56,6.88]$, and $+2.69$ $[0.94,4.50]\pp$, winning on 88--99\% of orderings; they beat warm-started random schedules by 7.8--10.3\pp. Warm beats cold by 2.1--3.4\pp\ for SGD, Adam, and AdamW. The comparison with tuned schedules does not replicate. Warm policies trail extreme-retuned cosine by $-0.37$ $[-1.28,0.49]$, $-1.14$ $[-2.09,-0.19]$, $-1.17$ $[-2.13,-0.28]$, and $-1.93$ $[-4.10,0.04]\pp$, and for Adam, AdamW, and RMSprop regular-tuned cosine is best overall. With orderings resampled, none of the seven-ordering policy-over-cosine intervals excludes zero. Selections fitted to the seven types also transfer poorly: extreme retuning lowers fixed and cosine accuracy for the adaptive families on the generated suite by about 2--3\pp.
-
-Severity moderates these effects. For SGD, the warm policy minus regular-tuned cosine rises from $-2.8\pp$ in the mildest severity quintile to $+22.6\pp$ in the most severe (slope $+34$\pp\ per nat, $r=0.68$). For the adaptive families cosine leads by 3--5\pp\ in the four mildest quintiles; the gap narrows in the most severe, where intervals include zero for Adam and RMSprop. Exploratory analysis suggests cosine's advantage concentrates in orderings whose final block has no shuffled recovery, where its near-zero final LR limits damage.
-
 \subsection{Transfer to held-out types and datasets}
 Leaving out one extreme ordering type at a time (two seeds per fold), cold policies beat fold-retuned fixed settings on the held-out type by $+0.39$, $+7.06$, $+6.76$, and $+1.64\pp$ (all-type means); the intervals exclude zero except for SGD ($[-2.67,3.57]$). Warm-starting from each fold's retuned settings gives $+1.99$, $+9.33$, $+7.66$, and $+1.14\pp$, winning both seeds in every family. No cold controller beats the best comparator on shuffled, late-single, or staircase holdouts.
 
 On Fashion-MNIST (two seeds, regular suite), policy-minus-fixed all-order differences are $+1.65$, $+0.39$, $-0.26$, and $+0.21\pp$. On CIFAR-10~\cite{krizhevsky2009} with the same MLP widened to 3072 inputs and an unchanged protocol, policies lose to fixed settings for every family, on both seeds and all ten orderings: biased differences are $-3.07$ $[-3.87,-2.21]$, $-5.56$ $[-6.45,-4.71]$, $-4.71$ $[-5.48,-3.96]$, and $-0.98$ $[-1.54,-0.42]\pp$ (absolute accuracy 20--30\%). Adam/AdamW policies sat at the $10^{-4}$ LR floor in about 73\% of decisions, suggesting that action ranges carried over from MNIST do not suit the harder task.
 
-\section{Discussion and Limitations}
-For SGD, prospectively fitted schedules, tuned cosine, and scrambled feedback answer the second affirmatively, and the useful information is the timing of distribution shifts. For the adaptive families, the original controllers' deficit stems largely from initialization, and no feedback effect is detectable.
 
-The generated suite changes the extreme-ordering conclusions. Methods trained or selected on the seven ordering types, including policies, retuned fixed settings, and retuned cosine, face those types again at test time; the generated family is out of distribution for all of them. There, learned controllers still dominate constant hyperparameters and random schedules, but a simple cosine decay matches or beats them. We regard this as the most important caveat: evaluating on a handful of hand-designed shifts overstated the policy's advantage, and a suite weighted toward severe orderings would favor learned control more.
-
-Our scope is narrow: five training seeds for main comparisons and two for ablations, held-out types, and other datasets; one small MLP; 200-update episodes; MNIST-scale tasks; and one prespecified distribution of orderings. Baselines are grid-selected, and several schedule searches selected the top of the LR grid. Saved SGD fixed rows use PyTorch's SGD; replaying the same settings in the batched engine is 0.42\pp\ lower on regular and 2.38\pp\ lower on extreme orderings, so SGD comparisons against fixed are, if anything, conservative.
-
-\section{Conclusion}
-Small feedback-driven policies can improve optimization under biased data orderings. For SGD, the improvement depends on accurate feedback about when the ordering shifts and survives comparison with tuned schedules. Warm-started controllers trained on extreme orderings beat retuned constant hyperparameters for every optimizer family across 200 generated orderings. They do not, however, beat a well-tuned cosine schedule on that broader family, and without retuning they fail to transfer to CIFAR-10. This is a limited exploration of POMDP-based optimizer control, not a scalable solution to the full optimization decision problem. Stronger claims would require larger models, policies trained on broader ordering distributions, and comparisons against tuned schedules as the default baseline.
-
-\section*{Contributions}
-
-\section*{AI Usage Statement}
-
-\printbibliography
-
-\appendix
 \section{Method details}\label{app:method}
 \paragraph{Action mappings.}
 The policy is an MLP with one 16-unit tanh hidden layer and three (SGD) or four outputs. During training, a raw action $z_t$ is sampled from a diagonal Gaussian with policy mean and standard deviation 0.5. Evaluation uses the deterministic mean. Let $a_t=\tanh z_t$. LR changes multiplicatively,

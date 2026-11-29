@@ -1,5 +1,34 @@
 # Table and figure number audit
 
+## Narrative revision: severity teaser and relocated tables
+
+The teaser is now Figure 1 (`fig:severity`); momentum is in the appendix.
+Table labels, rather than historical roman table numbers below, identify the
+unchanged tables: `tab:causal` and `tab:extreme` remain in the body;
+`tab:main` and `tab:ci` are in Additional results. No table cells changed.
+
+Every new Figure 1 datum is copied at full precision from committed
+`results/extreme_generated/severity_bins.csv`, rows with `family=SGD` and
+`comparison=warm_extreme-cosine_regular`, bins 1–5. Columns `mean_difference`,
+`ci_low`, and `ci_high` supply the points and 95% CI endpoints; error-bar
+lengths are endpoint minus mean. The bin IDs come from `bin`.
+
+| Bin | Mean (pp) | CI low | CI high |
+|---|---:|---:|---:|
+| 1 | -2.785877084120726 | -5.335882022136297 | -0.8021161455374506 |
+| 2 | -0.7736489336665083 | -3.0762373101420515 | 1.3702961667281823 |
+| 3 | 3.5403100907802583 | 0.3124422898888589 | 7.165077371820803 |
+| 4 | 10.502670066058636 | 6.690205437727273 | 14.680347589179867 |
+| 5 | 22.608420135080813 | 17.982656183727087 | 27.493967839162796 |
+
+The new abstract/introduction reuse existing paper values: -2.8/+22.6 pp
+(severity paragraph), 2.7–6.2 pp and 200 orderings (old abstract), and
+0.68 [0.13,1.21] pp (old `tab:causal`). Figure 1's five policy seeds and
+five episode seeds per ordering are the existing generated-suite protocol.
+The relocated tables and all other numerical results retain their sources below.
+
+## Historical table audit
+
 All line numbers below refer to the preparatory digest
 `/home/ubuntu/final_report_digest.md` (Step 1), not to the LaTeX file.
 The relevant source lines are quoted verbatim below so this audit remains

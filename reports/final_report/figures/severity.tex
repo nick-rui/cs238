@@ -1,0 +1,22 @@
+\begin{tikzpicture}
+\begin{axis}[
+width=0.78\linewidth,height=4.3cm,
+xmin=0.7,xmax=5.3,ymin=-8,ymax=31,
+xtick={1,2,3,4,5},xticklabels={Q1 (mild),Q2,Q3,Q4,Q5 (severe)},
+xlabel={Ordering severity quintile},
+ylabel={Policy minus cosine (pp)},
+axis lines=left,ymajorgrids=true,grid style={gray!20},
+tick label style={font=\small},label style={font=\small},
+]
+\addplot[gray,dashed,forget plot] coordinates {(0.7,0) (5.3,0)};
+\addplot[blue!65!black,very thick,mark=*,error bars/.cd,y dir=both,y explicit]
+table[x=bin,y=mean,y error minus expr=\thisrow{mean}-\thisrow{low},y error plus expr=\thisrow{high}-\thisrow{mean}] {
+bin mean low high
+1 -2.785877084120726 -5.335882022136297 -0.8021161455374506
+2 -0.7736489336665083 -3.0762373101420515 1.3702961667281823
+3 3.5403100907802583 0.3124422898888589 7.165077371820803
+4 10.502670066058636 6.690205437727273 14.680347589179867
+5 22.608420135080813 17.982656183727087 27.493967839162796
+};
+\end{axis}
+\end{tikzpicture}

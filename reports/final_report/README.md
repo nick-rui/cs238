@@ -1,7 +1,10 @@
 # Final report
 
 `final_report.pdf` is the final report in the NeurIPS 2025 style (`neurips_2025.sty`,
-`preprint` option). The body is under 6 pages, ending on page 6, followed by blank Contributions and AI Usage Statement sections, references, and appendices with method, setup, and reproduction details. The paper is authored by Nick Rui, Sandra Yang, and Aidan Whitedeer,
+`preprint` option). The body ends on page 5, including blank Contributions and
+AI Usage Statement sections. References begin on page 6; appendices begin on
+page 7 and retain secondary results, method, setup, and reproduction details.
+The full PDF has 10 pages. The paper is authored by Nick Rui, Sandra Yang, and Aidan Whitedeer,
 as listed in `../project_update/main.tex`. **The Contributions and AI Usage Statement sections are intentionally
 blank; the authors must supply that text.**
 
@@ -21,7 +24,10 @@ and `poppler-utils` for PDF checks. The build uses biblatex's `ieee` style and
 biber, not BibTeX. Tested with TeX Live 2022/dev/Debian, latexmk 4.76, biber 2.17.
 The PDF is intentionally tracked; auxiliary build files are not deliverables.
 
-`figures/gains.tex` is the editable pgfplots/TikZ grouped bar chart.
+`figures/severity.tex` is the editable Figure 1 teaser, using committed
+SGD severity-quintile means and bootstrap endpoints; exact provenance is in
+`table_number_sources.md`. `figures/gains.tex` is the earlier grouped bar chart
+source, retained but not used in the current paper.
 `figures/momentum_block.pdf` is copied without modification from
 `../project_update/momentum_block.pdf`; its original source is
 `scripts/plot_momentum.py`. Its bands are interquartile ranges, not CIs.
@@ -110,7 +116,9 @@ and held-out comparisons use fresh, same-environment paired baselines.
 
 The final build, PDF page count, log-warning audit, and page images were checked
 in the authoring session. Page renders are session artifacts under
-`/home/ubuntu/final_report_pages/page-{1..6}.png`; regenerate with:
+`/home/ubuntu/final_report_pages/checked-narrative-page-{01..10}.png`; all ten
+pages were inspected. The clean build has no undefined references/citations
+and no overfull hboxes. Regenerate with:
 
 ```sh
 pdftoppm -r 60 -png final_report.pdf /path/to/existing/output-dir/page
