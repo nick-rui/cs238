@@ -32,13 +32,13 @@ plt.rcParams.update(
         "pdf.fonttype": 42,
     }
 )
-fig, ax = plt.subplots(figsize=(6, 1.38))
-fig.subplots_adjust(left=0.09, right=0.99, bottom=0.28, top=0.88)
+fig, ax = plt.subplots(figsize=(5.5, 1.4))
+fig.subplots_adjust(left=0.09, right=0.97, bottom=0.29, top=0.88)
 ax.axvspan(80, 96, color="#A6ADB3", alpha=0.23, lw=0)
 records = []
 for order, color, ls, label in [
-    ("mixed", "#7A838B", "--", "Random ordering"),
-    ("single_middle", "#466F9D", "-", "Mixed / biased / mixed"),
+    ("mixed", "#7A838B", "--", "Shuffled ordering"),
+    ("single_middle", "#466F9D", "-", "Shuffled / class block / shuffled"),
 ]:
     med = []
     lo = []
@@ -93,7 +93,7 @@ ax.set(
 ax.spines[["top", "right"]].set_visible(False)
 ax.grid(axis="y", color="#E7EAED", lw=0.45)
 ax.set_axisbelow(True)
-ax.text(88, 0.96, "Biased block", ha="center", va="top", fontsize=8)
+ax.text(88, 0.96, "Class block", ha="center", va="top", fontsize=8)
 ax.legend(
     loc="upper right", frameon=False, fontsize=7.5, handlelength=2.3, borderaxespad=0.1
 )

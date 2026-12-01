@@ -34,9 +34,11 @@ are in `table_number_sources.md`. Regenerate the new plot CSVs and appendix
 tables from saved records with `python3 reports/final_report/prepare_new_results.py`
 from the repository root. This does not run experiments. `figures/gains.tex` is the earlier grouped bar chart
 source, retained but not used in the current paper.
-`figures/momentum_block.pdf` is copied without modification from
-`../project_update/momentum_block.pdf`; its original source is
-`scripts/plot_momentum.py`. Its bands are interquartile ranges, not CIs.
+`figures/momentum_block.pdf` is produced by `scripts/plot_momentum.py` from the
+saved SGD traces and copied from `results/figures/`. The 2026-12-01 version
+relabels the legend ("Shuffled ordering", "Class block") and widens the right
+margin; its plotted quantiles equal `results/figures/momentum_summary.csv`
+exactly. Its bands are interquartile ranges, not CIs.
 
 ## Numerical provenance
 

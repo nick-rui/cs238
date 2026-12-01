@@ -1,7 +1,7 @@
 \begin{tikzpicture}
 \begin{axis}[
 width=\linewidth,height=3.8cm,
-xmin=0.7,xmax=5.3,ymin=-8,ymax=31,
+xmin=0.7,xmax=5.3,ymin=-10,ymax=31,ytick={-10,0,10,20,30},
 xtick={1,2,3,4,5},xticklabels={Q1,Q2,Q3,Q4,Q5},
 xlabel={Ordering severity quintile},
 ylabel={Policy gain (pp)},
@@ -10,7 +10,7 @@ tick label style={font=\scriptsize},label style={font=\small},
 legend style={font=\scriptsize,draw=none,fill=none,at={(0.02,0.98)},anchor=north west,cells={anchor=west},inner sep=1pt},
 ]
 \addplot[gray,dashed,forget plot] coordinates {(0.7,0) (5.3,0)};
-\addplot[black!55,very thick,dashed,mark=triangle*,mark options={solid},error bars/.cd,y dir=both,y explicit]
+\addplot[black!55,thick,dashed,mark=triangle*,mark size=1.4pt,mark options={solid},error bars/.cd,y dir=both,y explicit,error bar style={solid,line width=0.5pt}]
 table[x=bin,y=mean,y error minus expr=\thisrow{mean}-\thisrow{low},y error plus expr=\thisrow{high}-\thisrow{mean}] {
 bin mean low high
 1 -2.785877084120726 -5.335882022136297 -0.8021161455374506
@@ -20,7 +20,7 @@ bin mean low high
 5 22.608420135080813 17.982656183727087 27.493967839162796
 };
 \addlegendentry{SGD vs regular-tuned cosine}
-\addplot[blue!65!black,very thick,mark=*,error bars/.cd,y dir=both,y explicit]
+\addplot[blue!65!black,thick,mark=*,mark size=1.2pt,error bars/.cd,y dir=both,y explicit,error bar style={line width=0.5pt}]
 table[x=bin,y=mean,y error minus expr=\thisrow{mean}-\thisrow{low},y error plus expr=\thisrow{high}-\thisrow{mean}] {
 bin mean low high
 1 -1.743107639826261 -4.083541336349953 0.022127692210368557
