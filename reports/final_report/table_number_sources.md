@@ -95,7 +95,7 @@ their data are unchanged.
 | Warm policies beat extreme-retuned cosine by 1.4 to 7.5 pp on hand-designed orderings | Additional results: +7.54, +1.77, +2.21, +1.37 |
 | Trails extreme-retuned cosine by 1.0 to 1.7 pp in the four mildest quintiles; leads by 3.2 [0.9, 5.8] in the most severe | table above |
 | Lead of 22.6 pp over regular-tuned cosine in the most severe quintile | left-panel table above, bin 5 |
-| Policies lead extreme-retuned cosine by about 1 pp for q <= 24 (RMSprop CIs include zero); adaptive families trail by about 10 pp at q = 56 | `figures/dose_*.csv`: q <= 24 gains 0.49 to 1.35; q = 56 gains -10.16 (Adam), -9.48 (AdamW), -10.78 (RMSprop) |
+| Policies lead extreme-retuned cosine by 0.5 to 1.3 pp for q <= 24 (RMSprop CIs include zero); adaptive families trail by about 10 pp at q = 56 | `figures/dose_*.csv`: q <= 24 gains 0.49 to 1.35; q = 56 gains -10.16 (Adam), -9.48 (AdamW), -10.78 (RMSprop) |
 | Policies trail regular-tuned cosine by 1.7 to 2.9 pp for q <= 24 | `tab:dose_warm_extreme`, R cosine column, q = 0 to 24: -1.67 to -2.90 across the four optimizers |
 | Three of four mild-quintile CIs against extreme-retuned cosine include zero | second-series table above: bins 1, 3, 4 include zero; bin 2 is [-3.13, -0.001] |
 | On hand-designed orderings, SGD and RMSprop gains over constants are not detectable when orderings are resampled; nor is any warm-minus-cosine difference | `results/extreme_generated/seven_original_comparisons.csv`: `warm_extreme-fixed_extreme` CIs [-2.21, 18.52] (SGD), [-0.04, 3.36] (RMSprop); all four `warm_extreme-cosine_extreme` CIs include zero |
