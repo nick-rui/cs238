@@ -107,15 +107,15 @@ for reference in ("initial", "shuffled_step100"):
 (HERE / "sweep_tables.tex").write_text(text)
 
 actions = json.loads((RESULTS / "policy_action_analysis/summary.json").read_text())
-switch_summary = [r"\begin{table}[!htbp]", r"\centering\small",
-                  r"\caption{We report paired immediate switch jumps with pointwise 95\% CIs. Memory means momentum or $\beta_1$. LR converts mean log-ratio jumps to relative percent changes.}",
-                  r"\label{tab:switch_summary}", r"\begin{tabular}{lrr}", r"\toprule",
+# The caption and label of this table are in new_experiments.tex; this file holds the tabular.
+switch_summary = [
+                  r"\begin{tabular}{lrr}", r"\toprule",
                   r"Family & Memory (pp) & LR (\%)\\", r"\midrule"]
 for family, data in actions["families"].items():
     jump = data["paired_switch_jump"]
     lr = {k: 100 * (2 ** v - 1) for k, v in jump["log2_lr_ratio"].items()}
     switch_summary.append(family + " & " + ci(jump["first_memory_pp"]) + " & " + ci(lr) + r"\\")
-switch_summary += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
+switch_summary += [r"\bottomrule", r"\end{tabular}", ""]
 (HERE / "switch_summary.tex").write_text("\n".join(switch_summary))
 metrics = ("log2_lr_ratio", "first_memory_pp", "log10_second_innovation_ratio", "log10_wd", "memory_cosine", "previous_gradient_cosine")
 columns = ["Lag / condition", "LR", "First memory", "Second memory", "WD", "Memory cosine", "Previous cosine"]
@@ -142,16 +142,16 @@ def recurrent_ci(row, stacked=False):
               keys=("mean_difference", "ci95_lo", "ci95_hi"), stacked=stacked)
 
 
-body = [r"\begin{table}[!htbp]", r"\centering\small",
-        r"\caption{Recurrent minus feedforward warm-policy accuracy on biased orderings, in percentage points. Brackets show paired 95\% CIs over policy and episode seeds.}",
-        r"\label{tab:recurrent}", r"\begin{tabular}{lrr}", r"\toprule",
+# The caption and label of this table are in new_experiments.tex; this file holds the tabular.
+body = [
+        r"\begin{tabular}{lrr}", r"\toprule",
         r"Family & Regular & Extreme\\", r"\midrule"]
 for family in FAMILIES:
     body.append(family + " & " + " & ".join(
         recurrent_ci(next(r for r in recurrent if r["suite"] == suite and r["family"] == family
                           and r["scope"] == "biased" and r["comparison"] == "warm_gru-warm_ff"))
         for suite in ("regular", "extreme")) + r"\\")
-body += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
+body += [r"\bottomrule", r"\end{tabular}", ""]
 (HERE / "recurrent_summary.tex").write_text("\n".join(body))
 text = ""
 for suite in ("regular", "extreme"):

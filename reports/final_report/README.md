@@ -1,10 +1,11 @@
 # Final report
 
 `final_report.pdf` is the final report in the NeurIPS 2025 style (`neurips_2025.sty`,
-`preprint` option). The body ends on page 5, including blank Contributions and
-AI Usage Statement sections. References begin on page 6; appendices begin on
-page 7 and retain secondary results, method, setup, and reproduction details.
-The full PDF has 10 pages. The paper is authored by Nick Rui, Sandra Yang, and Aidan Whitedeer,
+`preprint` option). The body, abstract through Conclusion, fills pages 1 to 6,
+the course limit. The Contributions and AI Usage Statement sections and the
+references start on page 7; appendices start on page 9 and hold method and
+setup details, secondary results, and the added experiments.
+The full PDF has 25 pages. The paper is authored by Nick Rui, Sandra Yang, and Aidan Whitedeer,
 as listed in `../project_update/main.tex`. **The Contributions and AI Usage Statement sections are intentionally
 blank; the authors must supply that text.**
 
@@ -26,7 +27,9 @@ The PDF is intentionally tracked; auxiliary build files are not deliverables.
 
 `figures/method.tex` is the editable TikZ method loop in Figure 1. It contains
 no empirical results. Figure 2 pairs `figures/severity.tex` with `figures/dose.tex`.
-Figure 3 uses `figures/quadratic.tex`. Exact sources and every new plotted value
+Figure 3 is `figures/momentum_block.pdf`. The appendix quadratic figure uses
+`figures/quadratic.tex`. `recurrent_summary.tex` and `switch_summary.tex` hold
+only a tabular; their captions are in `new_experiments.tex`, which inputs them. Exact sources and every new plotted value
 are in `table_number_sources.md`. Regenerate the new plot CSVs and appendix
 tables from saved records with `python3 reports/final_report/prepare_new_results.py`
 from the repository root. This does not run experiments. `figures/gains.tex` is the earlier grouped bar chart
@@ -126,15 +129,25 @@ and held-out comparisons use fresh, same-environment paired baselines.
 
 ## Verification record
 
-The final build, PDF page count, log-warning audit, and page images were checked
-in the authoring session. Page renders are session artifacts under
-`/home/ubuntu/final_report_pages/checked-narrative-page-{01..10}.png`; all ten
-pages were inspected. The clean build has no undefined references/citations
-and no overfull hboxes. Regenerate with:
+The 2026-12-01 revision was graded against the course rubric
+(<https://aa228.stanford.edu/final-project/>) and rebuilt with MiKTeX
+(latexmk, biber). The body ends on page 6, and the build has no undefined
+references or citations and no overfull hboxes. `table_number_sources.md`,
+section "Rubric revision", lists the source of every number that revision added,
+moved into the body, or corrected. Page images can be regenerated with:
 
 ```sh
 pdftoppm -r 60 -png final_report.pdf /path/to/existing/output-dir/page
 ```
 
-The report build does not run any experiments. No implementation tests were
-rerun for this documentation-only change.
+The report build does not run any experiments. On the revision machine
+(Windows 11, Python 3.12, PyTorch 2.5.1+cpu, Core Ultra 9 285K) all 59 tests in
+the repository's 14 test files passed when each file ran in its own process, and
+the three structural validation commands passed (`study.py check`,
+`optimizer_families/validate.py`, `extreme_orderings/run.py check`). Both
+`scripts/check_reproduction.py` replays failed there on float differences: the
+regular suite at the SGD policy for seed 338 (0.07 pp accuracy) and the extreme
+suite at an SGD momentum trace value. This is the cross-machine drift described
+above; tolerances and saved results were left unchanged.
+`prepare_new_results.py` reproduced the committed plot CSVs and appendix tables
+exactly before the revision.

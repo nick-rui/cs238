@@ -8,11 +8,13 @@ description. Figure 2 (`fig:severity`) pairs the numerically unchanged severity
 plot with the ordering-dose sweep, restricted to SGD and Adam for readability.
 The all-family version is retained in appendix `fig:dose_full`, using
 `figures/dose_full.tex` and the same unchanged CSVs as `figures/dose.tex`.
-The quadratic is Figure 3 (`fig:quadratic`);
-momentum is Figure 4 in the appendix.
+After the rubric revision described below, the body holds Figures 1 to 3 and
+Tables 1 and 2. Figure 3 is the unchanged momentum plot (`fig:momentum`). The
+quadratic plot (`fig:quadratic`) and the two summary tables (`tab:recurrent`,
+`tab:switch_summary`) are in the appendix beside their detailed tables.
 Table labels, rather than historical roman table numbers below, identify the
-unchanged tables: `tab:causal` and `tab:extreme` remain in the body;
-`tab:main` and `tab:ci` are in Additional results. No table cells changed.
+tables: `tab:causal` and `tab:extreme` remain in the body;
+`tab:main` and `tab:ci` are in Additional results.
 
 The note under `tab:main` explains identical Adam/AdamW constant columns.
 `results/optimizer_families/Adam_baseline.json` and `AdamW_baseline.json`
@@ -42,6 +44,75 @@ headline remains in the appendix. The introduction refers to figures and
 tables rather than repeating numerical results. The left panel's five policy seeds and
 five episode seeds per ordering are the existing generated-suite protocol.
 The relocated tables and all other numerical results retain their sources below.
+
+## Rubric revision (2026-12-01)
+
+The body was rewritten against the course rubric. No experiment was rerun and
+no saved result changed. Every number that was added to the body, moved into
+it from the appendix, or corrected is listed here with its committed source.
+
+**Table 1 (`tab:causal`).** New first row, policy minus tuned constants, and
+seed wins in every cell.
+
+| Cell | Value | Source |
+|---|---|---|
+| Tuned constants, SGD / Adam / AdamW / RMSprop | +1.25 [0.77, 1.75] (5/5); -1.20 [-1.81, -0.63] (0/5); -1.16 [-1.85, -0.47] (0/5); +0.20 [0.10, 0.31] (5/5) | `results/paired_bootstrap/bootstrap.csv`, rows `policy_vs_fixed`, `regular`, `biased_mean`: `mean_diff_pp`, `ci_low_pp`, `ci_high_pp`, `seeds_beating` |
+| Development-mean schedule, seed wins | 5/5, 2/5, 3/5, 3/5 | `results/prospective_schedules/comparisons.csv`, `regular`, `policy (saved, 5 seeds)` vs `dev-mean schedule (5 seeds)`, `biased`: `seeds_beating` |
+| Tuned cosine schedule, seed wins | 5/5, 0/5, 0/5, 0/5 | same file, `cosine schedule`, `biased` |
+| Scrambled feedback, seed wins | 5/5, 2/5, 2/5, 5/5 | `results/paired_bootstrap_extended/bootstrap.csv`, `real_vs_scrambled_cross`, `regular`, `official`, `biased_mean` |
+| Scrambled feedback, RMSprop CI upper bound | 0.16 (was printed as 0.17) | same row: `ci_high_pp` = 0.1645 |
+
+**Figure 2, left panel (`figures/severity.tex`).** A second series was added:
+warm extreme-trained SGD minus the extreme-retuned cosine schedule, from
+`results/extreme_generated/severity_bins.csv`, `family=SGD`,
+`comparison=warm_extreme-cosine_extreme`, bins 1 to 5.
+
+| Bin | Mean (pp) | CI low | CI high |
+|---|---:|---:|---:|
+| 1 | -1.743107639826261 | -4.083541336349953 | 0.022127692210368557 |
+| 2 | -1.4000390884352893 | -3.126432702817568 | -0.0009139167099464782 |
+| 3 | -0.9769400298595429 | -2.545824371352792 | 0.4128116461634633 |
+| 4 | -0.9689799755811691 | -2.167382020652294 | 0.1520721092820166 |
+| 5 | 3.2179198056459426 | 0.9118487117439509 | 5.837956535033881 |
+
+Both sweep plots now label every tested quota (0, 8, 16, 24, 32, 44, 56, 64);
+their data are unchanged.
+
+**Body prose.**
+
+| Statement | Source |
+|---|---|
+| Constants reach 88.36 / 91.50 / 91.50 / 92.37% on regular biased orderings | `tab:main`, Regular biased, Fixed |
+| Same-ordering-type scrambling costs 0.04 pp | `results/scrambled_feedback/README.md`, Real minus same order, SGD |
+| SGD policy beats dev-mean and cosine schedules by 3.6 and 4.0 pp on the extreme suite, 5/5 | `results/prospective_schedules/README.md`, extreme table |
+| Regular-trained warm policies beat constants by 2.51, 1.18, 1.15, 0.26 pp | Additional results, warm starts (unchanged text) |
+| Warm minus extreme-retuned constants and cosine on generated orderings, with CIs | Additional results, extreme-training comparisons (unchanged text) |
+| Warm starts add 2.1 to 3.4 pp over cold policies for SGD, Adam, AdamW | differences of `results/extreme_generated/summary.csv` means: 2.12, 3.34, 3.38 |
+| Warm policies beat extreme-retuned cosine by 1.4 to 7.5 pp on hand-designed orderings | Additional results: +7.54, +1.77, +2.21, +1.37 |
+| Trails extreme-retuned cosine by 1.0 to 1.7 pp in the four mildest quintiles; leads by 3.2 [0.9, 5.8] in the most severe | table above |
+| Lead of 22.6 pp over regular-tuned cosine in the most severe quintile | left-panel table above, bin 5 |
+| Policies lead extreme-retuned cosine by about 1 pp for q <= 24 (RMSprop CIs include zero); adaptive families trail by about 10 pp at q = 56 | `figures/dose_*.csv`: q <= 24 gains 0.49 to 1.35; q = 56 gains -10.16 (Adam), -9.48 (AdamW), -10.78 (RMSprop) |
+| Policies trail regular-tuned cosine by 1.7 to 2.9 pp for q <= 24 | `tab:dose_warm_extreme`, R cosine column, q = 0 to 24: -1.67 to -2.90 across the four optimizers |
+| Three of four mild-quintile CIs against extreme-retuned cosine include zero | second-series table above: bins 1, 3, 4 include zero; bin 2 is [-3.13, -0.001] |
+| On hand-designed orderings, SGD and RMSprop gains over constants are not detectable when orderings are resampled; nor is any warm-minus-cosine difference | `results/extreme_generated/seven_original_comparisons.csv`: `warm_extreme-fixed_extreme` CIs [-2.21, 18.52] (SGD), [-0.04, 3.36] (RMSprop); all four `warm_extreme-cosine_extreme` CIs include zero |
+| CIFAR-10 biased losses of 3.07, 5.56, 4.71, 0.98 pp | Secondary results, transfer (unchanged text) |
+| Reactive rule triggers on under 2% of RMSprop decisions | `results/reactive_rule/README.md`: 0.3% (regular) and 1.2% (extreme) |
+| Before a switch, SGD momentum is about 0.19 lower than in the matched shuffled episode | `results/policy_action_analysis/summary.json`, SGD `mean_at_lag`, `first_memory_pp`: biased -29.1 and -27.9 at lags -2 and -1; matched shuffled -9.1 and -8.8 (also `tab:switch_lags_SGD`) |
+| Momentum rises by 0.082 [0.049, 0.118] at the first decision after a switch; adaptive changes at most 0.019 | `tab:switch_summary`, Memory column, divided by 100 |
+| Mean development return by update (SGD 2.31 to 2.80, Adam 2.63 to 2.96, AdamW 2.63 to 2.97, RMSprop 3.02 to 3.47); selected checkpoints at updates 300 to 500 | mean of `return_value` in each policy's `development.csv` at updates 0 and 500, averaged over seeds 338 to 342 (`results/recovery_study/`, `results/optimizer_families/`, `results/additional_seeds/training/`); `update` stored in each `best.pt` |
+| At q = 64 the SGD policy reaches 26.3% and extreme-retuned cosine 10.0% | `tab:dose_warm_extreme`, SGD, q = 64: accuracy 26.28, E cosine difference 16.28 |
+| Regular-trained Adam and AdamW lose to constants by 17.3 and 14.3 pp on the extreme suite | `tab:ci`, Frozen extreme |
+| CIFAR-10 losses of 1.0 to 5.6 pp; held-out-type gains of 1.1 to 9.3 pp | Additional results, transfer (unchanged text); protocol in `results/cifar10/README.md` |
+| Recurrent SGD +1.6 pp, RMSprop -1.0 pp on extreme orderings | `tab:recurrent` |
+| Quadratic gap closed: 57 to 104%, mean 90% | `tab:quadratic_seeds`, Gap closed: 103.26, 103.78, 93.32, 93.33, 56.60 (mean 90.06) |
+| LR-only SGD 89.52 vs full control 89.44%; no gradient observations 89.50% | Additional results, ablations (unchanged text) |
+| Policy has 211 parameters for SGD; one policy costs 4,000 training episodes | Recurrent-policy appendix; Method details |
+| Failure rule: loss non-finite or at least 100; log difference set to -10; 1e-8 inside logarithms | `experiments/recovery_study/engine.py` (reward block) and `experiments/optimizer_families/family_engine.py` |
+
+The CIFAR-10 wording changed because the earlier text said policies were
+"transferred without retuning". The saved run trains new policies and tunes new
+constants on CIFAR-10 with the MNIST action ranges and protocol, so the body now
+says that.
 
 ## Historical table audit
 

@@ -1,15 +1,23 @@
 \clearpage
-\section{Additional experiments}\label{app:new_experiments}
+\section{Protocols and full tables for the added experiments}\label{app:new_experiments}
 \subsection{Noisy quadratic}\label{app:quadratic}
 We use $L(\theta)=\|\theta\|^2/(2d)$ with $d=128$ and initial coordinates $1/3$. Each update uses $g=\theta+\epsilon$, where the coordinates of $\epsilon$ are independent standard normal samples. This is the gradient of the unnormalized quadratic plus unit noise; we report loss per coordinate. The initial noise root-mean-square norm is three times the true gradient norm. An episode has 40 plain SGD updates with zero momentum and decay.
 
-For a predetermined schedule, write $q_t=\mathbb{E}\|\theta_t\|^2/d$. Then $q_{t+1}=(1-\eta_t)^2q_t+\eta_t^2$. Each transition is nondecreasing in $q_t$, so minimizing the next expected loss also minimizes terminal expected loss. The best predetermined schedule is $\eta_t=q_t/(1+q_t)=1/(10+t)$ for zero-based $t$, with terminal expected loss $1/98$. The best constant rate, approximately $0.03407075$, minimizes the same terminal expectation over $[0.001,0.3]$. It sets LR directly rather than through the policy's initial multiplier. Both reference schedules fit the allowed rates. The open-loop optimum does not bound feedback policies that observe realized losses and gradients.
+For a predetermined schedule, write $v_t=\mathbb{E}\|\theta_t\|^2/d$. Then $v_{t+1}=(1-\eta_t)^2v_t+\eta_t^2$. Each transition is nondecreasing in $v_t$, so minimizing the next expected loss also minimizes terminal expected loss. The best predetermined schedule is $\eta_t=v_t/(1+v_t)=1/(10+t)$ for zero-based $t$, with terminal expected loss $1/98$. The best constant rate, approximately $0.03407075$, minimizes the same terminal expectation over $[0.001,0.3]$. It sets LR directly rather than through the policy's initial multiplier. Both reference schedules fit the allowed rates. The open-loop optimum does not bound feedback policies that observe realized losses and gradients.
 
 We reuse the recovery study's LR-only policy, Gaussian sampling, multiplicative LR mapping, and paired REINFORCE baseline. The initial LR is 0.1. The decay observation uses its lower-bound encoding. Both gradient-alignment observations refer to the previous gradient because momentum and decay are zero. The policy observes the norm and alignment of the noisy gradient that the next update uses. Unlike the MNIST protocol, it acts every update. Reward is normalized loss decrease, $(L_t-L_{t+1})/L_0$. Its sum equals $1-L_T/L_0$, so it targets terminal loss without the MNIST trajectory penalty.
 
 Five policy seeds, 338 to 342, train for 2,000 Adam updates of 64 independent episodes each, with outer LR 0.003. We evaluate final deterministic policies on the same 4,096 held-out noise paths, with evaluation seed 238000. We report exact expected loss for each seed's mean LR schedule when replayed without feedback. Tables~\ref{tab:quadratic_reference} and~\ref{tab:quadratic_seeds} give the complete seed-level comparison. The two lowest-loss feedback seeds have empirical losses below the open-loop optimum; their mean-schedule replays do not. This is consistent with the reference's restriction to predetermined schedules, not a violation of its optimality. The highest-loss seed closes about half the loss gap. Monte Carlo standard errors do not measure training-seed uncertainty, and we report no confidence interval across the five policies.
 
 The runner is \path{experiments/noisy_quadratic/run.py}. Saved settings, seed results, and trajectories are in \path{results/noisy_quadratic/summary.json}, \path{per_seed.csv}, and \path{trajectories.csv} in that result directory. Run the script with an unused output directory to reproduce the experiment.
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}{0.6\linewidth}
+\input{figures/quadratic.tex}
+\end{minipage}
+\caption{Learning rate on the noisy quadratic. The solid line averages the learned LR over five policy seeds; the band spans the seeds' means and is not a CI. ``Open loop'' is the best predetermined schedule, $\eta_t=1/(10+t)$. ``Constant'' is the best constant rate.}
+\label{fig:quadratic}
+\end{figure}
 \input{quadratic_tables.tex}
 
 \subsection{Ordering-bias sweep}\label{app:dose}
@@ -43,10 +51,16 @@ Tables~\ref{tab:switch_lags_SGD} to~\ref{tab:switch_lags_RMSprop} give all lag-l
 Tables~\ref{tab:biased_switch_jump} to~\ref{tab:paired_jump_on_positive_to_negative_memory_cosine} report immediate changes from lag $-1$ to zero. The paired estimate subtracts the time-matched shuffled change. A third table restricts this estimate to positive-to-negative memory-cosine flips. Differences of log settings are log ratios. CIs for WD and second-memory paired jumps include zero; this does not establish that those settings stayed constant. These associations do not identify a causal effect of the cosine observation. A paired checkpoint replay that replaces only this observation at the first post-switch decision would test its effect on actions and subsequent loss.
 
 SGD uses saved observations and settings. For adaptive families, we replay frozen checkpoints on the CPU and use observations and settings from the same replay, rather than join new observations to old settings under numerical drift. The saved summary includes maximum action differences, counts outside a relative tolerance of 0.02\% with absolute floor $10^{-8}$, and active-status mismatches. No replay changes active status. The script \path{scripts/analyze_policy_actions.py} writes a new output directory and trains no policy. The directory \path{results/policy_action_analysis/} contains \path{summary.json} and both PDF and PNG versions of \path{block_switches} and \path{cosine_sensitivity}. The CIs do not quantify transfer to new datasets.
+\begin{table}[!htbp]
+\centering\small
+\caption{Change in regular-trained policies' settings at the first decision after a block switch on extreme orderings, minus the change at the same time in a matched shuffled episode. Memory is momentum or $\beta_1$, in percentage points; LR is a relative change. Brackets show pointwise 95\% CIs.}
+\label{tab:switch_summary}
+\input{switch_summary.tex}
+\end{table}
 \input{switch_tables.tex}
 
 \subsection{Recurrent-policy comparison}\label{app:recurrent}
-We replace the feedforward policy's 16-unit tanh hidden layer with a single 16-unit gated recurrent unit (GRU) and a linear output head. Hidden state starts at zero for each episode and clears after each rollout. Recurrence spans the 40 policy decisions, not individual classifier updates. The recurrent policy has 1,347 parameters for SGD and 1,412 for the adaptive families, compared with 211 and 244 for feedforward policies. This is not a capacity-matched ablation of memory.
+We replace the feedforward policy's 16-unit tanh hidden layer with a single 16-unit gated recurrent unit (GRU)~\cite{cho2014} and a linear output head. Hidden state starts at zero for each episode and clears after each rollout. Recurrence spans the 40 policy decisions, not individual classifier updates. The recurrent policy has 1,347 parameters for SGD and 1,412 for the adaptive families, compared with 211 and 244 for feedforward policies. This is not a capacity-matched ablation of memory.
 
 We train five recurrent policies per family and suite with seeds 338 to 342. Both architectures use the same warm-start settings, zero output-head weights, and inverse-tanh biases. Initial mean actions match exactly. The regular suite uses regular-tuned constants; the extreme suite uses extreme-retuned constants. Training uses 500 outer updates of eight episodes, Adam LR 0.003, gradient clipping at norm 1, and the paired episode baseline. We backpropagate through all 40 recurrent decisions. Episode seeds and ordering schedules match the earlier feedforward training. Development selection minimizes the existing score at updates 0, 25, 50, 100, 200, 300, 400, and 500. No test feedback enters selection.
 
@@ -55,4 +69,10 @@ We evaluate constants and both architectures fresh on the same CPU with one PyTo
 We pair architectures by policy seed and episode seed. Pointwise percentile 95\% CIs use 10,000 bootstrap draws with seed 238. Each draw independently resamples the policy and episode seed axes, preserving paired observations and averaging the selected orderings. The intervals condition on these ordering suites rather than resampling orderings. Seed wins count positive differences after averaging episodes and orderings. An interval that includes zero does not establish neutrality or equivalence. The extreme SGD improvement and RMSprop decline have intervals that exclude zero. The other recurrent-minus-feedforward biased-suite intervals include zero. These biased-suite results favor recurrence for SGD on the tested extreme orderings, not memory in general or hidden state alone. We do not test recurrent policies on the generated suite or on another dataset.
 
 The runner is \path{experiments/recurrent_policy/experiment.py}. Saved records in \path{results/recurrent_policy/} include \path{design.json}, \path{summary.csv}, \path{comparisons.csv}, \path{policy_seed_scores.csv}, \path{training_summary.csv}, and \path{drift.csv}. Evaluation subdirectories retain episode records and compressed recurrent traces. The README gives reproduction commands; use a fresh output directory. Tables~\ref{tab:recurrent_regular_SGD} to~\ref{tab:recurrent_extreme_RMSprop} give all saved aggregate and per-ordering comparisons, including differences from constants and seed-win counts.
+\begin{table}[!htbp]
+\centering\small
+\caption{Recurrent minus feedforward warm-policy accuracy on each suite's biased orderings, in percentage points. Policies are trained and tested on the suite named. Brackets show paired 95\% CIs over policy and episode seeds.}
+\label{tab:recurrent}
+\input{recurrent_summary.tex}
+\end{table}
 \input{recurrent_tables.tex}
