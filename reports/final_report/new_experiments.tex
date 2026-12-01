@@ -13,6 +13,13 @@ The runner is \path{experiments/noisy_quadratic/run.py}. Saved settings, seed re
 \input{quadratic_tables.tex}
 
 \subsection{Ordering-bias sweep}\label{app:dose}
+\begin{figure}[!htbp]
+\centering
+\input{figures/dose_full.tex}
+\caption{Warm extreme-trained policies minus extreme-retuned cosine for all optimizer families as reserved class slots $q$ increase. Bars show pointwise 95\% CIs. Figure~\ref{fig:severity} shows only SGD and Adam for readability; both plots use the same saved values.}
+\label{fig:dose_full}
+\end{figure}
+
 We reserve $q\in\{0,8,16,24,32,44,56,64\}$ slots per batch for a target class. A seeded digit permutation defines ten consecutive 20-batch blocks. We fill unreserved slots from the shuffled remainder of the same balanced example multiset, which can contain the target class. Episodes have 200 batches of 64 and exactly 1,280 draws per digit. The endpoints reproduce shuffled and fully class-sorted orderings for the same seed. Only the quota changes across doses.
 
 Every family and dose uses episode seeds 1994000 to 1994019. Warm and cold extreme-trained policies use existing checkpoints for seeds 338 to 342 without further training. Cold policies train without a warm start. Constants and cosine schedules come from existing regular or extreme development searches. We run baselines fresh on the paired examples and initializations. No method is retuned on the doses. Final accuracy uses all 10,000 official MNIST test images. Failed episodes score zero. Regular-tuned SGD cosine fails on ten fully sorted episodes, the sweep's only failures. Large gains there do not imply high absolute accuracy. Tables~\ref{tab:dose_warm_extreme} and~\ref{tab:dose_policy_retrained} report every dose, family, policy variant, and comparator. Table~\ref{tab:dose_endpoints} reports endpoint contrasts.

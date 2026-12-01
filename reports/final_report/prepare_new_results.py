@@ -107,7 +107,7 @@ for reference in ("initial", "shuffled_step100"):
 (HERE / "sweep_tables.tex").write_text(text)
 
 actions = json.loads((RESULTS / "policy_action_analysis/summary.json").read_text())
-switch_summary = [r"\begin{table}[t]", r"\centering\small",
+switch_summary = [r"\begin{table}[!htbp]", r"\centering\small",
                   r"\caption{We report paired immediate switch jumps with pointwise 95\% CIs. Memory means momentum or $\beta_1$. LR converts mean log-ratio jumps to relative percent changes.}",
                   r"\label{tab:switch_summary}", r"\begin{tabular}{lrr}", r"\toprule",
                   r"Family & Memory (pp) & LR (\%)\\", r"\midrule"]
@@ -142,7 +142,7 @@ def recurrent_ci(row, stacked=False):
               keys=("mean_difference", "ci95_lo", "ci95_hi"), stacked=stacked)
 
 
-body = [r"\begin{table}[t]", r"\centering\small",
+body = [r"\begin{table}[!htbp]", r"\centering\small",
         r"\caption{Recurrent minus feedforward warm-policy accuracy on biased orderings, in percentage points. Brackets show paired 95\% CIs over policy and episode seeds.}",
         r"\label{tab:recurrent}", r"\begin{tabular}{lrr}", r"\toprule",
         r"Family & Regular & Extreme\\", r"\midrule"]

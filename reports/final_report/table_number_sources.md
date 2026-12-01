@@ -5,11 +5,23 @@
 The method diagram is Figure 1 (`fig:method`). It contains no empirical
 results; its action cadence and optimizer families come from the method
 description. Figure 2 (`fig:severity`) pairs the numerically unchanged severity
-plot with the ordering-dose sweep. The quadratic is Figure 3 (`fig:quadratic`);
+plot with the ordering-dose sweep, restricted to SGD and Adam for readability.
+The all-family version is retained in appendix `fig:dose_full`, using
+`figures/dose_full.tex` and the same unchanged CSVs as `figures/dose.tex`.
+The quadratic is Figure 3 (`fig:quadratic`);
 momentum is Figure 4 in the appendix.
 Table labels, rather than historical roman table numbers below, identify the
 unchanged tables: `tab:causal` and `tab:extreme` remain in the body;
 `tab:main` and `tab:ci` are in Additional results. No table cells changed.
+
+The note under `tab:main` explains identical Adam/AdamW constant columns.
+`results/optimizer_families/Adam_baseline.json` and `AdamW_baseline.json`
+select identical LR and betas with zero weight decay. In
+`experiments/optimizer_families/family_engine.py`, `Memory.update` uses
+the same moment and bias-correction updates for both families; their only
+differences are coupled versus decoupled weight decay, which vanish at zero.
+The saved regular and extreme `summary.csv` fixed-accuracy columns agree
+for Adam and AdamW. This does not imply identical learned-policy rows.
 
 Every left-panel Figure 2 datum is copied at full precision from committed
 `results/extreme_generated/severity_bins.csv`, rows with `family=SGD` and
