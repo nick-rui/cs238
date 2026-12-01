@@ -9,7 +9,8 @@ plot with the ordering-dose sweep, restricted to SGD and Adam for readability.
 The all-family version is retained in appendix `fig:dose_full`, using
 `figures/dose_full.tex` and the same unchanged CSVs as `figures/dose.tex`.
 After the rubric revision described below, the body holds Figures 1 to 3 and
-Tables 1 and 2. Figure 3 is the unchanged momentum plot (`fig:momentum`). The
+Tables 1 to 3: a glossary of policies and comparators (`tab:glossary`, no results),
+`tab:causal`, and `tab:extreme`. Figure 3 is the momentum plot (`fig:momentum`). The
 quadratic plot (`fig:quadratic`) and the two summary tables (`tab:recurrent`,
 `tab:switch_summary`) are in the appendix beside their detailed tables.
 Table labels, rather than historical roman table numbers below, identify the
@@ -51,7 +52,7 @@ The body was rewritten against the course rubric. No experiment was rerun and
 no saved result changed. Every number that was added to the body, moved into
 it from the appendix, or corrected is listed here with its committed source.
 
-**Table 1 (`tab:causal`).** New first row, policy minus tuned constants, and
+**`tab:causal` (Table 2 in the PDF).** New first row, policy minus tuned constants, and
 seed wins in every cell.
 
 | Cell | Value | Source |
@@ -99,7 +100,8 @@ their data are unchanged.
 | Three of four mild-quintile CIs against extreme-retuned cosine include zero | second-series table above: bins 1, 3, 4 include zero; bin 2 is [-3.13, -0.001] |
 | On hand-designed orderings, SGD and RMSprop gains over constants are not detectable when orderings are resampled; nor is any warm-minus-cosine difference | `results/extreme_generated/seven_original_comparisons.csv`: `warm_extreme-fixed_extreme` CIs [-2.21, 18.52] (SGD), [-0.04, 3.36] (RMSprop); all four `warm_extreme-cosine_extreme` CIs include zero |
 | CIFAR-10 biased losses of 3.07, 5.56, 4.71, 0.98 pp | Secondary results, transfer (unchanged text) |
-| Reactive rule triggers on under 2% of RMSprop decisions | `results/reactive_rule/README.md`: 0.3% (regular) and 1.2% (extreme) |
+| Reactive rule never triggers for SGD, Adam, AdamW and changes RMSprop accuracy by less than 0.01 pp | `results/reactive_rule/README.md`, regular suite: selected rule is never-fires for three families; RMSprop rule minus fixed (same engine) is +0.00 [-0.00, +0.01] |
+| Failed episodes keep their stored accuracy; the sweep scores them zero | Experimental details, statistics paragraph; ordering-bias sweep appendix (both unchanged text) |
 | Before a switch, SGD momentum is about 0.19 lower than in the matched shuffled episode | `results/policy_action_analysis/summary.json`, SGD `mean_at_lag`, `first_memory_pp`: biased -29.1 and -27.9 at lags -2 and -1; matched shuffled -9.1 and -8.8 (also `tab:switch_lags_SGD`) |
 | Momentum rises by 0.082 [0.049, 0.118] at the first decision after a switch; adaptive changes at most 0.019 | `tab:switch_summary`, Memory column, divided by 100 |
 | Mean development return by update (SGD 2.31 to 2.80, Adam 2.63 to 2.96, AdamW 2.63 to 2.97, RMSprop 3.02 to 3.47); selected checkpoints at updates 300 to 500 | mean of `return_value` in each policy's `development.csv` at updates 0 and 500, averaged over seeds 338 to 342 (`results/recovery_study/`, `results/optimizer_families/`, `results/additional_seeds/training/`); `update` stored in each `best.pt` |
