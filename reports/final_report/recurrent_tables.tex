@@ -1,6 +1,6 @@
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrrrr}
-\caption{Regular SGD recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and seed wins. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_regular_SGD}\\
+\caption{Regular SGD recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and counts of policies with higher means. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_regular_SGD}\\
 \toprule
 Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
 \midrule\endfirsthead
@@ -23,7 +23,7 @@ rapid & \shortstack[r]{$88.22$\\$\pm 0.00$} & \shortstack[r]{$91.38$\\$\pm 0.40$
 \end{longtable}\endgroup
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrrrr}
-\caption{Regular Adam recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and seed wins. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_regular_Adam}\\
+\caption{Regular Adam recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and counts of policies with higher means. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_regular_Adam}\\
 \toprule
 Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
 \midrule\endfirsthead
@@ -46,7 +46,7 @@ rapid & \shortstack[r]{$91.97$\\$\pm 0.00$} & \shortstack[r]{$93.02$\\$\pm 0.30$
 \end{longtable}\endgroup
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrrrr}
-\caption{Regular AdamW recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and seed wins. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_regular_AdamW}\\
+\caption{Regular AdamW recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and counts of policies with higher means. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_regular_AdamW}\\
 \toprule
 Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
 \midrule\endfirsthead
@@ -69,7 +69,7 @@ rapid & \shortstack[r]{$91.97$\\$\pm 0.00$} & \shortstack[r]{$93.02$\\$\pm 0.29$
 \end{longtable}\endgroup
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrrrr}
-\caption{Regular RMSprop recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and seed wins. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_regular_RMSprop}\\
+\caption{Regular RMSprop recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and counts of policies with higher means. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_regular_RMSprop}\\
 \toprule
 Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
 \midrule\endfirsthead
@@ -92,7 +92,7 @@ rapid & \shortstack[r]{$93.08$\\$\pm 0.00$} & \shortstack[r]{$93.28$\\$\pm 0.12$
 \end{longtable}\endgroup
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrrrr}
-\caption{Extreme SGD recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and seed wins. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_extreme_SGD}\\
+\caption{Extreme SGD recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and counts of policies with higher means. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_extreme_SGD}\\
 \toprule
 Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
 \midrule\endfirsthead
@@ -113,7 +113,7 @@ alternating\_halves & \shortstack[r]{$58.74$\\$\pm 0.00$} & \shortstack[r]{$80.4
 \end{longtable}\endgroup
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrrrr}
-\caption{Extreme Adam recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and seed wins. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_extreme_Adam}\\
+\caption{Extreme Adam recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and counts of policies with higher means. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_extreme_Adam}\\
 \toprule
 Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
 \midrule\endfirsthead
@@ -134,7 +134,7 @@ alternating\_halves & \shortstack[r]{$66.52$\\$\pm 0.00$} & \shortstack[r]{$80.2
 \end{longtable}\endgroup
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrrrr}
-\caption{Extreme AdamW recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and seed wins. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_extreme_AdamW}\\
+\caption{Extreme AdamW recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and counts of policies with higher means. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_extreme_AdamW}\\
 \toprule
 Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
 \midrule\endfirsthead
@@ -155,7 +155,7 @@ alternating\_halves & \shortstack[r]{$66.52$\\$\pm 0.00$} & \shortstack[r]{$79.8
 \end{longtable}\endgroup
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrrrr}
-\caption{Extreme RMSprop recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and seed wins. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_extreme_RMSprop}\\
+\caption{Extreme RMSprop recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and counts of policies with higher means. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_extreme_RMSprop}\\
 \toprule
 Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
 \midrule\endfirsthead

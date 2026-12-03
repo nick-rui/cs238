@@ -2,6 +2,29 @@
 
 ## Current figures and tables
 
+### Generated-suite intervals moved into Table 3
+
+The lower panel of `tab:extreme` now holds the eight paired comparisons that
+previously appeared in Results prose. Source: `results/extreme_generated/comparisons.csv`,
+filter `subset=all`, families SGD, Adam, AdamW, and RMSprop, and comparisons
+`warm_extreme-fixed_extreme` and `warm_extreme-cosine_extreme`.
+Each displayed difference and interval endpoint is the corresponding
+`mean_difference`, `ci_low`, or `ci_high`, rounded to two decimals, with no
+unit conversion. Values are percentage points. These saved paired bootstrap
+intervals resample policy seeds, episode seeds, and generated orderings.
+The upper accuracy panel remains numerically unchanged. The main Results
+and Discussion now give directions and scope instead of repeating gains
+or intervals; detailed secondary comparisons remain in the appendix.
+
+| Optimizer | Policy minus constants | Policy minus cosine |
+|---|---|---|
+| SGD | +6.17 [4.69, 7.72] | -0.37 [-1.28, 0.49] |
+| Adam | +5.65 [4.52, 6.84] | -1.14 [-2.09, -0.19] |
+| AdamW | +5.66 [4.56, 6.88] | -1.17 [-2.13, -0.28] |
+| RMSprop | +2.69 [0.94, 4.50] | -1.93 [-4.10, 0.04] |
+
+### Existing figures and tables
+
 The method diagram is Figure 1 (`fig:method`). It contains no empirical
 results; its action cadence and optimizer families come from the method
 description. Figure 2 (`fig:severity`) pairs the numerically unchanged severity

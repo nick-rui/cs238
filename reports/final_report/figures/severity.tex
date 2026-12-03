@@ -19,7 +19,7 @@ bin mean low high
 4 10.502670066058636 6.690205437727273 14.680347589179867
 5 22.608420135080813 17.982656183727087 27.493967839162796
 };
-\addlegendentry{SGD vs regular-tuned cosine}
+\addlegendentry{Cosine tuned on regular data}
 \addplot[blue!65!black,thick,mark=*,mark size=1.2pt,error bars/.cd,y dir=both,y explicit,error bar style={line width=0.5pt}]
 table[x=bin,y=mean,y error minus expr=\thisrow{mean}-\thisrow{low},y error plus expr=\thisrow{high}-\thisrow{mean}] {
 bin mean low high
@@ -29,6 +29,6 @@ bin mean low high
 4 -0.9689799755811691 -2.167382020652294 0.1520721092820166
 5 3.2179198056459426 0.9118487117439509 5.837956535033881
 };
-\addlegendentry{SGD vs extreme-retuned cosine}
+\addlegendentry{Cosine tuned on extreme data}
 \end{axis}
 \end{tikzpicture}

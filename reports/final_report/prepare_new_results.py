@@ -78,7 +78,7 @@ for family in FAMILIES:
 accuracies = read_csv(sdir / "accuracy_summary.csv")
 baselines = ("fixed_regular", "fixed_extreme", "cosine_regular", "cosine_extreme")
 text = ""
-for policy, title in [("warm_extreme", "Warm extreme-trained"), ("policy_retrained", "Cold extreme-trained")]:
+for policy, title in [("warm_extreme", "Policies start at tuned constants"), ("policy_retrained", "Policies start at default settings")]:
     rows = []
     for family in FAMILIES:
         rows.append([r"\multicolumn{6}{l}{" + family + "}", "", "", "", "", ""])
@@ -90,10 +90,10 @@ for policy, title in [("warm_extreme", "Warm extreme-trained"), ("policy_retrain
                 r = next(r for r in gains if r["policy"] == policy and r["family"] == family and int(r["quota"]) == quota and r["baseline"] == baseline)
                 row.append(ci(r, keys=("gain_pp", "ci_low", "ci_high")))
             rows.append(row)
-    text += table(title + " policy accuracy (percent) and policy-minus-baseline differences (percentage points) at every quota. Brackets show pointwise 95\\% CIs. R and E denote regular and extreme development tuning.",
+    text += table(title + " and train on extreme orderings. We report policy accuracy (percent) and policy-minus-baseline differences (percentage points) at every number of reserved slots. Brackets show pointwise 95\\% CIs. R and E denote regular and extreme development tuning.",
                   "tab:dose_" + policy, ["$q$", "Accuracy", "R constant", "E constant", "R cosine", "E cosine"], rows)
 contrasts = read_csv(sdir / "endpoint_contrasts.csv")
-text += table("Change in policy gain from shuffled to fully sorted ordering, in percentage points, with paired 95\\% CIs. W and C denote warm and cold extreme-trained policies.",
+text += table("Change in policy gain from shuffled to fully sorted ordering, in percentage points, with paired 95\\% CIs. W denotes initialization at tuned constants and C at defaults; both policies train on extreme orderings.",
               "tab:dose_endpoints", ["Family", "Policy", "Comparator", "Change in gain"],
               [[r["family"], "W" if r["policy"] == "warm_extreme" else "C", r["baseline"].replace("_", " "), ci(r, keys=("gain_change_pp", "ci_low", "ci_high"))] for r in contrasts])
 noise = read_csv(sdir / "noise_summary.csv")
@@ -173,7 +173,7 @@ for suite in ("regular", "extreme"):
                          and d["comparison"] == "warm_gru-" + comparator)
                 row.append(recurrent_ci(d, stacked=True) + " " + d["wins"] + "/" + d["seeds"])
             rows.append(row)
-        text += table(suite.capitalize() + " " + family + " recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\\% CIs and seed wins. FF is feedforward. Biased excludes mixed; all includes it.",
+        text += table(suite.capitalize() + " " + family + " recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\\% CIs and counts of policies with higher means. FF is feedforward. Biased excludes mixed; all includes it.",
                       "tab:recurrent_" + suite + "_" + family,
                       ["Scope", "Constant", "FF", "GRU", "GRU minus FF", "GRU minus constant"], rows)
 (HERE / "recurrent_tables.tex").write_text(text)
