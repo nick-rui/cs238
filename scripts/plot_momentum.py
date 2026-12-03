@@ -21,10 +21,10 @@ plt.rcParams.update(
     {
         "font.family": "sans-serif",
         "font.sans-serif": ["Helvetica Neue", "Helvetica", "Arial", "DejaVu Sans"],
-        "font.size": 8,
-        "axes.labelsize": 8,
-        "xtick.labelsize": 8,
-        "ytick.labelsize": 8,
+        "font.size": 10,
+        "axes.labelsize": 10,
+        "xtick.labelsize": 9,
+        "ytick.labelsize": 9,
         "text.color": "#252A2D",
         "axes.labelcolor": "#252A2D",
         "axes.edgecolor": "#A6ADB3",
@@ -32,13 +32,13 @@ plt.rcParams.update(
         "pdf.fonttype": 42,
     }
 )
-fig, ax = plt.subplots(figsize=(5.5, 1.4))
-fig.subplots_adjust(left=0.09, right=0.97, bottom=0.29, top=0.88)
+fig, ax = plt.subplots(figsize=(5.5, 1.6))
+fig.subplots_adjust(left=0.10, right=0.96, bottom=0.30, top=0.93)
 ax.axvspan(80, 96, color="#A6ADB3", alpha=0.23, lw=0)
 records = []
 for order, color, ls, label in [
     ("mixed", "#7A838B", "--", "Shuffled ordering"),
-    ("single_middle", "#466F9D", "-", "Shuffled / class block / shuffled"),
+    ("single_middle", "#466F9D", "-", "Class-block ordering"),
 ]:
     med = []
     lo = []
@@ -84,22 +84,22 @@ for order, color, ls, label in [
     )
 ax.set(
     xlim=(0, 200),
-    ylim=(0, 1),
+    ylim=(0.15, 0.85),
     xticks=[0, 40, 80, 120, 160, 200],
-    yticks=[0, 0.5, 1],
+    yticks=[0.2, 0.4, 0.6, 0.8],
     xlabel="Classifier updates",
     ylabel="Momentum",
 )
 ax.spines[["top", "right"]].set_visible(False)
 ax.grid(axis="y", color="#E7EAED", lw=0.45)
 ax.set_axisbelow(True)
-ax.text(88, 0.96, "Class block", ha="center", va="top", fontsize=8)
+ax.text(88, 0.83, "Class block", ha="center", va="top", fontsize=9)
 ax.legend(
-    loc="upper right", frameon=False, fontsize=7.5, handlelength=2.3, borderaxespad=0.1
+    loc="upper right", frameon=False, fontsize=9, handlelength=2.3, borderaxespad=0.1
 )
 for ext in ["pdf", "svg", "png"]:
     fig.savefig(OUT / f"momentum_block.{ext}", dpi=300, facecolor="white")
 with (OUT / "momentum_summary.csv").open("w") as f:
-    w = csv.DictWriter(f, fieldnames=list(records[0]))
+    w = csv.DictWriter(f, fieldnames=list(records[0]), lineterminator="\n")
     w.writeheader()
     w.writerows(records)

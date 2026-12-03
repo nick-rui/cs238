@@ -70,6 +70,13 @@ text += table(
       f"{float(r['log_lr_rmse']):.4f}"] for r in seeds])
 (HERE / "quadratic_tables.tex").write_text(text)
 
+severity = read_csv(RESULTS / "extreme_generated/severity_bins.csv")
+write_csv(HERE / "figures/severity_sgd.csv", [
+    {key: row[key] for key in ("bin", "mean_difference", "ci_low", "ci_high")}
+    for row in severity
+    if row["family"] == "SGD" and row["comparison"] == "warm_extreme-cosine_extreme"
+])
+
 sdir = RESULTS / "ordering_bias_sweep"
 gains = read_csv(sdir / "paired_gains.csv")
 plotted = [r for r in gains if r["policy"] == "warm_extreme" and r["baseline"] == "cosine_extreme"]

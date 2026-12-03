@@ -16,7 +16,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Training a neural network requires choosing a learning rate, momentum-like memory coefficients, and weight decay at every update, and the choice is hardest when minibatches arrive in a class-biased order. We model online hyperparameter control as a partially observable Markov decision process. A small policy trained with REINFORCE observes loss and gradient summaries and sets the hyperparameters of stochastic gradient descent (SGD), Adam, AdamW, or RMSprop every five updates. On class-biased MNIST orderings, the SGD policy beats tuned constant hyperparameters by 1.25 percentage points and a tuned cosine learning-rate schedule by 0.68, and scrambling its observations removes about one point. Policies initialized at tuned constants and trained on more extreme orderings beat retuned constants for all four optimizers, by 2.7 to 6.2 points on 200 generated orderings. On those orderings a retuned cosine schedule does as well or better, and the method loses to tuned constants on CIFAR-10, so these small-network results are a proof of concept only.
+We model online control of optimizer settings under class-biased minibatch orderings as a partially observable Markov decision process. A small policy trained with REINFORCE observes loss and gradient summaries and sets the hyperparameters of stochastic gradient descent (SGD), Adam, AdamW, or RMSprop every five updates. On 200 generated MNIST orderings, the Extreme warm policy beats Extreme constants but not Extreme cosine in mean accuracy for any of the four optimizers. The Regular policy for SGD beats Regular constants and Regular cosine on regular biased MNIST orderings. It loses accuracy when fed observations from a different ordering, but we detect no loss when the ordering matches. On CIFAR-10, the Regular policy loses to Regular constants. These small-network results are a proof of concept.
 \end{abstract}
 
 \section{Introduction}
@@ -24,16 +24,14 @@ Standard training shuffles the data so that each minibatch gradient is an unbias
 
 We ask whether a controller that watches training can do better. Every five updates, the controller sees summaries of the loss and gradient and chooses the learning rate (LR), the optimizer's memory coefficients (momentum or Adam's $\beta$ values), and weight decay (WD). The classifier parameters, optimizer buffers, and remaining ordering are not observed, so we model the task as a partially observable Markov decision process (POMDP). The objective is high test accuracy at the end of a 200-update training episode.
 
-We train a small REINFORCE policy for SGD, Adam~\cite{kingma2015}, AdamW~\cite{loshchilov2019}, and RMSprop~\cite{tieleman2012} (Figure~\ref{fig:method}). Our MNIST experiments support three claims.
+We train a small REINFORCE policy for SGD, Adam~\cite{kingma2015}, AdamW~\cite{loshchilov2019}, and RMSprop~\cite{tieleman2012} (Figure~\ref{fig:method}). Table~\ref{tab:glossary} defines the method names.
 
-\textbf{(1) Feedback helps SGD on class-biased orderings.} The policy beats tuned constants, a tuned cosine LR schedule, and controls that remove or scramble its \emph{feedback}, the loss and gradient observations (Table~\ref{tab:causal}).
-\textbf{(2) Policies trained on extreme orderings beat retuned constants} for all four optimizers; starting them at the tuned constants helps SGD, Adam, and AdamW (Table~\ref{tab:extreme}).
-\textbf{(3) Tuned schedules and transfer tests limit the claim.} On milder generated orderings a retuned cosine schedule has at least as high a mean as policies initialized at tuned constants, and the SGD policy leads only in the most severe fifth (Figure~\ref{fig:severity}). The method loses to constants on CIFAR-10.
+On regular biased MNIST orderings, the SGD Regular policy beats Regular constants and Regular cosine. Its accuracy is sensitive to whether the loss and gradient observations match the ordering (Table~\ref{tab:causal}). On generated MNIST orderings, the Extreme warm policy has higher mean accuracy than Extreme constants but lower mean accuracy than Extreme cosine for all four optimizers (Table~\ref{tab:extreme}). Against Extreme cosine, the SGD Extreme warm policy leads only in the most severe fifth of generated orderings (Figure~\ref{fig:severity}). The Regular policy loses to Regular constants on CIFAR-10.
 
 \begin{figure}[t]
 \centering
 \resizebox{0.82\linewidth}{!}{\input{figures/method.tex}}
-\caption{The control loop. Every five classifier updates, the policy $\pi_\phi$ observes loss and gradient summaries and sets the learning rate $\eta$, the memory coefficients ($\mu$, $\beta$, or $\alpha$), and weight decay $\lambda$. The classifier parameters $\theta$, optimizer buffers, and remaining ordering form the partially observed state.}
+\caption{The control loop. Every five classifier updates, the policy $\pi_\phi$ observes loss and gradient summaries and sets the learning rate $\eta$, the memory coefficients ($\mu$, $\beta$, or $\alpha$), and weight decay $\lambda$. The policy does not observe the classifier parameters $\theta$, optimizer buffers, or remaining ordering.}
 \label{fig:method}
 \end{figure}
 
@@ -46,17 +44,18 @@ Curriculum learning~\cite{bengio2009} chooses orderings to aid learning, and con
 \paragraph{POMDP.}
 An episode trains a classifier for 200 minibatch updates. The policy makes $H=40$ decisions and applies each action for five updates. We formalize control as a finite-horizon, undiscounted POMDP~\cite{kaelbling1998},
 $\mathcal P=(\mathcal S,\mathcal A,\mathcal O,T,\Omega,R,H)$.
-A state in $\mathcal S$ records classifier parameters, optimizer buffers, current hyperparameters, the remaining minibatch stream, and time. The initial state is random: a classifier initialization, a draw of examples, and an ordering that the policy is not told. The transition $T$ then applies five classifier updates deterministically. The policy $\pi_\phi$ maximizes the expected return $\mathbb{E}\big[\sum_{t=0}^{H-1}r_t\big]$ under the reward below.
+A state in $\mathcal S$ records classifier parameters, optimizer buffers and Adam-family bias-correction products, current hyperparameters, the remaining minibatch stream, and time. It also records the fixed control probe, the gradient from the previous classifier update, the initial and latest probe losses, the last log-loss improvement, and whether the episode has failed. The initial state includes a random classifier, sample of examples, and ordering that the policy is not told. At each decision the engine computes the next minibatch gradient, forms the observation, and lets the policy act. The transition $T$ then applies five updates with the chosen settings, reusing that gradient for the first update. The policy $\pi_\phi$ maximizes $\mathbb{E}\big[\sum_{t=0}^{H-1}r_t\big]$.
 
 An action in $\mathcal A$ sets $(\eta,\mu,\lambda)$ for SGD, $(\eta,\beta_1,\beta_2,\lambda)$ for Adam and AdamW, and $(\eta,\mu,\alpha,\lambda)$ for RMSprop. Here $\eta$ is LR, $\lambda$ is WD, $\mu$ is momentum, and $\beta_1$, $\beta_2$, and $\alpha$ are the decay rates of Adam's and RMSprop's moving averages. Each action multiplies LR by a factor between $\tfrac12$ and 2, within $[0.001,0.3]$ for SGD, and picks the other settings from bounded ranges (Appendix~\ref{app:method}).
 
 The observation function $\Omega$ returns nine or ten numbers in $\mathcal O$: elapsed time, the current hyperparameters, the loss on a \emph{control probe} relative to its initial value, the log-loss improvement over the last interval, the log norm of the next minibatch's gradient, and that gradient's cosine similarity with optimizer memory and with the previous gradient. We call these two similarities \emph{gradient alignment}. The control probe is 512 held-out training examples, fixed within an episode. The policy observes no classifier parameters, class labels, batches beyond the next one, block boundaries, or test metrics.
 
-With probe loss $L_t$ before decision $t$, the reward $R$ is
+With probe loss $L_t$ before decision $t$ and $\epsilon=10^{-8}$, the reward $R$ for a valid interval is
 \begin{equation}
- r_t=\log L_t-\log L_{t+1}-\tfrac{1}{40}\log L_{t+1}.
+ r_t=\log(L_t+\epsilon)-\log(L_{t+1}+\epsilon)
+     -\tfrac{1}{40}\log\max(L_{t+1},\epsilon).
 \end{equation}
-Test accuracy cannot be observed during training, so probe loss is its proxy. The log differences telescope to initial minus final log loss, and the $\tfrac{1}{40}$ terms add the negative mean log loss over the 40 decisions, which rewards low loss along the way. We add $10^{-8}$ inside each logarithm. An episode \emph{fails} if the probe loss becomes non-finite or reaches 100; the failing step's log difference is set to $-10$, a penalty larger in magnitude than any attainable gain, and the loss is held at 100 afterward.
+Probe loss is a proxy for test accuracy, which the policy cannot observe. In a run without failure, the log differences measure total log-loss improvement and the last term rewards low loss throughout the episode. The engines mark an episode as failed if the probe loss is non-finite or at least 100, or if an update produces a non-finite gradient. The Adam, AdamW, and RMSprop engine also checks the updated parameters. The engines stop crediting improvement after failure but still apply the last term (Appendix~\ref{app:method}).
 
 \paragraph{Policy and training.}
 The policy is a multilayer perceptron (MLP) with one 16-unit tanh layer, 211 parameters for SGD. In training it samples Gaussian actions around its output with standard deviation (SD) 0.5; at evaluation we use the mean. We train with REINFORCE for 500 outer updates of eight episodes each. Each update draws two independent episodes $i$ and $j(i)$ from each of four ordering types (shuffled, single-class block, two-class block, two different-class blocks) and descends the gradient of $-\tfrac{1}{8H}\sum_{i,t}\log\pi_\phi(z_{i,t}\mid o_{i,t})\,(G_{i,t}-G_{j(i),t})$, where $z$ is the sampled action and $G_{i,t}$ the return-to-go. The paired episode's return is a \emph{return baseline} that does not depend on episode $i$'s actions, so it adds no bias. Initialization at tuned constants sets both the hyperparameters and the policy's output biases without changing the objective or budget.
@@ -69,21 +68,23 @@ We use REINFORCE~\cite{williams1992,kochenderfer2022}, the course's model-free p
 The classifier is a 784--64--10 ReLU MLP trained on MNIST~\cite{lecun1998} with batch size 64. Every ordering rearranges the same class-balanced multiset of examples, and compared methods share it and the classifier initialization in each episode. The \emph{regular} suite has one shuffled and nine class-biased orderings with blocks of 3 to 40 batches. The \emph{extreme} suite has seven hand-designed biased orderings with longer or later blocks, up to fully class-sorted data, plus a shuffled reference. We also sample 200 \emph{generated} orderings from a distribution fixed before evaluation. An ordering's \emph{severity} is the mean per-batch Kullback-Leibler divergence of its class frequencies from uniform; the generated suite's median severity is lower than the extreme suite's. An ordering-bias sweep reserves $q$ of the 64 slots in every batch for the current block's class, from shuffled ($q=0$) to fully sorted ($q=64$).
 
 \begin{table}[t]
-\caption{Policies and comparators. Constants and cosine schedules are tuned by grid search on \emph{development} episodes (2,000 held-out training images). Table labels specify whether tuning uses regular or extreme orderings. Policies start at default hyperparameters (Appendix~\ref{app:method}) unless labeled as starting at tuned constants.}
+\caption{Policies and comparators. Regular and Extreme name the training or tuning suite, not the test suite. Grid search uses development episodes drawn from 2,000 held-out training images.}
 \label{tab:glossary}
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}p{0.23\linewidth}p{0.38\linewidth}p{0.35\linewidth}@{}}
+\begin{tabular}{@{}p{0.29\linewidth}p{0.68\linewidth}@{}}
 \toprule
-Name&What it is&Trained or tuned on\\
+Name&What it is\\
 \midrule
-Policy, regular data&controller trained on regular orderings&shuffled and three class-block types\\
-Policy, extreme data&controller trained on extreme orderings&extreme suite\\
-\emph{Constants}&hyperparameters fixed all episode&regular or extreme suite\\
-\emph{Cosine schedule}&LR decayed to zero~\cite{loshchilov2017}, no restarts&regular or extreme suite\\
-\emph{Replayed mean settings}&a policy's mean settings at each time&its development episodes\\
-\emph{Scrambled feedback}&observations from another ordering&not tuned\\
-\emph{Random schedule}&each action drawn uniformly&not tuned\\
-\emph{Reactive rule}&momentum cut when alignment falls&regular suite\\
+Regular policy; Extreme policy&Controller starting at default settings\\
+Regular warm policy; Extreme warm policy&Controller starting at the corresponding tuned constant settings\\
+Regular GRU; Extreme GRU&Recurrent versions of Regular warm policy and Extreme warm policy\\
+Regular constants; Extreme constants&Settings fixed for the episode, tuned on the named suite\\
+Regular cosine; Extreme cosine&LR decays toward zero without restarts~\cite{loshchilov2017}; tuned on the named suite\\
+Mean replay&Replays a policy's mean settings at each decision, averaged over development episodes\\
+Cross-order scramble&Uses loss and gradient observations from another episode with a different ordering\\
+Same-order scramble&Uses loss and gradient observations from another episode with the same ordering\\
+Random schedule; Warm random schedule&Uniform random actions, starting at defaults or tuned constant settings, respectively\\
+Reactive rule&Cuts the first memory coefficient when alignment falls; tuned on regular orderings\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -95,40 +96,42 @@ Table~\ref{tab:glossary} lists the methods, and Appendix~\ref{app:setup} gives a
 The metric is final accuracy on the 10,000 MNIST test images, averaged over episode seeds (20 per ordering, five on the generated suite) and equally over orderings. Policy checkpoints and comparator settings are selected on development data by final log loss plus mean trajectory log loss. Failed episodes stay in every mean with their stored accuracy; the sweep scores them zero. We report 95\% confidence intervals (CIs) from paired bootstraps over policy and episode seeds (and orderings, for the generated suite). Table parentheses count how many independently trained policies have a higher mean than the comparator.
 
 \section{Results}
-\subsection{Feedback improves SGD on regular orderings}\label{sec:causal}
-Table~\ref{tab:causal} compares policies trained on regular orderings with constants, schedules, and feedback controls on the biased orderings in that suite.
+\subsection{Feedback controls on regular orderings}\label{sec:causal}
+We compare the Regular policy with Cross-order scramble and Same-order scramble on regular biased orderings (Table~\ref{tab:causal}).
 
 \begin{table}[!htbp]
 \centering\footnotesize
-\caption{Policy accuracy minus each comparator's accuracy on regular biased orderings, in percentage points (pp), for policies trained on that suite. Brackets show 95\% CIs over policy and episode seeds. Parentheses count policies with higher means out of five. Positive values favor the policy.}
+\caption{Regular policy accuracy minus each comparator's accuracy on regular biased orderings, in percentage points (pp). Brackets show 95\% CIs over policy and episode seeds. Parentheses count policies with higher means out of five.}
 \label{tab:causal}
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{lrrrr}
 \toprule
-Policy minus&SGD&Adam&AdamW&RMSprop\\
+Regular policy minus&SGD&Adam&AdamW&RMSprop\\
 \midrule
-Tuned constants&$+1.25$ (5/5)&$-1.20$ (0/5)&$-1.16$ (0/5)&$+0.20$ (5/5)\\[-1pt]
+Regular constants&$+1.25$ (5/5)&$-1.20$ (0/5)&$-1.16$ (0/5)&$+0.20$ (5/5)\\[-1pt]
 &{\scriptsize$[0.77,1.75]$}&{\scriptsize$[-1.81,-0.63]$}&{\scriptsize$[-1.85,-0.47]$}&{\scriptsize$[0.10,0.31]$}\\
-Tuned cosine schedule&$+0.68$ (5/5)&$-2.91$ (0/5)&$-2.87$ (0/5)&$-0.71$ (0/5)\\[-1pt]
+Regular cosine&$+0.68$ (5/5)&$-2.91$ (0/5)&$-2.87$ (0/5)&$-0.71$ (0/5)\\[-1pt]
 &{\scriptsize$[0.13,1.21]$}&{\scriptsize$[-3.52,-2.34]$}&{\scriptsize$[-3.57,-2.18]$}&{\scriptsize$[-0.86,-0.57]$}\\
-Replayed mean settings&$+0.90$ (5/5)&$+0.17$ (2/5)&$+0.26$ (3/5)&$+0.08$ (3/5)\\[-1pt]
+Mean replay&$+0.90$ (5/5)&$+0.17$ (2/5)&$+0.26$ (3/5)&$+0.08$ (3/5)\\[-1pt]
 &{\scriptsize$[0.39,1.55]$}&{\scriptsize$[-0.18,0.67]$}&{\scriptsize$[-0.13,0.71]$}&{\scriptsize$[-0.01,0.17]$}\\
-Scrambled feedback&$+1.06$ (5/5)&$+0.18$ (2/5)&$+0.31$ (2/5)&$+0.10$ (5/5)\\[-1pt]
+Cross-order scramble&$+1.06$ (5/5)&$+0.18$ (2/5)&$+0.31$ (2/5)&$+0.10$ (5/5)\\[-1pt]
 &{\scriptsize$[0.39,2.14]$}&{\scriptsize$[-0.19,0.72]$}&{\scriptsize$[-0.13,0.81]$}&{\scriptsize$[0.04,0.16]$}\\
+Same-order scramble&$+0.04$ (4/5)&$-0.01$ (2/5)&$-0.02$ (1/5)&$0.00$ (3/5)\\[-1pt]
+&{\scriptsize$[-0.10,0.19]$}&{\scriptsize$[-0.13,0.08]$}&{\scriptsize$[-0.11,0.07]$}&{\scriptsize$[-0.02,0.03]$}\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The SGD policy beats every comparator across all training seeds. Scrambling observations lowers its accuracy toward replaying its mean settings, but substituting observations from the same ordering type has no detected cost. These controls show sensitivity to ordering-matched feedback. Evaluating the same SGD policy unchanged on extreme orderings also favors it over replayed mean settings and tuned cosine (Appendix~\ref{app:secondary}).
+The SGD Regular policy beats Cross-order scramble, but its CI against Same-order scramble includes zero. Both controls use elapsed time and current settings from the controlled episode. This shows sensitivity to ordering-matched signals, not that the policy needs observations from the episode it is controlling. The SGD Regular policy also beats Mean replay and Regular cosine when evaluated unchanged on extreme orderings (Appendix~\ref{app:secondary}).
 
-We detect no benefit from feedback for Adam or AdamW here, while RMSprop gains less than SGD (Table~\ref{tab:causal}). Adam and AdamW policies lose to constants, and all three non-SGD policies lose to cosine. Initializing policies at tuned constants reverses the losses to constants on regular orderings, so the action space alone does not require those losses (Appendix~\ref{app:secondary}). The tuned reactive rule never triggers for SGD, Adam, or AdamW and leaves RMSprop accuracy nearly unchanged.
+We detect no difference between the Regular policy and either scramble for Adam or AdamW. RMSprop gains less than SGD against Cross-order scramble (Table~\ref{tab:causal}). Adam and AdamW lose to Regular constants, and all three non-SGD Regular policies lose to Regular cosine. The Regular warm policy reverses the losses to Regular constants (Appendix~\ref{app:secondary}). The Reactive rule never triggers for SGD, Adam, or AdamW and leaves RMSprop accuracy nearly unchanged.
 
-\subsection{Policies trained on extreme orderings beat retuned constants}
-Policies initialized at tuned constants and trained on extreme orderings beat constants tuned on that suite for every optimizer, on both hand-designed and generated orderings (Table~\ref{tab:extreme}). This initialization also yields higher means than starting at defaults for SGD, Adam, and AdamW. RMSprop instead has a higher hand-designed-suite mean with default initialization. Every policy has a higher mean than the random schedule.
+\subsection{Extreme warm policy versus Extreme constants}
+The Extreme warm policy beats Extreme constants for every optimizer on both hand-designed and generated orderings, but trails Extreme cosine in mean accuracy on generated orderings (Table~\ref{tab:extreme}). It also beats the Extreme policy for SGD, Adam, and AdamW. For RMSprop on hand-designed orderings, the Extreme policy has a higher mean. Both policies beat Random schedule.
 
 \begin{table}[!htbp]
 \centering
-\caption{Mean final accuracy (\%) on the seven hand-designed extreme orderings and on 200 generated orderings. Both policies train on extreme orderings, starting at default or tuned constant settings. Policy and random-schedule rows average five seeds. Bold marks each column's highest mean. The lower panel gives generated-suite differences in pp with 95\% CIs, for the policy initialized at tuned constants minus comparators tuned on extreme orderings. Adam and AdamW constants and cosine tuned on regular orderings coincide because both select zero weight decay, where their update rules are identical.}
+\caption{Mean final accuracy (\%) on seven hand-designed extreme orderings and 200 generated orderings. Policy and Random schedule rows average five seeds. Bold marks the highest mean. The lower panel shows Extreme warm policy minus each comparator on generated orderings, in pp with 95\% CIs. Adam and AdamW coincide at zero weight decay.}
 \label{tab:extreme}
 \small\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{lrrrrcrrrr}
@@ -137,19 +140,19 @@ Policies initialized at tuned constants and trained on extreme orderings beat co
 \cmidrule(lr){2-5}\cmidrule(lr){7-10}
 Method&SGD&Adam&AdamW&RMSprop&&SGD&Adam&AdamW&RMSprop\\
 \midrule
-Constants, regular data&47.55&63.36&63.36&67.00&&68.70&82.21&82.21&85.64\\
-Constants, extreme data&61.32&65.91&65.91&70.22&&76.99&80.10&80.10&82.83\\
-Cosine, regular data&47.66&65.82&65.82&68.41&&76.53&\textbf{89.01}&\textbf{89.01}&\textbf{89.60}\\
-Cosine, extreme data&62.27&72.70&72.69&70.27&&\textbf{83.53}&86.89&86.93&87.45\\
+Regular constants&47.55&63.36&63.36&67.00&&68.70&82.21&82.21&85.64\\
+Extreme constants&61.32&65.91&65.91&70.22&&76.99&80.10&80.10&82.83\\
+Regular cosine&47.66&65.82&65.82&68.41&&76.53&\textbf{89.01}&\textbf{89.01}&\textbf{89.60}\\
+Extreme cosine&62.27&72.70&72.69&70.27&&\textbf{83.53}&86.89&86.93&87.45\\
 Random schedule&54.84&55.34&57.26&49.74&&75.32&75.11&77.37&70.17\\
-Policy, default start&67.48&69.22&69.13&\textbf{72.98}&&81.04&82.42&82.39&85.34\\
-Policy, tuned start&\textbf{69.81}&\textbf{74.47}&\textbf{74.90}&71.65&&83.16&85.76&85.77&85.52\\
+Extreme policy&67.48&69.22&69.13&\textbf{72.98}&&81.04&82.42&82.39&85.34\\
+Extreme warm policy&\textbf{69.81}&\textbf{74.47}&\textbf{74.90}&71.65&&83.16&85.76&85.77&85.52\\
 \bottomrule
 \end{tabular}
 \par\smallskip
 \begin{tabular}{lrr}
 \toprule
-Generated-suite policy minus&Constants&Cosine schedule\\
+Optimizer&Extreme constants&Extreme cosine\\
 \midrule
 SGD&$+6.17\ [4.69,7.72]$&$-0.37\ [-1.28,0.49]$\\
 Adam&$+5.65\ [4.52,6.84]$&$-1.14\ [-2.09,-0.19]$\\
@@ -159,56 +162,59 @@ RMSprop&$+2.69\ [0.94,4.50]$&$-1.93\ [-4.10,0.04]$\\
 \end{tabular}
 \end{table}
 
-Tuning constants on extreme rather than regular orderings lowers the generated-suite means for Adam, AdamW, and RMSprop; RMSprop constants tuned on regular orderings have a higher mean than the policy initialized at tuned constants (Table~\ref{tab:extreme}). On hand-designed orderings, the SGD and RMSprop gains over constants, and every lead over cosine, are not detectable once orderings are also resampled (Appendix~\ref{app:secondary}). We did not remove feedback from policies trained on extreme orderings, which observe elapsed time, so part of their gain may be a learned time schedule.
+On generated orderings, Regular constants beat Extreme constants for Adam, AdamW, and RMSprop. For RMSprop, Regular constants also beat the Extreme warm policy (Table~\ref{tab:extreme}). On hand-designed orderings, resampling orderings as well as seeds makes the Extreme warm policy CIs include zero against Extreme constants for SGD and RMSprop and against Extreme cosine for all four optimizers (Appendix~\ref{app:secondary}). Neither the Extreme policy nor the Extreme warm policy has a feedback-removal or time-only control. Both observe elapsed time, so these comparisons cannot separate feedback from a learned time schedule.
 
-\subsection{Tuned schedules and transfer limit the gains}
+\subsection{Cosine comparisons and transfer}
+We compare the Extreme warm policy with Extreme cosine across ordering severities. The policy has higher means on the hand-designed suite and lower means on the generated suite (Table~\ref{tab:extreme}). On the generated suite the CIs exclude zero for Adam and AdamW, but not for SGD or RMSprop. Regular cosine has the highest generated-suite means for Adam, AdamW, and RMSprop.
 \begin{figure}[t]
 \centering
-\begin{minipage}{0.49\linewidth}
+\begin{minipage}[t]{0.36\linewidth}
+\centering
 \input{figures/severity.tex}
 \end{minipage}\hfill
-\begin{minipage}{0.49\linewidth}
+\begin{minipage}[t]{0.61\linewidth}
+\centering
 \input{figures/dose.tex}
 \end{minipage}
-\caption{Accuracy of policies initialized at tuned constants and trained on extreme orderings minus cosine-schedule accuracy, in pp. Bars show 95\% bootstrap CIs over policy and episode seeds (and orderings, left). Left: SGD on the 200 generated orderings by severity quintile, from mildest (Q1) to most severe (Q5), compared with cosine tuned on extreme orderings (solid) or regular orderings (dashed). Right: each optimizer's gain over cosine tuned on extreme orderings as $q$ of the 64 slots per batch are reserved for the current block's class (values in Appendix~\ref{app:dose}).}
+\caption{Extreme warm policy minus Extreme cosine accuracy. Left: SGD on generated orderings grouped by severity (Q1 mildest, Q5 most severe). Right: the ordering-bias sweep, with points offset within each quota. Bars show 95\% bootstrap CIs over seeds and, on the left, orderings. At full sorting, SGD reaches only 26.28\% accuracy despite its lead (Appendix~\ref{app:dose}).}
 \label{fig:severity}
 \end{figure}
 
-Policies initialized at tuned constants have higher means than cosine tuned on extreme orderings on the hand-designed suite, but lower means on the generated suite (Table~\ref{tab:extreme}). On generated orderings, policy-minus-cosine CIs exclude zero for Adam and AdamW but include zero for SGD and RMSprop. Cosine tuned on regular orderings has the highest generated-suite means for Adam, AdamW, and RMSprop.
+The SGD Extreme warm policy leads Extreme cosine only in the most severe fifth of generated orderings (Figure~\ref{fig:severity}, left). Its comparison with Regular cosine has a different pattern (Appendix~\ref{app:secondary}). In the sweep, gains over Extreme cosine do not rise steadily with bias. Under mild bias, the Extreme warm policy beats Extreme cosine in mean accuracy but trails Regular cosine (Appendix~\ref{app:dose}). Just below full sorting, Adam, AdamW, and RMSprop trail Extreme cosine (Figure~\ref{fig:severity}, right).
 
-On generated orderings, SGD has a lower mean than cosine in the milder groups and a higher mean in the most class-biased group (Figure~\ref{fig:severity}, left). In the sweep, gains do not rise steadily with the fraction of each batch reserved for one class. Under mild bias, policies have higher means than cosine tuned on extreme orderings, but lower means than cosine tuned on regular orderings (Appendix~\ref{app:dose}). Just below full sorting, Adam, AdamW, and RMSprop policies trail cosine tuned on extreme orderings (Figure~\ref{fig:severity}, right). At full sorting, SGD's large lead still leaves low classifier accuracy (Table~\ref{tab:dose_warm_extreme}).
-
-Transfer is limited. Adam and AdamW policies trained on regular orderings and evaluated unchanged on extreme ones lose to constants (Appendix~\ref{app:secondary}). When we repeat the regular-suite protocol on CIFAR-10~\cite{krizhevsky2009}, with new policies and constants but the MNIST action ranges, both policy seeds lose to constants for every optimizer on biased orderings, with every CI excluding zero. New ordering types transfer better: with one extreme type held out of training and tuning, policies initialized at tuned constants beat constants retuned without that type on average across held-out types (Appendix~\ref{app:transfer}).
+For Adam and AdamW, the Regular policy loses to Regular constants on extreme orderings (Appendix~\ref{app:secondary}). On CIFAR-10~\cite{krizhevsky2009}, both Regular policy seeds lose to Regular constants for each optimizer with the MNIST action ranges. On held-out MNIST ordering types, the Extreme warm policy beats Extreme constants when neither method trains or tunes on the test type (Appendix~\ref{app:transfer}).
 
 \subsection{Additional analyses}\label{sec:memory}
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.8\linewidth]{figures/momentum_block.pdf}
-\caption{Momentum chosen by the SGD policy trained on regular orderings during an episode. Solid: a regular ordering with one single-digit block (gray) between shuffled segments. Dashed: the shuffled ordering. Lines are medians over 20 episode seeds and two policy seeds; bands span the middle 50\%.}
+\includegraphics[width=\linewidth]{figures/momentum_block.pdf}
+\caption{Momentum chosen by the SGD Regular policy. Solid: a single-digit block (gray) between shuffled segments. Dashed: the shuffled ordering. Lines are medians over 20 episode seeds and policy seeds 338 and 339. Bands span the middle 50\%.}
 \label{fig:momentum}
 \end{figure}
 
-\paragraph{What the policy does at a block switch.}
-Figure~\ref{fig:momentum} shows the SGD policy lowering momentum inside a class block and raising it briefly just after the block ends. On extreme orderings, the unchanged policy trained on regular orderings also has lower momentum before a switch than in matched shuffled episodes. Its momentum rises more at the first decision after a switch, when gradient alignment with optimizer memory turns negative. Adam, AdamW, and RMSprop change less (Appendix~\ref{app:switches}). These action associations do not identify the cause of the accuracy gain.
+The SGD Regular policy uses lower momentum on a class-block ordering than on a matched shuffled ordering, then raises it briefly after the block ends (Figure~\ref{fig:momentum}). On extreme orderings, its momentum also rises more at the first decision after a switch, when gradient alignment turns negative. Adam, AdamW, and RMSprop change less (Appendix~\ref{app:switches}). These associations do not explain the accuracy gain.
 
 \paragraph{Recurrent state.}
-We replace the policy's hidden layer with a gated recurrent unit (GRU)~\cite{cho2014}, keeping initialization at tuned constants. On extreme orderings, the recurrent SGD policy has higher mean accuracy than the feedforward one with a CI excluding zero; RMSprop has lower accuracy. We detect no difference for the other optimizer-suite comparisons (Appendix~\ref{app:recurrent}). The larger GRU does not isolate memory from capacity.
+We test a gated recurrent unit (GRU)~\cite{cho2014} in place of the hidden layer. Against the Extreme warm policy, Extreme GRU improves accuracy for SGD and lowers it for RMSprop. Other pairwise CIs include zero (Appendix~\ref{app:recurrent}). A larger GRU does not isolate memory from capacity.
 
 \paragraph{A known best schedule.}
-On a noisy quadratic whose best predetermined LR schedule has a closed form, an LR-only policy learns a declining LR and closes most of the terminal-loss gap between the best constant and that schedule on average across policy seeds (Appendix~\ref{app:quadratic}). Seed variation is large, and the predetermined schedule is not a ceiling for a feedback policy.
+On a noisy quadratic, an LR-only policy closes most of the terminal-loss gap between the best constant and best predetermined schedule. Seed variation is large, and the predetermined schedule is not a ceiling for a feedback policy (Appendix~\ref{app:quadratic}).
 
 \section{Discussion and limitations}
 \paragraph{What the evidence does not show.}
-Scrambling shows that the SGD policy trained on regular orderings uses its observations, but neither it nor the switch analysis shows how the accuracy gain arises. In two-seed ablations on all regular orderings, LR-only control is not detectably different from full control, and removing gradient observations does not lower mean accuracy. Loss feedback and LR control may explain most of SGD's gain (Appendix~\ref{app:secondary}).
+The scramble controls do not explain the SGD Regular policy's gain. In two-seed ablations, LR-only control does not differ detectably from full control, and removing gradient observations does not lower mean accuracy (Appendix~\ref{app:secondary}).
+
+\paragraph{Untested hypotheses.}
+On milder orderings, Regular cosine and Extreme cosine may work well because a falling LR limits the effect of late biased batches. Adam and AdamW already scale updates using past gradients, which may leave less room for a policy to help.
 
 \paragraph{Assumptions and scope.}
-The control probe must resemble the evaluation distribution for its loss to predict test accuracy. We test five policy seeds at most, one small MLP, short episodes, and one generated-ordering distribution. Development return was still rising late in policy training, so training may not reach convergence (Appendix~\ref{app:setup}). The selected SGD constant LR is the top of both the tuning grid and the policy's LR range, so higher rates are untested. SGD constants run in PyTorch's SGD~\cite{paszke2019}, which scores them higher on regular orderings than the batched implementation our policies use, so this difference does not favor the policy (Appendix~\ref{app:secondary}).
+Probe loss may not predict test accuracy if the probe is unrepresentative. We test one small MLP, short episodes, and one generated-ordering distribution. Development return was still rising late in training (Appendix~\ref{app:setup}). For SGD, Regular constants use the largest LR the policy can select; higher rates remain untested. The SGD implementation favors Regular constants (Appendix~\ref{app:secondary}).
 
 \paragraph{Future work.}
-Next tests: feedback-removal controls for policies trained on extreme orderings, a replay altering only the post-switch alignment observation, and a policy that adjusts a tuned cosine schedule.
+Next tests include removing feedback from the Extreme warm policy, replacing only the post-switch alignment observation, and letting a policy adjust Extreme cosine.
 
 \section{Conclusion}
-Small REINFORCE policies improve on tested SGD comparators under biased MNIST orderings, with accuracy falling when observations are scrambled. Initializing at tuned constants and training on extreme orderings yields higher means than retuned constants across optimizers, but tuned cosine has higher means on the generated suite and the method loses to constants on CIFAR-10. A fair comparison must also count policy-training cost (Appendix~\ref{app:method}).
+This is a proof of concept. The Extreme warm policy beats Extreme constants but not Extreme cosine on generated MNIST orderings, and the Regular policy loses to Regular constants on CIFAR-10. Comparisons must also count policy-training cost (Appendix~\ref{app:method}).
 
 \clearpage
 \section*{Contributions}
@@ -228,6 +234,9 @@ The policy has one 16-unit tanh hidden layer and three outputs for SGD or four o
 We bound LR by $[0.001,0.3]$ for SGD and $[0.0001,0.03]$ for the other families. We set momentum or $\beta_1$ to $0.95(a+1)/2$ and $\beta_2$ or $\alpha$ to $1-10^{-1-3(a+1)/2}$. We set SGD WD to $10^{-6+2(a+1)}$ and WD for Adam, AdamW, and RMSprop to $10^{-6}[\exp((a+1)\log(10001)/2)-1]$. These mappings bound the action space.
 
 SGD starts at $(\eta,\mu,\lambda)=(0.1,0.475,10^{-4})$. Adam and AdamW start with LR 0.003 and betas $(0.9,0.999)$. RMSprop starts with LR 0.001, momentum 0.5, and $\alpha=0.99$. Adaptive-family WD starts at $10^{-4}$. Adam uses coupled L2 regularization. AdamW applies weight decay separately from gradient moments. We compute bias corrections from cumulative products of past beta coefficients at each classifier update.
+
+\paragraph{Reward on failed episodes.}
+The Adam, AdamW, and RMSprop engine substitutes $-10$ for the log difference on the first failed interval and uses a probe loss of 100 on that and later intervals. The SGD engine substitutes $-10$ when the probe loss fails and the episode is still active at that check. A non-finite gradient can mark it inactive earlier and skip that penalty. SGD recomputes probe loss after failure and caps it at 100 instead of holding it there. Both engines set the log difference to zero on later failed intervals.
 
 \paragraph{Training and initialization at tuned constants.}
 We train with REINFORCE for 500 outer updates of eight classifier episodes each. Each batch pairs two episodes from each ordering distribution. For return-to-go $G_{i,t}=\sum_{u=t}^{H-1}r_{i,u}$, we use the other same-distribution episode's return $G_{j(i),t}$ as the baseline. The loss is
@@ -267,13 +276,13 @@ For each of eight held-out-type folds, we train two seeds from default settings.
 \paragraph{Controls and generated orderings.}
 The clean test set contains the 6,000 reserved training images. The saved audit found no use of them in the inspected tuning or evaluation paths.
 
-The replay schedule uses a policy's mean settings at each decision over its 16 development episodes. We tune cosine, step, and warmup-cosine LR schedules over the constant-setting grid axes under the matched budget. We select schedules on the development score.
+Mean replay uses a policy's mean settings at each decision over its 16 development episodes. We tune cosine, step, and warmup-cosine LR schedules over the constant-setting grid axes under the matched budget. We select schedules on the development score.
 
-The prespecified reactive rule cuts momentum or $\beta_1$ when the cosine similarity between the gradient and optimizer memory falls below a threshold, then restores it. We tune its constants on development data and include an option that never changes memory.
+The Reactive rule cuts momentum or $\beta_1$ when the cosine similarity between the gradient and optimizer memory falls below a threshold, then restores it. We tune its constants on development data and include an option that never changes memory.
 
-For scrambled feedback, a policy evaluated without retraining receives loss and gradient observations from another episode with a different seed and ordering. The policy's actions still update the evaluated classifier.
+Cross-order scramble uses another episode with a different seed and ordering. Same-order scramble uses another seed but the same ordering. Only the loss and gradient observations come from the donor, at the same decision index. The policy still reads elapsed time and current settings from the controlled episode and acts on that classifier.
 
-Random schedules draw each raw action uniformly every five updates through the policy's action mappings. We draw random constant configurations from the grid. Untrained policies use update-0 weights.
+Random schedule and Warm random schedule draw each raw action uniformly every five updates through the policy's action mappings. We draw random constant configurations from the grid. Untrained policies use update-0 weights.
 
 We sample 200 generated orderings from a prespecified distribution. Classes per block are 1, 2, 3, or 5, and the number of blocks ranges from 1 to 10. The distribution also varies repeated, changing, or alternating classes, block length, gaps, and shuffled recovery length. Recovery is absent with probability 0.2. Every ordering preserves the multiset and pairing constraints above and uses five new episode seeds. We committed the distribution, seeds, severity measure, and analysis before evaluation. Median severity is 0.42 for generated orderings and 0.69 for the hand-designed orderings. Only two generated orderings nearly duplicate a hand-designed ordering. We bootstrap orderings, then episode seeds, then policy seeds.
 
@@ -287,13 +296,14 @@ The repository is \url{https://github.com/nick-rui/cs238}. Its README indexes ea
 \subsection{Policies trained on regular orderings, evaluated on both suites}
 \begin{table}[!htbp]
 \centering
-\caption{We report final MNIST accuracy in percent. Policy entries show the mean and sample SD across five training seeds, numbered 338 to 342. Each policy uses 20 paired episode seeds per condition. Regular biased and extreme biased means cover nine and seven orderings, respectively. All policies and constants are trained or tuned on regular orderings, then evaluated unchanged on both suites.}
+\caption{Regular constants and Regular policy final MNIST accuracy in percent. Regular policy entries show the mean and sample SD across five training seeds, numbered 338 to 342. Each policy uses 20 paired episode seeds per condition. Regular biased and extreme biased means cover nine and seven orderings, respectively. Both methods are evaluated unchanged on both suites.}
 \label{tab:main}
+\setlength{\tabcolsep}{5pt}
 \begin{tabular}{lrrrrrr}
 \toprule
 &\multicolumn{2}{c}{Regular shuffled}&\multicolumn{2}{c}{Regular biased}&\multicolumn{2}{c}{Extreme biased}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-Optimizer&Fixed&Policy&Fixed&Policy&Fixed&Policy\\
+Optimizer&\shortstack{Regular\\constants}&\shortstack{Regular\\policy}&\shortstack{Regular\\constants}&\shortstack{Regular\\policy}&\shortstack{Regular\\constants}&\shortstack{Regular\\policy}\\
 \midrule
 SGD&92.27&$92.48\pm0.42$&88.36&$89.61\pm0.51$&47.55&$51.66\pm1.23$\\
 Adam&92.63&$92.72\pm0.23$&91.50&$90.31\pm0.66$&63.36&$46.05\pm10.02$\\
@@ -304,11 +314,11 @@ RMSprop&93.19&$93.56\pm0.12$&92.37&$92.57\pm0.07$&67.00&$67.56\pm0.92$\\
 \par\smallskip\footnotesize Adam and AdamW constants use identical settings and zero weight decay, so their update rules and constant accuracies coincide. Policy rows can differ because policies control weight decay.
 \end{table}
 
-Table~\ref{tab:main} shows that optimizer families respond differently. Every SGD policy-training seed beats constants on both biased suites. RMSprop has a smaller regular-suite gain. Adam and AdamW never beat constants on either aggregate biased suite. Their extreme-suite means fall below constants, with more training-seed variation than in the regular suite.
+Every SGD Regular policy seed beats Regular constants on both biased suites (Table~\ref{tab:main}). RMSprop has a smaller regular-suite gain. For Adam and AdamW, no Regular policy seed beats Regular constants on either biased suite. Variation across their policy seeds is higher on extreme orderings.
 
 \begin{table}[!htbp]
 \centering\footnotesize
-\caption{We subtract constant-setting accuracy from policy accuracy on biased orderings, in percentage points, using five policy seeds and the official test set. Brackets show paired hierarchical-bootstrap 95\% CIs, not SDs. The last column uses the disjoint clean test split.}
+\caption{Regular policy minus Regular constants on biased orderings, in percentage points, using five policy seeds and the official test set. Brackets show paired hierarchical-bootstrap 95\% CIs, not SDs. The last column uses the disjoint clean test split.}
 \label{tab:ci}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrr}
@@ -323,32 +333,32 @@ RMSprop&$0.20\ [0.10,0.31]$&$0.56\ [-0.32,1.24]$&$0.27\ [0.16,0.39]$\\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:ci} supports the direction of SGD's biased gains and Adam and AdamW's losses. RMSprop's extreme-suite CI includes zero. Evaluating every saved policy and baseline on the clean split changes no sign, count of policies with higher means on the main aggregates, or CI's relation to zero. The differences change by at most 0.33\pp. Wider tuning grids select the original constants.
+Table~\ref{tab:ci} supports the direction of SGD's biased gains and Adam and AdamW's losses. RMSprop's extreme-suite CI includes zero. Evaluating every saved policy and baseline on the clean split changes no sign, count of policies with higher means on the main aggregates, or CI's relation to zero. The differences change by at most 0.33\pp. Wider tuning grids select Regular constants.
 
 \subsection{Schedule and severity comparisons}
-With the same ordering but another episode, the original SGD policy minus scrambled-feedback accuracy is $+0.04\pp$. On regular biased orderings, tuned cosine beats the Adam and AdamW policies by about 2.9\pp\ and constants by 1.7\pp. On the extreme suite, the SGD policy beats replayed mean settings and the tuned cosine schedule by $+3.6$ and $+4.0\pp$, respectively, with all five seeds winning.
+Table~\ref{tab:causal} shows the Regular policy results against Same-order scramble and Cross-order scramble. On regular biased orderings, Regular cosine beats the Adam and AdamW Regular policies by about 2.9\pp\ and Regular constants by 1.7\pp. On the extreme suite, the SGD Regular policy beats Mean replay by $3.6\pp$ and Regular cosine by $4.0\pp$, with all five seeds winning.
 
-For SGD, the policy initialized at tuned constants minus cosine tuned on regular orderings increases from $-2.8\pp$ in the mildest severity quintile to $+22.6\pp$ in the most severe. The slope is $+34\pp$ per nat, and the correlation is $r=0.68$. Cosine leads the Adam, AdamW, and RMSprop policies by 3 to 5\pp\ in the four mildest quintiles.
+For SGD, the Extreme warm policy minus Regular cosine increases from $-2.8\pp$ in the mildest severity quintile to $+22.6\pp$ in the most severe. The slope is $+34\pp$ per nat, and the correlation is $r=0.68$. Regular cosine beats the Extreme warm policy for Adam, AdamW, and RMSprop by 3 to 5\pp\ in the four mildest quintiles.
 
-In the most severe quintile, the policy-minus-cosine CIs include zero for Adam and RMSprop. The quintile comparison measures an association rather than a causal effect. An exploratory analysis places cosine's advantage in orderings that end without shuffled recovery. Its near-zero final LR may limit late biased updates, but this analysis does not isolate that effect.
+In the most severe quintile, the Extreme warm policy CIs against Regular cosine include zero for Adam and RMSprop. The quintile comparison measures an association rather than a causal effect. An exploratory analysis places the advantage of Regular cosine in orderings that end without shuffled recovery. Its near-zero final LR may limit late biased updates, but this analysis does not isolate that effect.
 
 \subsection{Extreme-training comparisons}
-On the seven hand-designed orderings, policies trained from default settings beat constants tuned on extreme orderings by $+6.17$ $[4.48,7.76]$, $+3.31$ $[1.15,5.72]$, $+3.22$ $[0.46,6.12]$, and $+2.75$ $[1.80,3.90]\pp$ for SGD, Adam, AdamW, and RMSprop, respectively. Policies initialized at tuned constants have mean gains over constants of $+8.50$, $+8.56$, $+8.99$, and $+1.42\pp$, with all five seeds winning in each family. When we also resample orderings, the intervals include zero for SGD and RMSprop versus constants. Policies initialized at tuned constants beat cosine tuned on extreme orderings by $+7.54$, $+1.77$, $+2.21$, and $+1.37\pp$ under a bootstrap over policy and episode seeds. When orderings are also resampled, none of these four intervals excludes zero. Cosine tuned on extreme orderings beats random schedules initialized at defaults by 7 to 21\pp.
+On the seven hand-designed orderings, the Extreme policy beats Extreme constants by $+6.17$ $[4.48,7.76]$, $+3.31$ $[1.15,5.72]$, $+3.22$ $[0.46,6.12]$, and $+2.75$ $[1.80,3.90]\pp$ for SGD, Adam, AdamW, and RMSprop, respectively. The Extreme warm policy has mean gains over Extreme constants of $+8.50$, $+8.56$, $+8.99$, and $+1.42\pp$, with all five seeds winning in each family. When we also resample orderings, the intervals include zero for SGD and RMSprop against Extreme constants. The Extreme warm policy beats Extreme cosine by $+7.54$, $+1.77$, $+2.21$, and $+1.37\pp$ under a bootstrap over policy and episode seeds. When orderings are also resampled, none of these four intervals excludes zero. Extreme cosine beats Random schedule by 7 to 21\pp.
 
-On generated orderings, policies initialized at tuned constants beat constants tuned on extreme orderings by $+6.17$ $[4.69,7.72]$, $+5.65$ $[4.52,6.84]$, $+5.66$ $[4.56,6.88]$, and $+2.69$ $[0.94,4.50]\pp$. Their ordering-level mean differences are positive on 88 to 99\% of orderings. The policies initialized at tuned constants beat random schedules initialized at tuned constants by 7.8 to 10.3\pp. Policies initialized at tuned constants beat policies trained from default settings by 2.1 to 3.4\pp\ for SGD, Adam, and AdamW. Against cosine tuned on extreme orderings, policies initialized at tuned constants differ by $-0.37$ $[-1.28,0.49]$, $-1.14$ $[-2.09,-0.19]$, $-1.17$ $[-2.13,-0.28]$, and $-1.93$ $[-4.10,0.04]\pp$. For Adam, AdamW, and RMSprop, tuning constants and cosine on extreme rather than regular orderings lowers mean accuracy by about 2 to 3\pp\ on this suite.
+Table~\ref{tab:extreme} gives Extreme warm policy differences against Extreme constants and Extreme cosine on generated orderings. The policy beats Extreme constants on 88 to 99\% of orderings. It beats Warm random schedule by 7.8 to 10.3\pp\ and beats the Extreme policy by 2.1 to 3.4\pp\ for SGD, Adam, and AdamW. For Adam, AdamW, and RMSprop, Extreme constants and Extreme cosine have means about 2 to 3\pp\ below Regular constants and Regular cosine, respectively.
 
 \subsection{Initialization at tuned constants and ablations}
-On regular biased orderings, policies initialized at tuned constants beat constants by $+2.51$ $[2.03,3.02]$, $+1.18$ $[0.94,1.44]$, $+1.15$ $[0.90,1.43]$, and $+0.26$ $[0.18,0.34]\pp$ for SGD, Adam, AdamW, and RMSprop, respectively. Every seed wins in each family. The original policies start with memory settings that differ from the tuned constants. The initialization result shows that the action space does not require underperformance by Adam, AdamW, and RMSprop.
+On regular biased orderings, the Regular warm policy beats Regular constants by $+2.51$ $[2.03,3.02]$, $+1.18$ $[0.94,1.44]$, $+1.15$ $[0.90,1.43]$, and $+0.26$ $[0.18,0.34]\pp$ for SGD, Adam, AdamW, and RMSprop, respectively. Every seed wins in each family. The Regular policy starts with memory settings that differ from Regular constants. The initialization result shows that the action space does not require underperformance by Adam, AdamW, and RMSprop.
 
 We hold unlearned settings at the policy's starting values in the ablations. With two seeds on regular all-order accuracy, SGD LR-only control has similar mean accuracy to full control at $89.52$ versus $89.44\%$. The difference is $+0.08\pp$ $[-0.32,0.41]$, so we detect no difference rather than establish equivalence. Learning LR and WD while holding memory constant changes accuracy by $-0.61\pp$ $[-0.95,-0.28]$ relative to full control. For Adam, LR-only and constant-memory policies lose to full control by $1.06$ and $0.88\pp$, respectively, and both CIs exclude zero. Without the three gradient signals, SGD's mean accuracy is 89.50\% and Adam's is 89.70\%, versus 90.87\% for full Adam control. These policies still observe loss statistics, so this ablation does not remove all feedback.
 
 \subsection{Transfer to held-out types and datasets}\label{app:transfer}
-We omit one extreme ordering type at a time during training and use two policy seeds per fold. Policies trained from default settings have mean gains over fold-retuned constants of $+0.39$, $+7.06$, $+6.76$, and $+1.64\pp$ in the all-type means. The CIs exclude zero except for SGD, whose CI is $[-2.67,3.57]$. Policies initialized at tuned constants start at each fold's retuned settings and gain $+1.99$, $+9.33$, $+7.66$, and $+1.14\pp$. Both seeds win in every family. No policy trained from default settings beats the best comparator on shuffled, late-single, or staircase holdouts.
+We omit one extreme ordering type at a time during training and use two policy seeds per fold. The Extreme policy has mean gains over Extreme constants tuned within each fold of $+0.39$, $+7.06$, $+6.76$, and $+1.64\pp$ in the all-type means. The CIs exclude zero except for SGD, whose CI is $[-2.67,3.57]$. The Extreme warm policy starts at each fold's tuned settings and gains $+1.99$, $+9.33$, $+7.66$, and $+1.14\pp$. Both seeds win in every family. No Extreme policy seed beats the best comparator on shuffled, late-single, or staircase holdouts.
 
-On Fashion-MNIST, two policy seeds give regular all-order policy-minus-constant differences of $+1.65$, $+0.39$, $-0.26$, and $+0.21\pp$. For CIFAR-10~\cite{krizhevsky2009}, we widen the MLP to 3072 inputs and keep the protocol unchanged. Every policy loses to constants on both seeds and all ten orderings. Biased differences are $-3.07$ $[-3.87,-2.21]$, $-5.56$ $[-6.45,-4.71]$, $-4.71$ $[-5.48,-3.96]$, and $-0.98$ $[-1.54,-0.42]\pp$. Absolute accuracy is 20 to 30\%. Adam and AdamW policies use the $10^{-4}$ LR floor in about 73\% of decisions. We do not isolate whether the action ranges explain the transfer loss.
+On Fashion-MNIST, two policy seeds give all-order Regular policy minus Regular constants differences of $+1.65$, $+0.39$, $-0.26$, and $+0.21\pp$. For CIFAR-10~\cite{krizhevsky2009}, we widen the MLP to 3072 inputs and keep the protocol unchanged. The Regular policy loses to Regular constants on both seeds and all ten orderings. Biased differences are $-3.07$ $[-3.87,-2.21]$, $-5.56$ $[-6.45,-4.71]$, $-4.71$ $[-5.48,-3.96]$, and $-0.98$ $[-1.54,-0.42]\pp$. Absolute accuracy is 20 to 30\%. Adam and AdamW policies use the $10^{-4}$ LR floor in about 73\% of decisions. We do not isolate whether the action ranges explain the transfer loss.
 
 \paragraph{SGD implementation comparison.}
-The saved SGD constant rows use PyTorch's SGD. Replaying the same settings in our own batched implementation, which runs several episodes in parallel, lowers accuracy by 0.42\pp\ on regular orderings and 2.38\pp\ on extreme orderings.
+The saved Regular constants rows use PyTorch's SGD~\cite{paszke2019}. Replaying the same settings in our own batched implementation, which runs several episodes in parallel, lowers accuracy by 0.42\pp\ on regular orderings and 2.38\pp\ on extreme orderings.
 
 \input{new_experiments.tex}
 \end{document}

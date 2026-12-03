@@ -27,10 +27,10 @@ or intervals; detailed secondary comparisons remain in the appendix.
 
 The method diagram is Figure 1 (`fig:method`). It contains no empirical
 results; its action cadence and optimizer families come from the method
-description. Figure 2 (`fig:severity`) pairs the numerically unchanged severity
-plot with the ordering-dose sweep, restricted to SGD and Adam for readability.
-The all-family version is retained in appendix `fig:dose_full`, using
-`figures/dose_full.tex` and the same unchanged CSVs as `figures/dose.tex`.
+description. Figure 2 (`fig:severity`) shows the Extreme warm policy minus
+Extreme cosine. Both sweep plots use the same saved data; the body plot
+offsets series horizontally for legibility. The appendix plot is
+`fig:dose_full` in `figures/dose_full.tex`.
 After the rubric revision described below, the body holds Figures 1 to 3 and
 Tables 1 to 3: a glossary of policies and comparators (`tab:glossary`, no results),
 `tab:causal`, and `tab:extreme`. Figure 3 is the momentum plot (`fig:momentum`). The
@@ -49,11 +49,11 @@ differences are coupled versus decoupled weight decay, which vanish at zero.
 The saved regular and extreme `summary.csv` fixed-accuracy columns agree
 for Adam and AdamW. This does not imply identical learned-policy rows.
 
-Every left-panel Figure 2 datum is copied at full precision from committed
-`results/extreme_generated/severity_bins.csv`, rows with `family=SGD` and
-`comparison=warm_extreme-cosine_regular`, bins 1–5. Columns `mean_difference`,
-`ci_low`, and `ci_high` supply the points and 95% CI endpoints; error-bar
-lengths are endpoint minus mean. The bin IDs come from `bin`.
+The left panel originally showed the Extreme warm policy minus Regular
+cosine. The data below are from `results/extreme_generated/severity_bins.csv`,
+rows with `family=SGD` and `comparison=warm_extreme-cosine_regular`,
+bins 1–5. The appendix retains this comparison, but Figure 2 no longer
+plots it.
 
 | Bin | Mean (pp) | CI low | CI high |
 |---|---:|---:|---:|
@@ -85,11 +85,12 @@ seed wins in every cell.
 | Tuned cosine schedule, seed wins | 5/5, 0/5, 0/5, 0/5 | same file, `cosine schedule`, `biased` |
 | Scrambled feedback, seed wins | 5/5, 2/5, 2/5, 5/5 | `results/paired_bootstrap_extended/bootstrap.csv`, `real_vs_scrambled_cross`, `regular`, `official`, `biased_mean` |
 | Scrambled feedback, RMSprop CI upper bound | 0.16 (was printed as 0.17) | same row: `ci_high_pp` = 0.1645 |
+| Same-order scramble, all four families | means, CI endpoints, and wins in Table 2 | `results/paired_bootstrap_extended/bootstrap.csv`, `real_vs_scrambled_same_order`, `regular`, `official`, `biased_mean` |
 
-**Figure 2, left panel (`figures/severity.tex`).** A second series was added:
-warm extreme-trained SGD minus the extreme-retuned cosine schedule, from
-`results/extreme_generated/severity_bins.csv`, `family=SGD`,
-`comparison=warm_extreme-cosine_extreme`, bins 1 to 5.
+**Figure 2, left panel (`figures/severity.tex`).** The plot retains only
+the SGD Extreme warm policy minus Extreme cosine. The report exporter copies
+bins 1–5 from `results/extreme_generated/severity_bins.csv` with `family=SGD`
+and `comparison=warm_extreme-cosine_extreme` to `figures/severity_sgd.csv`.
 
 | Bin | Mean (pp) | CI low | CI high |
 |---|---:|---:|---:|

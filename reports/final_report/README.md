@@ -27,6 +27,7 @@ The PDF is intentionally tracked; auxiliary build files are not deliverables.
 
 `figures/method.tex` is the editable TikZ method loop in Figure 1. It contains
 no empirical results. Figure 2 pairs `figures/severity.tex` with `figures/dose.tex`.
+Both panels compare the Extreme warm policy with Extreme cosine.
 Figure 3 is `figures/momentum_block.pdf`. The appendix quadratic figure uses
 `figures/quadratic.tex`. `recurrent_summary.tex` and `switch_summary.tex` hold
 only a tabular; their captions are in `new_experiments.tex`, which inputs them. Exact sources and every new plotted value
@@ -35,10 +36,10 @@ tables from saved records with `python3 reports/final_report/prepare_new_results
 from the repository root. This does not run experiments. `figures/gains.tex` is the earlier grouped bar chart
 source, retained but not used in the current paper.
 `figures/momentum_block.pdf` is produced by `scripts/plot_momentum.py` from the
-saved SGD traces and copied from `results/figures/`. The 2026-12-01 version
-relabels the legend ("Shuffled ordering", "Class block") and widens the right
-margin; its plotted quantiles equal `results/figures/momentum_summary.csv`
-exactly. Its bands are interquartile ranges, not CIs.
+saved SGD traces and copied from `results/figures/`. It uses a tighter
+momentum range and larger labels. The plotted quantiles equal
+`results/figures/momentum_summary.csv` exactly. The bands are interquartile
+ranges, not CIs.
 
 ## Numerical provenance
 
