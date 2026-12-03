@@ -22,7 +22,7 @@ We model online control of optimizer settings under class-biased minibatch order
 \section{Introduction}
 Standard training shuffles the data so that each minibatch gradient is an unbiased estimate of the full-data gradient. Shuffling is not always possible, since data can arrive as a stream or be stored by class or source, and the order in which SGD visits data affects its convergence~\cite{mishchenko2020}. An \emph{ordering} is the sequence of minibatches in a training run. In a class-biased ordering, long blocks of minibatches come mostly from one or a few classes. Gradients inside a block are biased, and \emph{optimizer memory}, the momentum and moving-average buffers that accumulate past gradients, still reflects the previous block after the classes change. Constant hyperparameters and predetermined schedules cannot react to a block they do not see.
 
-We ask whether a controller that watches training can do better. Every five updates, the controller sees summaries of the loss and gradient and chooses the learning rate (LR), the optimizer's memory coefficients (momentum or Adam's $\beta$ values), and weight decay (WD). The classifier parameters, optimizer buffers, and remaining ordering are not observed, so we model the task as a partially observable Markov decision process (POMDP). The objective is high test accuracy at the end of a 200-update training episode.
+We test a toy idea: can a controller that watches training improve accuracy? This is a proof of concept, not a practical training method. Every five updates, the controller sees loss and gradient summaries and chooses the learning rate (LR), memory coefficients (momentum or Adam's $\beta$ values), and weight decay (WD). The policy does not see classifier parameters, optimizer buffers, or the remaining ordering, so we model the task as a partially observable Markov decision process (POMDP). The goal is high test accuracy after 200 updates.
 
 We train a small REINFORCE policy for SGD, Adam~\cite{kingma2015}, AdamW~\cite{loshchilov2019}, and RMSprop~\cite{tieleman2012} (Figure~\ref{fig:method}). Table~\ref{tab:glossary} defines the method names.
 
@@ -207,14 +207,20 @@ The scramble controls do not explain the SGD Regular policy's gain. In two-seed 
 \paragraph{Untested hypotheses.}
 On milder orderings, Regular cosine and Extreme cosine may work well because a falling LR limits the effect of late biased batches. Adam and AdamW already scale updates using past gradients, which may leave less room for a policy to help.
 
-\paragraph{Assumptions and scope.}
-Probe loss may not predict test accuracy if the probe is unrepresentative. We test one small MLP, short episodes, and one generated-ordering distribution. Development return was still rising late in training (Appendix~\ref{app:setup}). For SGD, Regular constants use the largest LR the policy can select; higher rates remain untested. The SGD implementation favors Regular constants (Appendix~\ref{app:secondary}).
+\paragraph{Why we would not use this in practice.}
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item Each optimizer needs its own policy: 4,000 episodes plus development evaluation.
+\item Each decision adds a pass over a held-out probe and gradient-alignment calculations.
+\item Extreme cosine scores higher on generated orderings and needs no probe (Table~\ref{tab:extreme}).
+\item We test one small MLP. On CIFAR-10, the Regular policy loses to Regular constants.
+\end{itemize}
 
 \paragraph{Future work.}
 Next tests include removing feedback from the Extreme warm policy, replacing only the post-switch alignment observation, and letting a policy adjust Extreme cosine.
 
 \section{Conclusion}
-This is a proof of concept. The Extreme warm policy beats Extreme constants but not Extreme cosine on generated MNIST orderings, and the Regular policy loses to Regular constants on CIFAR-10. Comparisons must also count policy-training cost (Appendix~\ref{app:method}).
+This is a proof of concept. On generated MNIST orderings, the Extreme warm policy beats Extreme constants but not Extreme cosine.
 
 \clearpage
 \section*{Contributions}
