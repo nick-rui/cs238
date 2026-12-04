@@ -85,7 +85,7 @@ for family in FAMILIES:
 accuracies = read_csv(sdir / "accuracy_summary.csv")
 baselines = ("fixed_regular", "fixed_extreme", "cosine_regular", "cosine_extreme")
 text = ""
-for policy, title in [("warm_extreme", "Policies start at tuned constants"), ("policy_retrained", "Policies start at default settings")]:
+for policy, title in [("warm_extreme", "Extreme warm policy"), ("policy_retrained", "Extreme policy")]:
     rows = []
     for family in FAMILIES:
         rows.append([r"\multicolumn{6}{l}{" + family + "}", "", "", "", "", ""])
@@ -97,10 +97,10 @@ for policy, title in [("warm_extreme", "Policies start at tuned constants"), ("p
                 r = next(r for r in gains if r["policy"] == policy and r["family"] == family and int(r["quota"]) == quota and r["baseline"] == baseline)
                 row.append(ci(r, keys=("gain_pp", "ci_low", "ci_high")))
             rows.append(row)
-    text += table(title + " and train on extreme orderings. We report policy accuracy (percent) and policy-minus-baseline differences (percentage points) at every number of reserved slots. Brackets show pointwise 95\\% CIs. R and E denote regular and extreme development tuning.",
-                  "tab:dose_" + policy, ["$q$", "Accuracy", "R constant", "E constant", "R cosine", "E cosine"], rows)
+    text += table(title + " ordering-bias sweep. We report policy accuracy (percent) and policy-minus-comparator differences (percentage points) at every number of reserved slots. Brackets show pointwise 95\\% CIs. R and E denote Regular and Extreme comparators (Table~\\ref{tab:glossary}).",
+                  "tab:dose_" + policy, ["$q$", "Accuracy", "R constants", "E constants", "R cosine", "E cosine"], rows)
 contrasts = read_csv(sdir / "endpoint_contrasts.csv")
-text += table("Change in policy gain from shuffled to fully sorted ordering, in percentage points, with paired 95\\% CIs. W denotes initialization at tuned constants and C at defaults; both policies train on extreme orderings.",
+text += table("Change in policy gain from shuffled to fully sorted ordering, in percentage points, with paired 95\\% CIs. W denotes Extreme warm policy and C denotes Extreme policy.",
               "tab:dose_endpoints", ["Family", "Policy", "Comparator", "Change in gain"],
               [[r["family"], "W" if r["policy"] == "warm_extreme" else "C", r["baseline"].replace("_", " "), ci(r, keys=("gain_change_pp", "ci_low", "ci_high"))] for r in contrasts])
 noise = read_csv(sdir / "noise_summary.csv")
@@ -180,9 +180,9 @@ for suite in ("regular", "extreme"):
                          and d["comparison"] == "warm_gru-" + comparator)
                 row.append(recurrent_ci(d, stacked=True) + " " + d["wins"] + "/" + d["seeds"])
             rows.append(row)
-        text += table(suite.capitalize() + " " + family + " recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\\% CIs and counts of policies with higher means. FF is feedforward. Biased excludes mixed; all includes it.",
+        text += table(suite.capitalize() + " " + family + " recurrent comparison. Accuracy is percent, with SD across policy seeds. Constants use one setting (SD zero by convention). Gains are percentage points with paired 95\\% CIs and counts of policies with higher means. Warm denotes the feedforward warm policy (Regular or Extreme warm policy); GRU denotes the corresponding recurrent policy (Table~\\ref{tab:glossary}). Biased excludes mixed; all includes it.",
                       "tab:recurrent_" + suite + "_" + family,
-                      ["Scope", "Constant", "FF", "GRU", "GRU minus FF", "GRU minus constant"], rows)
+                      ["Scope", "Constants", "Warm", "GRU", "GRU minus Warm", "GRU minus constants"], rows)
 (HERE / "recurrent_tables.tex").write_text(text)
 
 audit = ["## New experiment plots and tables", "",
@@ -206,12 +206,12 @@ audit += ["", "Appendix tables are generated from every row of `noisy_quadratic/
           "all five `mean_at_lag` values for both conditions, `biased_switch_jump`,",
           "`paired_switch_jump`, and `paired_jump_on_positive_to_negative_memory_cosine`.",
           "Tables print the source's mean and interval endpoints, without refitting intervals.",
-          "The body switch table uses `paired_switch_jump.first_memory_pp` unchanged and",
+          "The appendix summary table `tab:switch_summary` uses `paired_switch_jump.first_memory_pp` unchanged and",
           "transforms each endpoint of `paired_switch_jump.log2_lr_ratio` with `100*(2**x-1)`.",
-          "The new body headline, about 90% gap closure, rounds `learned_mean_gap_closed=0.9005684649681942`.", ""]
+          "The body headline, 90% mean gap closure (57–104% across five seeds), rounds `learned_mean_gap_closed=0.9005684649681942`.", ""]
 audit += ["", "### Recurrent-policy comparison", "",
           "Source commit `adb38ae`, `results/recurrent_policy/comparisons.csv`.",
-          "Body table `tab:recurrent` selects `scope=biased`, `comparison=warm_gru-warm_ff`.",
+          "Appendix summary table `tab:recurrent` selects `scope=biased`, `comparison=warm_gru-warm_ff`.",
           "Every displayed mean and CI endpoint is 100 times the accuracy fraction below.",
           "Appendix `recurrent_tables.tex` covers every scope and comparison in that CSV,",
           "plus every mean and SD in `summary.csv`. Wins and seed counts are unchanged.",

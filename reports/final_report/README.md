@@ -56,7 +56,7 @@ and `results/policy_action_analysis/` (`624ff34`). Their READMEs give protocols,
 caveats, and reproduction commands. The new appendix tables cover both policy
 variants, all doses and comparator gains, gradient measurements, and switch lags.
 The recurrent comparison uses `results/recurrent_policy/` (`adb38ae`); the same
-exporter creates its compact body table and full appendix tables from saved CSVs.
+exporter creates its appendix summary table (`tab:recurrent`) and full appendix tables from saved CSVs.
 
 `table_number_sources.md` lists original numerical table cells and their exact lines in
 the preparatory digest `/home/ubuntu/final_report_digest.md`, with the source
@@ -132,7 +132,17 @@ and held-out comparisons use fresh, same-environment paired baselines.
 
 ## Verification record
 
-The 2026-12-01 revision was graded against the course rubric
+The 2026-12-03 Round 1 revision addressed the Quantitative, Qualitative, and
+Meta-Grader findings and was rebuilt with TeX Live 2022/dev/Debian (`latexmk`
+4.76, `biber` 2.17). The full PDF has 25 pages: the body (Abstract through
+Conclusion) ends on page 6, Contributions / AI Usage Statement / References
+occupy pages 7–8, and Appendices A–D occupy pages 9–25. The build has zero
+undefined references or citations (`[?]` count = 0) and zero overfull hboxes.
+`table_number_sources.md`, section "Round 1 revision (2026-12-03)", records the
+exact committed sources for every number added, moved into the body, or
+corrected.
+
+The earlier 2026-12-01 revision was graded against the course rubric
 (<https://aa228.stanford.edu/final-project/>) and rebuilt with MiKTeX
 (latexmk, biber). The body ends on page 6, and the build has no undefined
 references or citations and no overfull hboxes. `table_number_sources.md`,

@@ -1,11 +1,11 @@
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrrrr}
-\caption{Policies start at tuned constants and train on extreme orderings. We report policy accuracy (percent) and policy-minus-baseline differences (percentage points) at every number of reserved slots. Brackets show pointwise 95\% CIs. R and E denote regular and extreme development tuning.}\label{tab:dose_warm_extreme}\\
+\caption{Extreme warm policy ordering-bias sweep. We report policy accuracy (percent) and policy-minus-comparator differences (percentage points) at every number of reserved slots. Brackets show pointwise 95\% CIs. R and E denote Regular and Extreme comparators (Table~\ref{tab:glossary}).}\label{tab:dose_warm_extreme}\\
 \toprule
-$q$ & Accuracy & R constant & E constant & R cosine & E cosine\\
+$q$ & Accuracy & R constants & E constants & R cosine & E cosine\\
 \midrule\endfirsthead
 \toprule
-$q$ & Accuracy & R constant & E constant & R cosine & E cosine\\
+$q$ & Accuracy & R constants & E constants & R cosine & E cosine\\
 \midrule\endhead
 \bottomrule\endfoot
 \multicolumn{6}{l}{SGD}\\
@@ -47,12 +47,12 @@ $q$ & Accuracy & R constant & E constant & R cosine & E cosine\\
 \end{longtable}\endgroup
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrrrr}
-\caption{Policies start at default settings and train on extreme orderings. We report policy accuracy (percent) and policy-minus-baseline differences (percentage points) at every number of reserved slots. Brackets show pointwise 95\% CIs. R and E denote regular and extreme development tuning.}\label{tab:dose_policy_retrained}\\
+\caption{Extreme policy ordering-bias sweep. We report policy accuracy (percent) and policy-minus-comparator differences (percentage points) at every number of reserved slots. Brackets show pointwise 95\% CIs. R and E denote Regular and Extreme comparators (Table~\ref{tab:glossary}).}\label{tab:dose_policy_retrained}\\
 \toprule
-$q$ & Accuracy & R constant & E constant & R cosine & E cosine\\
+$q$ & Accuracy & R constants & E constants & R cosine & E cosine\\
 \midrule\endfirsthead
 \toprule
-$q$ & Accuracy & R constant & E constant & R cosine & E cosine\\
+$q$ & Accuracy & R constants & E constants & R cosine & E cosine\\
 \midrule\endhead
 \bottomrule\endfoot
 \multicolumn{6}{l}{SGD}\\
@@ -94,7 +94,7 @@ $q$ & Accuracy & R constant & E constant & R cosine & E cosine\\
 \end{longtable}\endgroup
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrr}
-\caption{Change in policy gain from shuffled to fully sorted ordering, in percentage points, with paired 95\% CIs. W denotes initialization at tuned constants and C at defaults; both policies train on extreme orderings.}\label{tab:dose_endpoints}\\
+\caption{Change in policy gain from shuffled to fully sorted ordering, in percentage points, with paired 95\% CIs. W denotes Extreme warm policy and C denotes Extreme policy.}\label{tab:dose_endpoints}\\
 \toprule
 Family & Policy & Comparator & Change in gain\\
 \midrule\endfirsthead

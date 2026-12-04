@@ -21,16 +21,17 @@ loop/.style={-{Stealth[length=2mm]},draw=blue!55!black,line width=0.9pt}
 \node[font=\sffamily\footnotesize,align=center] at (4.85,0.02) {SGD / Adam\\AdamW / RMSprop};
 \draw[flow] (2.6,0.5) -- (3.25,0.5);
 
-\draw[box,fill=gray!3] (6.95,-0.35) rectangle (10.1,1.35);
-\node[font=\sffamily\footnotesize,anchor=west] at (7.65,1.02) {loss};
-\node[font=\sffamily\footnotesize,anchor=west] at (7.65,0.57) {gradient norm};
-\node[font=\sffamily\footnotesize,anchor=west,align=left] at (7.65,0.02) {gradient and\\memory cosine};
-\draw[black!50,line width=0.6pt] (7.12,1.14) -- (7.23,0.98) -- (7.34,1.04) -- (7.48,0.89);
-\draw[black!50,line width=0.6pt] (7.12,0.49) -- (7.24,0.68) -- (7.35,0.56) -- (7.48,0.63);
-\draw[black!50,line width=0.6pt,-{Stealth[length=1mm]}] (7.15,-0.1) -- (7.45,0.16);
-\draw[black!50,line width=0.6pt,-{Stealth[length=1mm]}] (7.15,-0.1) -- (7.47,-0.04);
+\draw[box,fill=gray!3] (6.95,-0.35) rectangle (10.15,1.35);
+\node[font=\sffamily\footnotesize,anchor=west] at (7.62,1.10) {loss};
+\node[font=\sffamily\footnotesize,anchor=west] at (7.62,0.74) {gradient norm};
+\node[font=\sffamily\footnotesize,anchor=west,align=left] at (7.62,0.30) {gradient and\\[-1.5pt]memory cosine};
+\node[font=\sffamily\footnotesize,anchor=west] at (7.10,-0.15) {time, current settings};
+\draw[black!50,line width=0.6pt] (7.12,1.20) -- (7.23,1.06) -- (7.34,1.11) -- (7.48,0.98);
+\draw[black!50,line width=0.6pt] (7.12,0.66) -- (7.24,0.83) -- (7.35,0.72) -- (7.48,0.79);
+\draw[black!50,line width=0.6pt,-{Stealth[length=1mm]}] (7.15,0.18) -- (7.45,0.42);
+\draw[black!50,line width=0.6pt,-{Stealth[length=1mm]}] (7.15,0.18) -- (7.47,0.24);
 \draw[flow] (6.45,0.5) -- (6.95,0.5);
-\node[text=black!55,font=\sffamily\footnotesize] at (8.525,1.64) {observations};
+\node[text=black!55,font=\sffamily\footnotesize] at (8.55,1.64) {observations};
 
 \draw[box,draw=blue!40!black,fill=blue!7] (10.8,-0.35) rectangle (13.6,1.35);
 \node[text=blue!55!black] at (12.2,1.64) {policy};
@@ -44,7 +45,7 @@ loop/.style={-{Stealth[length=2mm]},draw=blue!55!black,line width=0.9pt}
 \foreach \x/\y in {11.6/0.16,11.6/0.6,12.2/0.05,12.2/0.38,12.2/0.71,12.8/0.16,12.8/0.6}
   \filldraw[fill=white,draw=blue!50!black,line width=0.5pt] (\x,\y) circle (0.065);
 \node[text=blue!55!black,font=\sffamily\scriptsize] at (12.2,-0.21) {REINFORCE training};
-\draw[flow] (10.1,0.5) -- (10.8,0.5);
+\draw[flow] (10.15,0.5) -- (10.8,0.5);
 \draw[loop] (12.2,-0.35) -- (12.2,-1.23) -- (4.85,-1.23) -- (4.85,-0.35);
 \node[fill=white,text=blue!55!black,inner sep=3pt] at (8.25,-1.23)
   {$\eta,\ \mu/\beta/\alpha,\ \lambda$\quad every 5 steps};

@@ -13,8 +13,8 @@ Each displayed difference and interval endpoint is the corresponding
 unit conversion. Values are percentage points. These saved paired bootstrap
 intervals resample policy seeds, episode seeds, and generated orderings.
 The upper accuracy panel remains numerically unchanged. The main Results
-and Discussion now give directions and scope instead of repeating gains
-or intervals; detailed secondary comparisons remain in the appendix.
+and Discussion include concise quantitative anchors alongside the appendix
+tables.
 
 | Optimizer | Policy minus constants | Policy minus cosine |
 |---|---|---|
@@ -38,7 +38,7 @@ quadratic plot (`fig:quadratic`) and the two summary tables (`tab:recurrent`,
 `tab:switch_summary`) are in the appendix beside their detailed tables.
 Table labels, rather than historical roman table numbers below, identify the
 tables: `tab:causal` and `tab:extreme` remain in the body;
-`tab:main` and `tab:ci` are in Additional results.
+`tab:main` and `tab:ci` are in Appendix C (Secondary results).
 
 The note under `tab:main` explains identical Adam/AdamW constant columns.
 `results/optimizer_families/Adam_baseline.json` and `AdamW_baseline.json`
@@ -63,11 +63,28 @@ plots it.
 | 4 | 10.502670066058636 | 6.690205437727273 | 14.680347589179867 |
 | 5 | 22.608420135080813 | 17.982656183727087 | 27.493967839162796 |
 
-The abstract retains 2.7 to 6.2 pp from the previous abstract. The severity
-headline remains in the appendix. The introduction refers to figures and
-tables rather than repeating numerical results. The left panel's five policy seeds and
+The abstract reports quantitative headlines for regular SGD (+1.25 pp vs constants, +0.68 pp vs cosine, -1.06 pp under cross-order scramble), generated orderings (+2.7 to +6.2 pp vs extreme constants, -0.4 to -1.9 pp vs extreme cosine, -2.6 pp vs RMSprop warmup-cosine), and CIFAR-10 (-1.0 to -5.6 pp). The left panel's five policy seeds and
 five episode seeds per ordering are the existing generated-suite protocol.
 The relocated tables and all other numerical results retain their sources below.
+
+## Round 1 revision (2026-12-03)
+
+No experiment was rerun and no saved result changed. Every number added to the
+body or appendix, or corrected against committed CSV/JSON records, is traced below:
+
+| Statement / Cell | Value | Committed source |
+|---|---|---|
+| RMSprop dev-selected extreme schedule | `warmup_cosine` (dev score `-0.0878` vs cosine `-0.0325`) | `results/extreme_baselines/selected/RMSprop.json` |
+| RMSprop `warmup_cosine` generated accuracy | `88.15%` (`88.1508%`) | `results/extreme_generated/summary.csv` (`RMSprop,all,warmup_cosine_extreme`) |
+| RMSprop Extreme warm policy minus `warmup_cosine` | `-2.63 [-4.71, -0.72] pp` (0/5 seeds) | `results/extreme_generated/comparisons.csv` (`RMSprop,all,warm_extreme-warmup_cosine_extreme`) |
+| Open-loop Extreme cosine minus Extreme constants on generated orderings | `+6.54, +6.79, +6.83, +4.62 pp` (SGD, Adam, AdamW, RMSprop) | `results/extreme_generated/comparisons.csv` (`cosine_extreme-fixed_extreme`) |
+| Exploratory generated-suite win rate vs Extreme cosine | `56–60%` across 200 orderings | `results/extreme_generated/structure_breakdown.csv` |
+| Exploratory recovery breakdown vs Extreme cosine | `+1.7 to +5.4 pp` (1–20 recovery batches) vs `-6.9 to -14.3 pp` (34 no-recovery orderings) | `results/extreme_generated/structure_breakdown.csv` |
+| `tab:ci` Regular clean-test 95% CIs (Adam, AdamW) | `Adam: -1.27 [-1.90, -0.68]`; `AdamW: -1.23 [-1.93, -0.51]` | `results/paired_bootstrap_extended/bootstrap.csv` (`policy_vs_fixed`, `regular`, `clean_test`, `biased_mean`) |
+| Appendix C.4 rounding corrections | SGD constant-memory minus full control `-0.60 pp` (`-0.6049`); Adam LR-only loss `1.05 pp` (`-1.0546`) | `results/paired_bootstrap_extended/bootstrap.csv` |
+| Table 3 caption Adam/AdamW WD detail | Extreme constants agree to `0.0004 pp` (AdamW WD `1e-4`); Extreme cosine Adam WD `1e-4` | `results/extreme_baselines/selected/Adam*.json`, `results/extreme_generated/summary.csv` |
+| Appendix D.1 noisy-quadratic matched Monte Carlo optimal loss | `0.01020962` vs seeds 338–339 (`0.01015860`, `0.01015210`) | `results/noisy_quadratic/summary.json` (`optimal_final_loss_mc`), `per_seed.csv` |
+| Section 6 SGD simulator vs PyTorch failure cutoff | `-2.38 pp` extreme (`21 vs 0` failures from `probe_loss >= 100` vs finite-loss check); `0.00 pp` on Extreme constants | `experiments/recovery_study/engine.py`, `results/extreme_baselines/` |
 
 ## Rubric revision (2026-12-01)
 
@@ -402,15 +419,15 @@ Switch tables use `policy_action_analysis/summary.json`: each family's counts,
 all five `mean_at_lag` values for both conditions, `biased_switch_jump`,
 `paired_switch_jump`, and `paired_jump_on_positive_to_negative_memory_cosine`.
 Tables print the source's mean and interval endpoints, without refitting intervals.
-The body switch table uses `paired_switch_jump.first_memory_pp` unchanged and
+The appendix summary table `tab:switch_summary` uses `paired_switch_jump.first_memory_pp` unchanged and
 transforms each endpoint of `paired_switch_jump.log2_lr_ratio` with `100*(2**x-1)`.
-The new body headline, about 90% gap closure, rounds `learned_mean_gap_closed=0.9005684649681942`.
+The body headline, 90% mean gap closure (57–104% across five seeds), rounds `learned_mean_gap_closed=0.9005684649681942`.
 
 
 ### Recurrent-policy comparison
 
 Source commit `adb38ae`, `results/recurrent_policy/comparisons.csv`.
-Body table `tab:recurrent` selects `scope=biased`, `comparison=warm_gru-warm_ff`.
+Appendix summary table `tab:recurrent` selects `scope=biased`, `comparison=warm_gru-warm_ff`.
 Every displayed mean and CI endpoint is 100 times the accuracy fraction below.
 Appendix `recurrent_tables.tex` covers every scope and comparison in that CSV,
 plus every mean and SD in `summary.csv`. Wins and seed counts are unchanged.

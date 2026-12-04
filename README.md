@@ -33,6 +33,10 @@ The six-page final report is [`reports/final_report/final_report.pdf`](reports/f
 | Clean held-out test (6,000 unused training-split images) | `experiments/clean_test/run.py` | [`results/clean_test/`](results/clean_test/README.md) |
 | Scrambled-feedback control | `experiments/scrambled_feedback/run.py` | [`results/scrambled_feedback/`](results/scrambled_feedback/README.md) |
 | Bootstrap CIs for later experiments | `scripts/paired_bootstrap_extended.py` | [`results/paired_bootstrap_extended/`](results/paired_bootstrap_extended/README.md) |
+| Noisy quadratic (known optimum) | `experiments/noisy_quadratic/run.py` | [`results/noisy_quadratic/`](results/noisy_quadratic/README.md) |
+| Ordering-bias sweep ($q=0\dots 64$) | `experiments/ordering_bias_sweep/run.py` | [`results/ordering_bias_sweep/`](results/ordering_bias_sweep/README.md) |
+| Post-switch policy action analysis | `experiments/policy_action_analysis/run.py` | [`results/policy_action_analysis/`](results/policy_action_analysis/README.md) |
+| Recurrent (GRU) policy comparison | `experiments/recurrent_policy/run.py` | [`results/recurrent_policy/`](results/recurrent_policy/README.md) |
 
 ## Setup
 
@@ -305,7 +309,7 @@ use freshly paired evaluations, not the drifting saved reference numbers.
 
 - **Classifier:** 784 → 64 → ReLU → 10 multilayer perceptron, MNIST, 200 updates of batch size 64.
 - **Policy:** one 16-unit tanh hidden layer; Gaussian actions with standard deviation 0.5 during training, deterministic means at evaluation. SGD has 9 inputs and 3 outputs; the other families have 10 inputs and 4 outputs.
-- **Observations:** current settings, elapsed time, relative control loss, recent loss improvement, gradient norm, cosine alignment with optimizer memory, and cosine alignment with the previous gradient. No class IDs, block boundaries, or future minibatches are supplied. The inspected minibatch gradient is reused for the next update.
+- **Observations:** current settings, elapsed time, relative control loss, recent loss improvement, gradient norm, cosine alignment with optimizer memory, and cosine alignment with the previous gradient. No class IDs, block boundaries, or batches beyond the next one are supplied. The inspected minibatch gradient is reused for the next update.
 - **Actions:** SGD `(learning rate, momentum, weight decay)`; Adam/AdamW `(learning rate, beta1, beta2, weight decay)`; RMSprop `(learning rate, momentum, alpha, weight decay)`. Adam uses coupled L2 regularization; AdamW uses decoupled decay.
 - **Training:** REINFORCE with a leave-one-out return baseline within each stream regime; outer Adam at 0.003 and gradient clipping at 1. Each batch contains two episodes of each of four regimes: random, single-class burst, two-class burst, and two different-class bursts.
 - **Reward:** `log(previous control loss) - log(current control loss) - log(current control loss)/40`. No reward explicitly requests a particular action pattern.
@@ -335,7 +339,7 @@ Batch indices are zero-based. Shuffled segments use the remaining bag, which may
 
 ## Results and interpretation
 
-Mean final accuracy (%) on the seven stronger biased orderings, equally weighted, for the original two policy seeds. The final report's Table I gives the five-seed numbers, and later sections cover retuned baselines, warm starts and retraining:
+Mean final accuracy (%) on the seven stronger biased orderings, equally weighted, for the original two policy seeds. The final report's main body tables (Tables 2–3) and Appendix C (Table 4) give the five-seed numbers, and later sections cover retuned baselines, warm starts and retraining:
 
 | Optimizer | Tuned fixed | Policy-controlled |
 |---|---:|---:|
