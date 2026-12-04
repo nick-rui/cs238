@@ -10,9 +10,10 @@
 \addbibresource{references.bib}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
-\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
-\setlength{\floatsep}{8pt plus 2pt minus 2pt}
-\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
 \newcommand{\pp}{\ensuremath{\,\mathrm{pp}}}
 \title{Policy-Controlled Optimizers}
 \author{Nick Rui\\Stanford University \And Sandra Yang\\Stanford University \And Aidan Whitedeer\\Stanford University}
@@ -31,7 +32,7 @@ We train REINFORCE policies for SGD, Adam~\cite{kingma2015}, AdamW~\cite{loshchi
 
 \begin{figure}[t]
 \centering
-\resizebox{0.85\linewidth}{!}{\input{figures/method.tex}}
+\includegraphics[width=0.90\linewidth]{figures/method.pdf}
 \caption{The control loop. Every five classifier updates, $\pi_\phi$ observes loss, gradient norm, gradient and memory cosine similarities, elapsed time, and current settings, and sets LR $\eta$, memory ($\mu$, $\beta$, or $\alpha$), and WD $\lambda$. It does not observe parameters $\theta$, optimizer buffers, or the remaining ordering.}
 \label{fig:method}
 \end{figure}
@@ -163,14 +164,7 @@ On generated orderings, however, open-loop cosine schedules capture all of this 
 \subsection{Where feedback helps, and transfer}
 \begin{figure}[t]
 \centering
-\begin{minipage}[t]{0.36\linewidth}
-\centering
-\input{figures/severity.tex}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.61\linewidth}
-\centering
-\input{figures/dose.tex}
-\end{minipage}
+\includegraphics[width=0.335\linewidth]{figures/severity.pdf}\hspace{0.02\linewidth}\includegraphics[width=0.57\linewidth]{figures/dose.pdf}
 \caption{Extreme warm policy minus Extreme cosine accuracy. Left: SGD on generated orderings by severity (Q1 mildest, Q5 most severe). Right: ordering-bias sweep, points offset within each quota. Bars show 95\% bootstrap CIs over seeds and (left) orderings. At $q=64$, SGD reaches only 26.28\% despite its lead (Appendix~\ref{app:dose}).}
 \label{fig:severity}
 \end{figure}
@@ -182,8 +176,8 @@ Across transfer tests, two-seed Extreme warm policies beat fold-tuned Extreme co
 \subsection{Additional analyses}\label{sec:memory}
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.63\linewidth]{figures/momentum_block.pdf}
-\caption{SGD Regular policy momentum: single-digit block (gray) vs.\ shuffled (dashed); medians and middle 50\% over 20 episode seeds and policy seeds 338–339.}
+\includegraphics[width=0.62\linewidth]{figures/momentum_block.pdf}
+\caption{SGD Regular policy momentum: single-digit block (shaded) vs.\ shuffled (dashed); medians and middle 50\% over 20 episode seeds and policy seeds 338–339.}
 \label{fig:momentum}
 \end{figure}
 
@@ -197,7 +191,7 @@ Replacing the hidden layer with a 16-unit gated recurrent unit (GRU)~\cite{cho20
 Although SGD's Regular policy beats Mean replay and Cross-order scramble—showing adaptation to ordering-matched signals—our controls do not isolate \emph{how} it helps. It matches Same-order scramble, two-seed SGD ablations show no detectable drop under LR-only control or without gradient observations (whereas Adam drops under both; Appendix~\ref{app:sec_ablations}), and Figure~\ref{fig:momentum}'s momentum shifts are associative rather than proven causal. Likewise, Extreme warm policies lack a time-only or scramble control; because open-loop Extreme cosine already beats Extreme constants by $+4.62$ to $+6.83\pp$, extreme-suite gains over constants cannot be attributed to feedback. On no-recovery orderings, cosine decay's near-zero terminal LR likely limits late-block damage, while Adam and AdamW already rescale updates via moving averages.
 
 \paragraph{Limitations, assumptions, and practical scope.}
-Several experimental caveats bound our conclusions. Resampling hand-designed orderings makes Extreme warm CIs include zero against Extreme constants (SGD, RMSprop) and Extreme cosine (all four; Appendix~\ref{app:sec_extreme}); untrained defaults also beat Extreme constants on generated orderings for SGD ($77.59\%$ vs.\ $76.99\%$) and RMSprop ($83.83\%$ vs.\ $82.83\%$). Held-out ordering-type means lack CIs and a fold-tuned cosine comparator; GRU's added parameters confound memory with capacity; and CIFAR-10 results reflect untransferred MNIST action ranges rather than a dataset-tuned controller. Practically, training costs 4,000 episodes plus dev selection per optimizer, each decision adds a 512-example probe pass and alignment calculation, and Extreme cosine wins on generated orderings without a probe. We test one small MLP over 200 updates, REINFORCE may not have converged at 500 updates (checkpoints selected at 300–500), several baselines sit at grid edges (SGD LR $0.3$; Adam/AdamW Regular cosine LR $0.03$; adaptive Regular cosine $\beta_2/\alpha=0.9$; RMSprop Extreme constants LR $10^{-4}$, $\alpha=0.9999$; Appendix~\ref{app:setup}), adaptive schedule grids sample 160/288 points, and PyTorch SGD~\cite{paszke2019} versus our simulator makes SGD Regular gains conservative (Appendix~\ref{app:sec_sgd_impl}).
+Resampling hand-designed orderings makes Extreme warm CIs include zero against Extreme constants (SGD, RMSprop) and Extreme cosine (all four; Appendix~\ref{app:sec_extreme}); untrained defaults also beat Extreme constants on generated orderings for SGD ($77.59\%$ vs.\ $76.99\%$) and RMSprop ($83.83\%$ vs.\ $82.83\%$). Held-out ordering-type means lack CIs and a cosine comparator; GRU's added parameters confound memory with capacity; and CIFAR-10 reflects untransferred MNIST action ranges. Practically, training costs 4,000 episodes plus dev selection per optimizer, each decision adds a 512-example probe pass, and Extreme cosine wins on generated orderings without a probe. We test one small MLP over 200 updates, REINFORCE may not have converged at 500 updates (selected at 300–500), several baselines sit at grid edges (SGD LR $0.3$; Adam/AdamW Regular cosine LR $0.03$; adaptive Regular cosine $\beta_2/\alpha=0.9$; RMSprop Extreme constants LR $10^{-4}$, $\alpha=0.9999$; Appendix~\ref{app:setup}), adaptive schedule grids sample 160/288 points, and PyTorch SGD~\cite{paszke2019} vs.\ our simulator makes SGD Regular gains conservative (Appendix~\ref{app:sec_sgd_impl}).
 
 \paragraph{Future work.}
 The cheapest decisive next test is a time-only policy (observing only elapsed time and current settings) on the extreme suite, followed by single-observation post-switch replays and residual controllers learning adjustments around cosine decay.
