@@ -192,7 +192,7 @@ For Adam and AdamW, the Regular policy loses to Regular constants on extreme ord
 \label{fig:momentum}
 \end{figure}
 
-The SGD Regular policy uses lower momentum on a class-block ordering than on a matched shuffled ordering, then raises it briefly after the block ends (Figure~\ref{fig:momentum}). On extreme orderings, its momentum also rises more at the first decision after a switch, when gradient alignment turns negative. Adam, AdamW, and RMSprop change less (Appendix~\ref{app:switches}). These associations do not explain the accuracy gain.
+The SGD Regular policy lowers momentum in the class block relative to shuffled data and raises it briefly after the block (Figure~\ref{fig:momentum}). On extreme orderings, its momentum rises more at the first decision after a switch, when gradient alignment turns negative. Other optimizers change less. This does not explain the accuracy gain (Appendix~\ref{app:switches}).
 
 \paragraph{Recurrent state.}
 We test a gated recurrent unit (GRU)~\cite{cho2014} in place of the hidden layer. Against the Extreme warm policy, Extreme GRU improves accuracy for SGD and lowers it for RMSprop. Other pairwise CIs include zero (Appendix~\ref{app:recurrent}). A larger GRU does not isolate memory from capacity.
@@ -202,7 +202,7 @@ On a noisy quadratic, an LR-only policy closes most of the terminal-loss gap bet
 
 \section{Discussion and limitations}
 \paragraph{What the evidence does not show.}
-The scramble controls do not explain the SGD Regular policy's gain. In two-seed ablations, LR-only control does not differ detectably from full control, and removing gradient observations does not lower mean accuracy (Appendix~\ref{app:secondary}).
+The scramble controls do not explain SGD's gain. Two-seed ablations detect no difference with LR-only control and show no drop in mean accuracy without gradient observations (Appendix~\ref{app:secondary}).
 
 \paragraph{Untested hypotheses.}
 On milder orderings, Regular cosine and Extreme cosine may work well because a falling LR limits the effect of late biased batches. Adam and AdamW already scale updates using past gradients, which may leave less room for a policy to help.
@@ -212,6 +212,7 @@ On milder orderings, Regular cosine and Extreme cosine may work well because a f
 \setlength{\itemsep}{0pt}
 \item Each optimizer needs its own policy: 4,000 episodes plus development evaluation.
 \item Each decision adds a pass over a held-out probe and gradient-alignment calculations.
+\item We did not test frontier training. If one run uses the budget, there is no room for policy training. Distributed workers would need to agree on new settings before updating.
 \item Extreme cosine scores higher on generated orderings and needs no probe (Table~\ref{tab:extreme}).
 \item We test one small MLP. On CIFAR-10, the Regular policy loses to Regular constants.
 \end{itemize}
