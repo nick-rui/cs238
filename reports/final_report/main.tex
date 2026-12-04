@@ -164,7 +164,7 @@ On generated orderings, however, open-loop cosine schedules capture all of this 
 \subsection{Where feedback helps, and transfer}
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.335\linewidth]{figures/severity.pdf}\hspace{0.02\linewidth}\includegraphics[width=0.57\linewidth]{figures/dose.pdf}
+\includegraphics[scale=1.0]{figures/severity.pdf}\hfill\includegraphics[scale=1.0]{figures/dose.pdf}
 \caption{Extreme warm policy minus Extreme cosine accuracy. Left: SGD on generated orderings by severity (Q1 mildest, Q5 most severe). Right: ordering-bias sweep, points offset within each quota. Bars show 95\% bootstrap CIs over seeds and (left) orderings. At $q=64$, SGD reaches only 26.28\% despite its lead (Appendix~\ref{app:dose}).}
 \label{fig:severity}
 \end{figure}
@@ -176,7 +176,7 @@ Across transfer tests, two-seed Extreme warm policies beat fold-tuned Extreme co
 \subsection{Additional analyses}\label{sec:memory}
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.62\linewidth]{figures/momentum_block.pdf}
+\includegraphics[scale=1.0]{figures/momentum_block.pdf}
 \caption{SGD Regular policy momentum: single-digit block (shaded) vs.\ shuffled (dashed); medians and middle 50\% over 20 episode seeds and policy seeds 338–339.}
 \label{fig:momentum}
 \end{figure}
