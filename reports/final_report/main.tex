@@ -32,7 +32,7 @@ We train REINFORCE policies for SGD, Adam~\cite{kingma2015}, AdamW~\cite{loshchi
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.90\linewidth]{figures/method.pdf}
+\includegraphics[scale=1.0]{figures/method.pdf}
 \caption{The control loop. Every five classifier updates, $\pi_\phi$ observes loss, gradient norm, gradient and memory cosine similarities, elapsed time, and current settings, and sets LR $\eta$, memory ($\mu$, $\beta$, or $\alpha$), and WD $\lambda$. It does not observe parameters $\theta$, optimizer buffers, or the remaining ordering.}
 \label{fig:method}
 \end{figure}
