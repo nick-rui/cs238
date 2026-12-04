@@ -28,8 +28,7 @@ tables.
 The method diagram is Figure 1 (`fig:method`). It contains no empirical
 results; its action cadence and optimizer families come from the method
 description. Figure 2 (`fig:severity`) shows the Extreme warm policy minus
-Extreme cosine. Both sweep plots use the same saved data; the body plot
-offsets series horizontally for legibility. The appendix plot is
+Extreme cosine. Both sweep plots use the same saved data and offset series horizontally for legibility. The appendix plot is
 `fig:dose_full` in `figures/dose_full.tex`.
 After the rubric revision described below, the body holds Figures 1 to 3 and
 Tables 1 to 3: a glossary of policies and comparators (`tab:glossary`, no results),
@@ -97,6 +96,18 @@ No experiment was rerun and no saved result changed. Every number added or corre
 | Section 5.4 post-switch mean SGD memory cosine (lag `-1` to `0`) | `+0.193` to `-0.090` | `results/policy_action_analysis/summary.json` (`SGD.mean_at_lag.biased.{−1,0}.memory_cosine`) |
 | Section 5.4 positive-to-negative memory-cosine flip jumps | SGD `+12.39 [4.43, 19.46] pp`; adaptive `<= 2.42 pp` (Adam `+2.12`, AdamW `+2.42`, RMSprop `+1.12`) | `results/policy_action_analysis/summary.json` (`paired_jump_on_positive_to_negative_memory_cosine.first_memory_pp`) |
 | Appendix D.1 noisy-quadratic seed 338–339 losses (fixed transcription) | `0.01015878`, `0.01015156` | `results/noisy_quadratic/per_seed.csv` |
+
+## Round 3 revision (2026-12-03)
+
+No experiment was rerun and no saved result changed. Every number added or refined in Round 3 is traced below:
+
+| Statement / Cell | Value | Committed source |
+|---|---|---|
+| Section 5.1 Reactive rule RMSprop change | `< 0.01 pp` (`+0.00 [-0.00, +0.01] pp`) | `results/reactive_rule/README.md` |
+| Table 3 lower panel policy-seed win counts (generated) | `5/5, 5/5, 5/5, 4/5` vs Extreme constants; `1/5, 0/5, 0/5, 2/5` vs Extreme cosine | `results/extreme_generated/comparisons.csv` (`subset=all`, `seed_wins` / `policy_seeds`) |
+| Section 6 & Appendix B grid-edge baseline settings | SGD Regular constants/Regular cosine/Extreme cosine LR `0.3`; Adam/AdamW Regular cosine LR `0.03`; adaptive Regular cosine `second_decay=0.9`; RMSprop Extreme constants LR `0.0001` & `alpha=0.9999` | `results/extreme_baselines/selected/*.json`, `results/optimizer_families/*_baseline.json`, `results/recovery_study/baseline_configs.json` |
+| Appendix C.3 fraction of generated orderings beating Extreme constants | `88.5 to 99.0%` (`0.885, 0.935, 0.935, 0.99`) | `results/extreme_generated/comparisons.csv` (`warm_extreme-fixed_extreme`, `frac_orderings_positive`) |
+| Appendix B Eq. (4) dev split sizes & clamp | `L_{dev,final}` on 2,000 dev images; trajectory term on first 1,000 dev images; `max(., 1e-8)` | `experiments/recovery_study/engine.py`, `experiments/recovery_study/study.py`, `experiments/optimizer_families/family_engine.py` |
 
 ## Rubric revision (2026-12-01)
 

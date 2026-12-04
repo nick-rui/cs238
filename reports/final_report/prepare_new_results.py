@@ -186,7 +186,7 @@ for suite in ("regular", "extreme"):
                          and d["comparison"] == "warm_gru-" + comparator)
                 row.append(recurrent_ci(d, stacked=True) + " " + d["wins"] + "/" + d["seeds"])
             rows.append(row)
-        text += table(suite.capitalize() + " " + family + " recurrent comparison. Accuracy is percent, with SD across policy seeds. Constants use one setting (SD zero by convention). Gains are percentage points with paired 95\\% CIs and counts of policies with higher means. Warm denotes the feedforward warm policy (Regular or Extreme warm policy); GRU denotes the corresponding recurrent policy (Table~\\ref{tab:glossary}). Biased excludes mixed; all includes it.",
+        text += table(suite.capitalize() + " " + family + " recurrent comparison. Accuracy is percent, with SD across policy seeds. Constants use one setting (SD zero by convention). Gains are percentage points with paired 95\\% CIs and counts of policies with higher means. Warm denotes the feedforward warm policy (Regular or Extreme warm policy); GRU denotes the corresponding recurrent policy (Table~\\ref{tab:glossary}). Biased excludes mixed (shuffled); all includes it.",
                       "tab:recurrent_" + suite + "_" + family,
                       ["Scope", "Constants", "Warm", "GRU", "GRU minus Warm", "GRU minus constants"], rows)
 (HERE / "recurrent_tables.tex").write_text(text)

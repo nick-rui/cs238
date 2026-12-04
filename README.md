@@ -350,7 +350,7 @@ Mean final accuracy (%) on the seven stronger biased orderings, equally weighted
 
 Both policy seeds are included, with 20 paired episode seeds per condition. These stress tests freeze policies and baselines selected on the earlier mixture. They are not comparisons against baselines retuned for the stronger distribution. Individual conditions differ sharply: alternating halves helps policy-controlled SGD, Adam and AdamW, while the late single-class block severely hurts policy-controlled Adam and AdamW.
 
-Other limitations: two policy-training seeds, one small network, short episodes, unequal total tuning/meta-training compute, different initial hyperparameters, and different retained failure handling for SGD. Policy action changes demonstrate reactivity but do not establish its causal benefit. Means and interquartile bands are descriptive, not significance tests. The test images were used in earlier exploratory experiments; new episode seeds do not make them a new test dataset.
+Other limitations of the original two-seed stress table above (main final-report experiments use five policy-training seeds): two policy-training seeds, one small network, short episodes, unequal total tuning/meta-training compute, different initial hyperparameters, and different retained failure handling for SGD. Policy action changes demonstrate reactivity but do not establish its causal benefit. Means and interquartile bands are descriptive, not significance tests. The test images were used in earlier exploratory experiments; new episode seeds do not make them a new test dataset.
 
 ## Layout
 
