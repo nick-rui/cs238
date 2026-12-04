@@ -100,9 +100,15 @@ for policy, title in [("warm_extreme", "Extreme warm policy"), ("policy_retraine
     text += table(title + " ordering-bias sweep. We report policy accuracy (percent) and policy-minus-comparator differences (percentage points) at every number of reserved slots. Brackets show pointwise 95\\% CIs. R and E denote Regular and Extreme comparators (Table~\\ref{tab:glossary}).",
                   "tab:dose_" + policy, ["$q$", "Accuracy", "R constants", "E constants", "R cosine", "E cosine"], rows)
 contrasts = read_csv(sdir / "endpoint_contrasts.csv")
-text += table("Change in policy gain from shuffled to fully sorted ordering, in percentage points, with paired 95\\% CIs. W denotes Extreme warm policy and C denotes Extreme policy.",
+comparator_labels = {
+    "fixed_regular": "Regular constants",
+    "fixed_extreme": "Extreme constants",
+    "cosine_regular": "Regular cosine",
+    "cosine_extreme": "Extreme cosine",
+}
+text += table("Change in policy gain from shuffled to fully sorted ordering, in percentage points, with paired 95\\% CIs. W denotes Extreme warm policy and E denotes Extreme policy.",
               "tab:dose_endpoints", ["Family", "Policy", "Comparator", "Change in gain"],
-              [[r["family"], "W" if r["policy"] == "warm_extreme" else "C", r["baseline"].replace("_", " "), ci(r, keys=("gain_change_pp", "ci_low", "ci_high"))] for r in contrasts])
+              [[r["family"], "W" if r["policy"] == "warm_extreme" else "E", comparator_labels[r["baseline"]], ci(r, keys=("gain_change_pp", "ci_low", "ci_high"))] for r in contrasts])
 noise = read_csv(sdir / "noise_summary.csv")
 metrics = ("gradient_variance", "consecutive_gradient_cosine", "within_block_gradient_cosine", "boundary_gradient_cosine", "mean_batch_label_kl", "gradient_mean_sq_norm")
 for reference in ("initial", "shuffled_step100"):

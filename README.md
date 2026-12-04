@@ -34,9 +34,9 @@ The six-page final report is [`reports/final_report/final_report.pdf`](reports/f
 | Scrambled-feedback control | `experiments/scrambled_feedback/run.py` | [`results/scrambled_feedback/`](results/scrambled_feedback/README.md) |
 | Bootstrap CIs for later experiments | `scripts/paired_bootstrap_extended.py` | [`results/paired_bootstrap_extended/`](results/paired_bootstrap_extended/README.md) |
 | Noisy quadratic (known optimum) | `experiments/noisy_quadratic/run.py` | [`results/noisy_quadratic/`](results/noisy_quadratic/README.md) |
-| Ordering-bias sweep ($q=0\dots 64$) | `experiments/ordering_bias_sweep/run.py` | [`results/ordering_bias_sweep/`](results/ordering_bias_sweep/README.md) |
-| Post-switch policy action analysis | `experiments/policy_action_analysis/run.py` | [`results/policy_action_analysis/`](results/policy_action_analysis/README.md) |
-| Recurrent (GRU) policy comparison | `experiments/recurrent_policy/run.py` | [`results/recurrent_policy/`](results/recurrent_policy/README.md) |
+| Ordering-bias sweep ($q=0\dots 64$) | `experiments/extreme_orderings/ordering_bias_sweep.py` | [`results/ordering_bias_sweep/`](results/ordering_bias_sweep/README.md) |
+| Post-switch policy action analysis | `scripts/analyze_policy_actions.py` | [`results/policy_action_analysis/`](results/policy_action_analysis/README.md) |
+| Recurrent (GRU) policy comparison | `experiments/recurrent_policy/experiment.py` | [`results/recurrent_policy/`](results/recurrent_policy/README.md) |
 
 ## Setup
 

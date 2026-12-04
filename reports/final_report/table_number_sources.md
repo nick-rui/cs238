@@ -83,8 +83,20 @@ body or appendix, or corrected against committed CSV/JSON records, is traced bel
 | `tab:ci` Regular clean-test 95% CIs (Adam, AdamW) | `Adam: -1.27 [-1.90, -0.68]`; `AdamW: -1.23 [-1.93, -0.51]` | `results/paired_bootstrap_extended/bootstrap.csv` (`policy_vs_fixed`, `regular`, `clean_test`, `biased_mean`) |
 | Appendix C.4 rounding corrections | SGD constant-memory minus full control `-0.60 pp` (`-0.6049`); Adam LR-only loss `1.05 pp` (`-1.0546`) | `results/paired_bootstrap_extended/bootstrap.csv` |
 | Table 3 caption Adam/AdamW WD detail | Extreme constants agree to `0.0004 pp` (AdamW WD `1e-4`); Extreme cosine Adam WD `1e-4` | `results/extreme_baselines/selected/Adam*.json`, `results/extreme_generated/summary.csv` |
-| Appendix D.1 noisy-quadratic matched Monte Carlo optimal loss | `0.01020962` vs seeds 338–339 (`0.01015860`, `0.01015210`) | `results/noisy_quadratic/summary.json` (`optimal_final_loss_mc`), `per_seed.csv` |
+| Appendix D.1 noisy-quadratic matched Monte Carlo optimal loss | `0.01020962` vs seeds 338–339 (`0.01015878`, `0.01015156`) | `results/noisy_quadratic/summary.json` (`optimal_final_loss_mc`), `per_seed.csv` |
 | Section 6 SGD simulator vs PyTorch failure cutoff | `-2.38 pp` extreme (`21 vs 0` failures from `probe_loss >= 100` vs finite-loss check); `0.00 pp` on Extreme constants | `experiments/recovery_study/engine.py`, `results/extreme_baselines/` |
+
+## Round 2 revision (2026-12-03)
+
+No experiment was rerun and no saved result changed. Every number added or corrected in Round 2 is traced below:
+
+| Statement / Cell | Value | Committed source |
+|---|---|---|
+| Table 3 caption RMSprop `warmup_cosine` hand-designed accuracy | `72.38%` | `results/extreme_baselines/README.md` (`Warmup-cosine, extreme-tuned`, RMSprop biased) |
+| Section 5.2 untrained defaults vs Extreme constants on generated orderings | SGD `77.59%` vs `76.99%`; RMSprop `83.83%` vs `82.83%` | `results/extreme_generated/summary.csv` (`untrained_cold` vs `fixed_extreme`, `subset=all`) |
+| Section 5.4 post-switch mean SGD memory cosine (lag `-1` to `0`) | `+0.193` to `-0.090` | `results/policy_action_analysis/summary.json` (`SGD.mean_at_lag.biased.{−1,0}.memory_cosine`) |
+| Section 5.4 positive-to-negative memory-cosine flip jumps | SGD `+12.39 [4.43, 19.46] pp`; adaptive `<= 2.42 pp` (Adam `+2.12`, AdamW `+2.42`, RMSprop `+1.12`) | `results/policy_action_analysis/summary.json` (`paired_jump_on_positive_to_negative_memory_cosine.first_memory_pp`) |
+| Appendix D.1 noisy-quadratic seed 338–339 losses (fixed transcription) | `0.01015878`, `0.01015156` | `results/noisy_quadratic/per_seed.csv` |
 
 ## Rubric revision (2026-12-01)
 
