@@ -2,8 +2,7 @@
 
 Visual style follows Deng et al., "Generative Modeling via Drifting":
 DejaVu Sans at one small size, thin black axes frames, light gray grid,
-dark orange and royal blue as the only accents, pale tinted panels, and
-small panels linked to a timeline by thin orange lines.
+dark orange and royal blue as the only accents, and pale tinted panels.
 
 All plotted numbers are read from the CSV files saved by the experiments.
 Each figure is written at its final print size and included at scale 1.
@@ -16,7 +15,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import ConnectionPatch, Ellipse, FancyArrowPatch, Rectangle
+import matplotlib.colors
+from matplotlib.patches import Ellipse, FancyArrowPatch, Rectangle
 
 ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "reports/final_report/figures"
@@ -191,8 +191,8 @@ def momentum():
         out.append(out[-1]); q[order] = np.array(out)
     t = np.arange(0, 201, 5)
 
-    fig = plt.figure(figsize=(5.5, 1.55))
-    ax = fig.add_axes([0.075, 0.19, 0.905, 0.42])
+    fig = plt.figure(figsize=(5.5, 1.3))
+    ax = fig.add_axes([0.075, 0.225, 0.905, 0.50])
     ax.axvspan(80, 96, color=ORANGE, alpha=0.10, lw=0)
     ax.fill_between(t, q["mixed"][:, 0], q["mixed"][:, 2], step="post", color=BLUE, alpha=0.12, lw=0)
     ax.fill_between(t, q["single_middle"][:, 0], q["single_middle"][:, 2], step="post", color=INK, alpha=0.10, lw=0)
@@ -202,26 +202,21 @@ def momentum():
     ax.set_xlabel("Classifier update"); ax.set_ylabel(r"Momentum $\mu$")
     ax.legend(loc="lower left")
 
-    # small panels: class make-up of the minibatch at five moments, linked to the curve
-    marks = [20, 60, 87.5, 102.5, 160]
-    names = ["update 20", "update 60", "updates 80–96", "update 102", "update 160"]
-    pw, ph = 0.105, 0.20
-    for k, (m, name) in enumerate(zip(marks, names)):
-        cx = 0.075 + 0.905 * (0.10 + 0.20 * k)
-        p = fig.add_axes([cx - pw / 2, 0.70, pw, ph])
-        in_block = 80 <= m < 96
-        hgt = np.zeros(10); 
-        if in_block: hgt[3] = 1.0
-        else: hgt[:] = 0.1
-        p.bar(range(10), hgt, width=0.7, color=ORANGE if in_block else BLUE, alpha=0.9 if in_block else 0.6, lw=0)
-        p.set_xlim(-0.8, 9.8); p.set_ylim(0, 1.12); p.set_xticks([]); p.set_yticks([]); p.grid(False)
-        p.set_facecolor(PANEL_BG)
-        for s in p.spines.values(): s.set_color(PANEL_EDGE)
-        p.set_title(name)
-        idx = int(m // 5); yv = q["single_middle"][idx, 1]
-        ax.plot([m], [yv], "o", ms=3, color=ORANGE, mec="white", mew=0.3, zorder=5, clip_on=False)
-        fig.add_artist(ConnectionPatch((0.5, 0), (m, yv), coordsA=p.transAxes, coordsB=ax.transData, color=ORANGE, alpha=0.45, lw=0.6))
-    fig.text(0.008, 0.80, "Classes in\nminibatch", ha="left", va="center")
+    # strip above the curve: share of each batch drawn from the block digit, per 5 updates
+    share = []
+    for end in range(5, 201, 5):
+        v = {float(r["biased_fraction"]) for r in rows if r["variant"] == "gradient" and r["order"] == "single_middle" and int(r["step"]) == end}
+        assert len(v) == 1
+        share.append(v.pop())
+    st = fig.add_axes([0.075, 0.80, 0.905, 0.075])
+    cmap = matplotlib.colors.LinearSegmentedColormap.from_list("share", [PANEL_BG, ORANGE])
+    st.pcolormesh(t, [0, 1], np.array([share]), cmap=cmap, vmin=0, vmax=1)
+    st.set_xlim(0, 200); st.set_xticks([]); st.set_yticks([]); st.grid(False)
+    for sp in st.spines.values(): sp.set_color(PANEL_EDGE)
+    st.set_title("Share of each batch drawn from the block digit", loc="left")
+    st.text(40, 0.5, "0%", ha="center", va="center", color="#555555")
+    st.text(87.5, 0.5, "100%", ha="center", va="center", color="white")
+    st.text(150, 0.5, "0%", ha="center", va="center", color="#555555")
     save(fig, "momentum_block.pdf")
 
 
