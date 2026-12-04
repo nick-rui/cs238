@@ -1,13 +1,16 @@
-\begin{tikzpicture}
-\begin{axis}[report plot,width=8.3cm,height=2.5cm,
+\begin{tikzpicture}[baseline=(current bounding box.north)]
+\begin{axis}[
+width=\linewidth,height=3.4cm,
 title={Ordering-bias sweep (all optimizers)},
 xmin=-4,xmax=68,ymin=-22,ymax=24,xtick={0,8,16,24,32,44,56,64},ytick={-20,-10,0,10,20},
-xlabel={Reserved class slots $q$ (of 64)},
-legend columns=2,legend pos=north west,
+xlabel={Reserved class slots $q$ (of 64)},ylabel={Accuracy difference (pp)},
+axis lines=left,ymajorgrids=true,grid style={gray!15},
+tick label style={font=\small},label style={font=\small},title style={font=\small},
+legend style={font=\small,draw=none,legend columns=4,at={(0.5,-0.54)},anchor=north,cells={anchor=west},inner sep=1pt},
 ]
-\addplot[black!35,dashed,line width=0.4pt,forget plot] coordinates {(-4,0) (68,0)};
-\foreach \family/\colour/\symbol/\pattern/\offset in {SGD/figorange/*/solid/-1.65,Adam/figink/square*/dashed/-0.55,AdamW/figblue/triangle*/densely dotted/0.55,RMSprop/figgray/diamond*/dashdotted/1.65}{
-\edef\plotcommand{\noexpand\addplot[\colour,line width=0.7pt,\pattern,mark=\symbol,mark size=1.2pt,mark options={solid},error bars/.cd,y dir=both,y explicit,error bar style={solid,line width=0.35pt},error mark=none] table[x expr=\noexpand\thisrow{quota}+(\offset),y=gain_pp,y error minus expr=\noexpand\thisrow{gain_pp}-\noexpand\thisrow{ci_low},y error plus expr=\noexpand\thisrow{ci_high}-\noexpand\thisrow{gain_pp},col sep=comma]{figures/dose_\family.csv};}
+\addplot[gray,dashed,forget plot] coordinates {(-4,0) (68,0)};
+\foreach \family/\colour/\symbol/\pattern/\offset in {SGD/blue!65!black/*/solid/-1.95,Adam/orange!85!black/square*/dashed/-0.65,AdamW/teal!75!black/triangle*/dotted/0.65,RMSprop/violet/diamond*/dashdotted/1.95}{
+\edef\plotcommand{\noexpand\addplot[\colour,thick,\pattern,mark=\symbol,mark size=1.7pt,mark options={solid},error bars/.cd,y dir=both,y explicit,error bar style={solid,line width=0.4pt},error mark options={mark size=1pt}] table[x expr=\noexpand\thisrow{quota}+(\offset),y=gain_pp,y error minus expr=\noexpand\thisrow{gain_pp}-\noexpand\thisrow{ci_low},y error plus expr=\noexpand\thisrow{ci_high}-\noexpand\thisrow{gain_pp},col sep=comma]{figures/dose_\family.csv};}
 \plotcommand
 \expandafter\addlegendentry\expandafter{\family}
 }

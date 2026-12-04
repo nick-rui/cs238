@@ -12,7 +12,7 @@ Five policy seeds, 338 to 342, train for 2,000 Adam updates of 64 independent ep
 The runner is \path{experiments/noisy_quadratic/run.py}. Saved settings, seed results, and trajectories are in \path{results/noisy_quadratic/summary.json}, \path{per_seed.csv}, and \path{trajectories.csv} in that result directory. Run the script with an unused output directory to reproduce the experiment.
 \begin{figure}[!htbp]
 \centering
-\input{figures/quadratic.tex}
+\includegraphics{figures/quadratic.pdf}
 \caption{Learning rate on the noisy quadratic. The solid line averages the learned LR over five policy seeds; the band spans the seeds' means and is not a CI. ``Optimal open-loop'' is the best predetermined schedule, $\eta_t=1/(10+t)$. ``Best constant'' is the best constant rate.}
 \label{fig:quadratic}
 \end{figure}
@@ -21,7 +21,7 @@ The runner is \path{experiments/noisy_quadratic/run.py}. Saved settings, seed re
 \subsection{Ordering-bias sweep}\label{app:dose}
 \begin{figure}[!htbp]
 \centering
-\input{figures/dose_full.tex}
+\includegraphics{figures/dose_full.pdf}
 \caption{Extreme warm policy minus Extreme cosine for each optimizer as reserved class slots $q$ increase. Bars show pointwise 95\% CIs. This plot and the right panel of Figure~\ref{fig:severity} use the same saved values.}
 \label{fig:dose_full}
 \end{figure}

@@ -5,16 +5,6 @@
 \usepackage{pgfplots}
 \usetikzlibrary{arrows.meta}
 \pgfplotsset{compat=1.18}
-\definecolor{figorange}{HTML}{E0701A}
-\definecolor{figblue}{HTML}{3465B4}
-\definecolor{figink}{HTML}{2B323D}
-\definecolor{figgray}{HTML}{8A93A1}
-\pgfplotsset{report plot/.style={scale only axis,
-tick label style={font=\scriptsize},label style={font=\scriptsize},title style={font=\scriptsize,yshift=-3pt},
-legend style={font=\scriptsize,draw=none,fill=none,inner sep=1pt,row sep=-2pt,cells={anchor=west}},legend image post style={xscale=0.8},/tikz/every even column/.append style={column sep=5pt},
-axis line style={black!35,line width=0.4pt},tick style={black!35,line width=0.4pt},major tick length=1.5pt,
-tick align=outside,xtick pos=bottom,ytick pos=left,ymajorgrids,grid style={black!8,line width=0.3pt},
-xlabel style={yshift=2pt},ylabel style={yshift=-3pt}}}
 \usepgfplotslibrary{fillbetween}
 \usepackage[backend=biber,style=ieee,maxbibnames=3,minbibnames=1,doi=false,isbn=false,url=false]{biblatex}
 \addbibresource{references.bib}
@@ -42,7 +32,7 @@ We train REINFORCE policies for SGD, Adam~\cite{kingma2015}, AdamW~\cite{loshchi
 
 \begin{figure}[t]
 \centering
-\input{figures/method.tex}
+\includegraphics{figures/method.pdf}
 \caption{The control loop. Every five classifier updates, $\pi_\phi$ observes loss, gradient norm, gradient and memory cosine similarities, elapsed time, and current settings, and sets LR $\eta$, memory ($\mu$, $\beta$, or $\alpha$), and WD $\lambda$. It does not observe parameters $\theta$, optimizer buffers, or the remaining ordering.}
 \label{fig:method}
 \end{figure}
@@ -174,7 +164,7 @@ On generated orderings, however, open-loop cosine schedules capture all of this 
 \subsection{Where feedback helps, and transfer}
 \begin{figure}[t]
 \centering
-\input{figures/severity.tex}\hfill\input{figures/dose.tex}
+\includegraphics{figures/severity_dose.pdf}
 \caption{Extreme warm policy minus Extreme cosine accuracy. Left: SGD on generated orderings by severity (Q1 mildest, Q5 most severe). Right: ordering-bias sweep, points offset within each quota. Bars show 95\% bootstrap CIs over seeds and (left) orderings. At $q=64$, SGD reaches only 26.28\% despite its lead (Appendix~\ref{app:dose}).}
 \label{fig:severity}
 \end{figure}
@@ -186,8 +176,8 @@ Across transfer tests, two-seed Extreme warm policies beat fold-tuned Extreme co
 \subsection{Additional analyses}\label{sec:memory}
 \begin{figure}[t]
 \centering
-\input{figures/momentum.tex}
-\caption{SGD Regular policy momentum: single-digit block (shaded) vs.\ shuffled (dashed); medians and middle 50\% over 20 episode seeds and policy seeds 338–339.}
+\includegraphics{figures/momentum_block.pdf}
+\caption{SGD Regular policy momentum with a single-digit block at updates 80–96 (black) vs.\ shuffled (blue): medians and middle 50\% over 20 episode seeds, policy seeds 338–339. Top: minibatch class mix (shuffled drawn as an even split).}
 \label{fig:momentum}
 \end{figure}
 

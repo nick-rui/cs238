@@ -1,16 +1,16 @@
-\begin{tikzpicture}
-\begin{axis}[report plot,width=3.5cm,height=2.5cm,
+\begin{tikzpicture}[baseline=(current bounding box.north)]
+\begin{axis}[
+width=\linewidth,height=3.4cm,
 title={Generated orderings (SGD)},
-xmin=0.5,xmax=5.5,ymin=-5,ymax=7,ytick={-4,-2,0,2,4,6},
+xmin=0.55,xmax=5.45,ymin=-5,ymax=7,ytick={-4,-2,0,2,4,6},
 xtick={1,2,3,4,5},xticklabels={Q1,Q2,Q3,Q4,Q5},
-xlabel={Ordering severity},ylabel={Policy $-$ cosine (pp)},
+xlabel={Ordering severity},
+ylabel={Accuracy difference (pp)},
+axis lines=left,ymajorgrids=true,grid style={gray!20},
+tick label style={font=\small},label style={font=\small},title style={font=\small},
 ]
-\fill[figorange!10] (axis cs:4.5,-5) rectangle (axis cs:5.5,7);
-\addplot[black!35,dashed,line width=0.4pt] coordinates {(0.5,0) (5.5,0)};
-\addplot[figblue,line width=0.7pt,mark=*,mark size=1.3pt,restrict x to domain=1:4,error bars/.cd,y dir=both,y explicit,error bar style={line width=0.35pt},error mark=none]
+\addplot[gray,dashed,forget plot] coordinates {(0.55,0) (5.45,0)};
+\addplot[blue!65!black,thick,mark=*,mark size=2pt,error bars/.cd,y dir=both,y explicit,error bar style={line width=0.5pt}]
 table[x=bin,y=mean_difference,y error minus expr=\thisrow{mean_difference}-\thisrow{ci_low},y error plus expr=\thisrow{ci_high}-\thisrow{mean_difference},col sep=comma]{figures/severity_sgd.csv};
-\addplot[figorange,line width=0.7pt,mark=*,mark size=1.3pt,restrict x to domain=4:5,error bars/.cd,y dir=both,y explicit,error bar style={line width=0.35pt},error mark=none]
-table[x=bin,y=mean_difference,y error minus expr=\thisrow{mean_difference}-\thisrow{ci_low},y error plus expr=\thisrow{ci_high}-\thisrow{mean_difference},col sep=comma]{figures/severity_sgd.csv};
-\addplot[figblue,only marks,mark=*,mark size=1.3pt] table[x=bin,y=mean_difference,col sep=comma,restrict x to domain=4:4]{figures/severity_sgd.csv};
 \end{axis}
 \end{tikzpicture}
