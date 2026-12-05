@@ -1,11 +1,11 @@
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrrrr}
-\caption{Regular SGD recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and counts of policies with higher means. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_regular_SGD}\\
+\caption{Regular SGD recurrent comparison. Accuracy is percent, with SD across policy seeds. Constants use one setting (SD zero by convention). Gains are percentage points with paired 95\% CIs and counts of policies with higher means. Warm denotes the feedforward warm policy (Regular or Extreme warm policy); GRU denotes the corresponding recurrent policy (Table~\ref{tab:glossary}). Biased excludes mixed (shuffled); all includes it.}\label{tab:recurrent_regular_SGD}\\
 \toprule
-Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
+Scope & Constants & Warm & GRU & GRU minus Warm & GRU minus constants\\
 \midrule\endfirsthead
 \toprule
-Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
+Scope & Constants & Warm & GRU & GRU minus Warm & GRU minus constants\\
 \midrule\endhead
 \bottomrule\endfoot
 biased & \shortstack[r]{$88.36$\\$\pm 0.00$} & \shortstack[r]{$90.86$\\$\pm 0.38$} & \shortstack[r]{$90.80$\\$\pm 0.75$} & \shortstack[r]{$-0.06$\\$[-0.62,0.53]$} 3/5 & \shortstack[r]{$2.44$\\$[1.72,3.13]$} 5/5\\
@@ -23,12 +23,12 @@ rapid & \shortstack[r]{$88.22$\\$\pm 0.00$} & \shortstack[r]{$91.38$\\$\pm 0.40$
 \end{longtable}\endgroup
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrrrr}
-\caption{Regular Adam recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and counts of policies with higher means. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_regular_Adam}\\
+\caption{Regular Adam recurrent comparison. Accuracy is percent, with SD across policy seeds. Constants use one setting (SD zero by convention). Gains are percentage points with paired 95\% CIs and counts of policies with higher means. Warm denotes the feedforward warm policy (Regular or Extreme warm policy); GRU denotes the corresponding recurrent policy (Table~\ref{tab:glossary}). Biased excludes mixed (shuffled); all includes it.}\label{tab:recurrent_regular_Adam}\\
 \toprule
-Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
+Scope & Constants & Warm & GRU & GRU minus Warm & GRU minus constants\\
 \midrule\endfirsthead
 \toprule
-Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
+Scope & Constants & Warm & GRU & GRU minus Warm & GRU minus constants\\
 \midrule\endhead
 \bottomrule\endfoot
 biased & \shortstack[r]{$91.51$\\$\pm 0.00$} & \shortstack[r]{$92.69$\\$\pm 0.26$} & \shortstack[r]{$92.54$\\$\pm 0.39$} & \shortstack[r]{$-0.15$\\$[-0.41,0.10]$} 2/5 & \shortstack[r]{$1.04$\\$[0.70,1.37]$} 5/5\\
@@ -46,12 +46,12 @@ rapid & \shortstack[r]{$91.97$\\$\pm 0.00$} & \shortstack[r]{$93.02$\\$\pm 0.30$
 \end{longtable}\endgroup
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrrrr}
-\caption{Regular AdamW recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and counts of policies with higher means. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_regular_AdamW}\\
+\caption{Regular AdamW recurrent comparison. Accuracy is percent, with SD across policy seeds. Constants use one setting (SD zero by convention). Gains are percentage points with paired 95\% CIs and counts of policies with higher means. Warm denotes the feedforward warm policy (Regular or Extreme warm policy); GRU denotes the corresponding recurrent policy (Table~\ref{tab:glossary}). Biased excludes mixed (shuffled); all includes it.}\label{tab:recurrent_regular_AdamW}\\
 \toprule
-Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
+Scope & Constants & Warm & GRU & GRU minus Warm & GRU minus constants\\
 \midrule\endfirsthead
 \toprule
-Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
+Scope & Constants & Warm & GRU & GRU minus Warm & GRU minus constants\\
 \midrule\endhead
 \bottomrule\endfoot
 biased & \shortstack[r]{$91.51$\\$\pm 0.00$} & \shortstack[r]{$92.66$\\$\pm 0.29$} & \shortstack[r]{$92.39$\\$\pm 0.37$} & \shortstack[r]{$-0.27$\\$[-0.62,0.05]$} 1/5 & \shortstack[r]{$0.89$\\$[0.57,1.21]$} 5/5\\
@@ -69,12 +69,12 @@ rapid & \shortstack[r]{$91.97$\\$\pm 0.00$} & \shortstack[r]{$93.02$\\$\pm 0.29$
 \end{longtable}\endgroup
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrrrr}
-\caption{Regular RMSprop recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and counts of policies with higher means. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_regular_RMSprop}\\
+\caption{Regular RMSprop recurrent comparison. Accuracy is percent, with SD across policy seeds. Constants use one setting (SD zero by convention). Gains are percentage points with paired 95\% CIs and counts of policies with higher means. Warm denotes the feedforward warm policy (Regular or Extreme warm policy); GRU denotes the corresponding recurrent policy (Table~\ref{tab:glossary}). Biased excludes mixed (shuffled); all includes it.}\label{tab:recurrent_regular_RMSprop}\\
 \toprule
-Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
+Scope & Constants & Warm & GRU & GRU minus Warm & GRU minus constants\\
 \midrule\endfirsthead
 \toprule
-Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
+Scope & Constants & Warm & GRU & GRU minus Warm & GRU minus constants\\
 \midrule\endhead
 \bottomrule\endfoot
 biased & \shortstack[r]{$92.37$\\$\pm 0.00$} & \shortstack[r]{$92.63$\\$\pm 0.08$} & \shortstack[r]{$92.66$\\$\pm 0.08$} & \shortstack[r]{$0.03$\\$[-0.06,0.11]$} 4/5 & \shortstack[r]{$0.29$\\$[0.19,0.40]$} 5/5\\
@@ -92,12 +92,12 @@ rapid & \shortstack[r]{$93.08$\\$\pm 0.00$} & \shortstack[r]{$93.28$\\$\pm 0.12$
 \end{longtable}\endgroup
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrrrr}
-\caption{Extreme SGD recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and counts of policies with higher means. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_extreme_SGD}\\
+\caption{Extreme SGD recurrent comparison. Accuracy is percent, with SD across policy seeds. Constants use one setting (SD zero by convention). Gains are percentage points with paired 95\% CIs and counts of policies with higher means. Warm denotes the feedforward warm policy (Regular or Extreme warm policy); GRU denotes the corresponding recurrent policy (Table~\ref{tab:glossary}). Biased excludes mixed (shuffled); all includes it.}\label{tab:recurrent_extreme_SGD}\\
 \toprule
-Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
+Scope & Constants & Warm & GRU & GRU minus Warm & GRU minus constants\\
 \midrule\endfirsthead
 \toprule
-Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
+Scope & Constants & Warm & GRU & GRU minus Warm & GRU minus constants\\
 \midrule\endhead
 \bottomrule\endfoot
 biased & \shortstack[r]{$61.32$\\$\pm 0.00$} & \shortstack[r]{$69.81$\\$\pm 1.23$} & \shortstack[r]{$71.42$\\$\pm 1.22$} & \shortstack[r]{$1.61$\\$[0.07,3.26]$} 4/5 & \shortstack[r]{$10.11$\\$[8.83,11.24]$} 5/5\\
@@ -113,12 +113,12 @@ alternating\_halves & \shortstack[r]{$58.74$\\$\pm 0.00$} & \shortstack[r]{$80.4
 \end{longtable}\endgroup
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrrrr}
-\caption{Extreme Adam recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and counts of policies with higher means. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_extreme_Adam}\\
+\caption{Extreme Adam recurrent comparison. Accuracy is percent, with SD across policy seeds. Constants use one setting (SD zero by convention). Gains are percentage points with paired 95\% CIs and counts of policies with higher means. Warm denotes the feedforward warm policy (Regular or Extreme warm policy); GRU denotes the corresponding recurrent policy (Table~\ref{tab:glossary}). Biased excludes mixed (shuffled); all includes it.}\label{tab:recurrent_extreme_Adam}\\
 \toprule
-Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
+Scope & Constants & Warm & GRU & GRU minus Warm & GRU minus constants\\
 \midrule\endfirsthead
 \toprule
-Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
+Scope & Constants & Warm & GRU & GRU minus Warm & GRU minus constants\\
 \midrule\endhead
 \bottomrule\endfoot
 biased & \shortstack[r]{$65.91$\\$\pm 0.00$} & \shortstack[r]{$74.47$\\$\pm 1.20$} & \shortstack[r]{$74.27$\\$\pm 1.25$} & \shortstack[r]{$-0.20$\\$[-1.14,0.75]$} 2/5 & \shortstack[r]{$8.37$\\$[7.39,9.59]$} 5/5\\
@@ -134,12 +134,12 @@ alternating\_halves & \shortstack[r]{$66.52$\\$\pm 0.00$} & \shortstack[r]{$80.2
 \end{longtable}\endgroup
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrrrr}
-\caption{Extreme AdamW recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and counts of policies with higher means. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_extreme_AdamW}\\
+\caption{Extreme AdamW recurrent comparison. Accuracy is percent, with SD across policy seeds. Constants use one setting (SD zero by convention). Gains are percentage points with paired 95\% CIs and counts of policies with higher means. Warm denotes the feedforward warm policy (Regular or Extreme warm policy); GRU denotes the corresponding recurrent policy (Table~\ref{tab:glossary}). Biased excludes mixed (shuffled); all includes it.}\label{tab:recurrent_extreme_AdamW}\\
 \toprule
-Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
+Scope & Constants & Warm & GRU & GRU minus Warm & GRU minus constants\\
 \midrule\endfirsthead
 \toprule
-Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
+Scope & Constants & Warm & GRU & GRU minus Warm & GRU minus constants\\
 \midrule\endhead
 \bottomrule\endfoot
 biased & \shortstack[r]{$65.91$\\$\pm 0.00$} & \shortstack[r]{$74.90$\\$\pm 1.80$} & \shortstack[r]{$75.15$\\$\pm 2.08$} & \shortstack[r]{$0.24$\\$[-1.43,2.11]$} 2/5 & \shortstack[r]{$9.24$\\$[7.49,10.88]$} 5/5\\
@@ -155,12 +155,12 @@ alternating\_halves & \shortstack[r]{$66.52$\\$\pm 0.00$} & \shortstack[r]{$79.8
 \end{longtable}\endgroup
 \begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrrrr}
-\caption{Extreme RMSprop recurrent comparison. Accuracy is percent, with SD across policy seeds. The constant has one setting and SD zero by convention. Gains are percentage points with paired 95\% CIs and counts of policies with higher means. FF is feedforward. Biased excludes mixed; all includes it.}\label{tab:recurrent_extreme_RMSprop}\\
+\caption{Extreme RMSprop recurrent comparison. Accuracy is percent, with SD across policy seeds. Constants use one setting (SD zero by convention). Gains are percentage points with paired 95\% CIs and counts of policies with higher means. Warm denotes the feedforward warm policy (Regular or Extreme warm policy); GRU denotes the corresponding recurrent policy (Table~\ref{tab:glossary}). Biased excludes mixed (shuffled); all includes it.}\label{tab:recurrent_extreme_RMSprop}\\
 \toprule
-Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
+Scope & Constants & Warm & GRU & GRU minus Warm & GRU minus constants\\
 \midrule\endfirsthead
 \toprule
-Scope & Constant & FF & GRU & GRU minus FF & GRU minus constant\\
+Scope & Constants & Warm & GRU & GRU minus Warm & GRU minus constants\\
 \midrule\endhead
 \bottomrule\endfoot
 biased & \shortstack[r]{$70.22$\\$\pm 0.00$} & \shortstack[r]{$71.65$\\$\pm 1.36$} & \shortstack[r]{$70.61$\\$\pm 0.89$} & \shortstack[r]{$-1.04$\\$[-1.95,-0.32]$} 0/5 & \shortstack[r]{$0.39$\\$[-0.35,1.30]$} 3/5\\

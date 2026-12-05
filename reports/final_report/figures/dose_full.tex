@@ -1,15 +1,15 @@
 \begin{tikzpicture}
 \begin{axis}[
 width=0.85\linewidth,height=6cm,
-xmin=-2,xmax=66,ymin=-22,ymax=24,xtick={0,8,16,24,32,44,56,64},
-xlabel={Reserved class slots $q$},ylabel={Gain (pp)},
+xmin=-4,xmax=68,ymin=-22,ymax=24,xtick={0,8,16,24,32,44,56,64},
+xlabel={Reserved class slots $q$},ylabel={Accuracy difference (pp)},
 axis lines=left,ymajorgrids=true,grid style={gray!15},
 tick label style={font=\scriptsize},label style={font=\small},
 legend style={font=\scriptsize,draw=none,legend columns=2,at={(0.02,0.98)},anchor=north west,cells={anchor=west},inner sep=1pt},
 ]
-\addplot[gray,dashed,forget plot] coordinates {(-2,0) (66,0)};
-\foreach \family/\colour/\symbol in {SGD/blue!65!black/*,Adam/orange!85!black/square*,AdamW/teal!75!black/triangle*,RMSprop/violet/diamond*}{
-\edef\plotcommand{\noexpand\addplot[\colour,thick,mark=\symbol,mark size=1.2pt,error bars/.cd,y dir=both,y explicit,error bar style={line width=0.4pt},error mark options={mark size=1pt}] table[x=quota,y=gain_pp,y error minus expr=\noexpand\thisrow{gain_pp}-\noexpand\thisrow{ci_low},y error plus expr=\noexpand\thisrow{ci_high}-\noexpand\thisrow{gain_pp},col sep=comma]{figures/dose_\family.csv};}
+\addplot[gray,dashed,forget plot] coordinates {(-4,0) (68,0)};
+\foreach \family/\colour/\symbol/\pattern/\offset in {SGD/blue!65!black/*/solid/-1.95,Adam/orange!85!black/square*/dashed/-0.65,AdamW/teal!75!black/triangle*/dotted/0.65,RMSprop/violet/diamond*/dashdotted/1.95}{
+\edef\plotcommand{\noexpand\addplot[\colour,thick,\pattern,mark=\symbol,mark size=1.4pt,mark options={solid},error bars/.cd,y dir=both,y explicit,error bar style={solid,line width=0.4pt},error mark options={mark size=1pt}] table[x expr=\noexpand\thisrow{quota}+(\offset),y=gain_pp,y error minus expr=\noexpand\thisrow{gain_pp}-\noexpand\thisrow{ci_low},y error plus expr=\noexpand\thisrow{ci_high}-\noexpand\thisrow{gain_pp},col sep=comma]{figures/dose_\family.csv};}
 \plotcommand
 \expandafter\addlegendentry\expandafter{\family}
 }

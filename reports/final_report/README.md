@@ -5,7 +5,7 @@
 the course limit. The Contributions and AI Usage Statement sections and the
 references start on page 7; appendices start on page 9 and hold method and
 setup details, secondary results, and the added experiments.
-The full PDF has 25 pages. The paper is authored by Nick Rui, Sandra Yang, and Aidan Whitedeer,
+The full PDF has 26 pages. The paper is authored by Nick Rui, Sandra Yang, and Aidan Whitedeer,
 as listed in `../project_update/main.tex`. **The Contributions and AI Usage Statement sections are intentionally
 blank; the authors must supply that text.**
 
@@ -28,8 +28,8 @@ The PDF is intentionally tracked; auxiliary build files are not deliverables.
 `figures/method.tex` is the editable TikZ method loop in Figure 1. It contains
 no empirical results. Figure 2 pairs `figures/severity.tex` with `figures/dose.tex`.
 Both panels compare the Extreme warm policy with Extreme cosine.
-Figure 3 is `figures/momentum_block.pdf`. The appendix quadratic figure uses
-`figures/quadratic.tex`. `recurrent_summary.tex` and `switch_summary.tex` hold
+Figure 3 is `figures/momentum_block.pdf`. The appendix figures use
+`figures/quadratic.tex` (`fig:quadratic`) and `figures/dose_full.tex` (`fig:dose_full`, using the same horizontal series offsets as `figures/dose.tex`). `recurrent_summary.tex` and `switch_summary.tex` hold
 only a tabular; their captions are in `new_experiments.tex`, which inputs them. Exact sources and every new plotted value
 are in `table_number_sources.md`. Regenerate the new plot CSVs and appendix
 tables from saved records with `python3 reports/final_report/prepare_new_results.py`
@@ -56,7 +56,7 @@ and `results/policy_action_analysis/` (`624ff34`). Their READMEs give protocols,
 caveats, and reproduction commands. The new appendix tables cover both policy
 variants, all doses and comparator gains, gradient measurements, and switch lags.
 The recurrent comparison uses `results/recurrent_policy/` (`adb38ae`); the same
-exporter creates its compact body table and full appendix tables from saved CSVs.
+exporter creates its appendix summary table (`tab:recurrent`) and full appendix tables from saved CSVs.
 
 `table_number_sources.md` lists original numerical table cells and their exact lines in
 the preparatory digest `/home/ubuntu/final_report_digest.md`, with the source
@@ -132,7 +132,34 @@ and held-out comparisons use fresh, same-environment paired baselines.
 
 ## Verification record
 
-The 2026-12-01 revision was graded against the course rubric
+The 2026-12-03 Round 3 revision addressed the final Quantitative, Qualitative,
+and Meta-Grader polish items (terminology alignment, inline POMDP/REINFORCE
+definitions, complete grid-edge enumeration, Table 3 seed win counts, Appendix D.4
+`mixed (shuffled)` clarification, and documentation sync) and was rebuilt with
+TeX Live 2022/dev/Debian (`latexmk` 4.76, `biber` 2.17). The full PDF has 26 pages:
+the body (Abstract through Conclusion) ends cleanly on page 6, Contributions /
+AI Usage Statement / References occupy pages 7–8, and Appendices A–D occupy pages
+9–26. The build has zero undefined references or citations (`[?]` count = 0) and
+zero overfull hboxes. `table_number_sources.md`, section "Round 3 revision
+(2026-12-03)", records the exact committed sources for every added or refined
+figure/table/prose number.
+
+The 2026-12-03 Round 2 revision (`996f4b2`) resolved Round 2 grader items
+(including horizontal offsets on `figures/dose_full.tex`, untrained-default and
+post-switch cosine numbers, and noisy-quadratic seed transcription fixes) and
+rebuilt `final_report.pdf` cleanly on 6 body pages.
+
+The 2026-12-03 Round 1 revision addressed the Quantitative, Qualitative, and
+Meta-Grader findings and was rebuilt with TeX Live 2022/dev/Debian (`latexmk`
+4.76, `biber` 2.17). The full PDF has 25 pages: the body (Abstract through
+Conclusion) ends on page 6, Contributions / AI Usage Statement / References
+occupy pages 7–8, and Appendices A–D occupy pages 9–25. The build has zero
+undefined references or citations (`[?]` count = 0) and zero overfull hboxes.
+`table_number_sources.md`, section "Round 1 revision (2026-12-03)", records the
+exact committed sources for every number added, moved into the body, or
+corrected.
+
+The earlier 2026-12-01 revision was graded against the course rubric
 (<https://aa228.stanford.edu/final-project/>) and rebuilt with MiKTeX
 (latexmk, biber). The body ends on page 6, and the build has no undefined
 references or citations and no overfull hboxes. `table_number_sources.md`,
